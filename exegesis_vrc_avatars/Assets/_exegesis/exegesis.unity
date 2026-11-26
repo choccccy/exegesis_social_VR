@@ -13,7 +13,7 @@ OcclusionCullingSettings:
 --- !u!104 &2
 RenderSettings:
   m_ObjectHideFlags: 0
-  serializedVersion: 9
+  serializedVersion: 10
   m_Fog: 0
   m_FogColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
   m_FogMode: 3
@@ -38,13 +38,12 @@ RenderSettings:
   m_ReflectionIntensity: 1
   m_CustomReflection: {fileID: 0}
   m_Sun: {fileID: 0}
-  m_IndirectSpecularColor: {r: 0, g: 0, b: 0, a: 1}
   m_UseRadianceAmbientProbe: 0
 --- !u!157 &3
 LightmapSettings:
   m_ObjectHideFlags: 0
-  serializedVersion: 12
-  m_GIWorkflowMode: 1
+  serializedVersion: 13
+  m_BakeOnSceneLoad: 0
   m_GISettings:
     serializedVersion: 2
     m_BounceScale: 1
@@ -67,9 +66,6 @@ LightmapSettings:
     m_LightmapParameters: {fileID: 0}
     m_LightmapsBakeMode: 1
     m_TextureCompression: 1
-    m_FinalGather: 0
-    m_FinalGatherFiltering: 1
-    m_FinalGatherRayCount: 256
     m_ReflectionCompression: 2
     m_MixedBakeMode: 2
     m_BakeBackend: 1
@@ -493,27 +489,27 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1366601933829253229, guid: 2ed48ce8c799264458705812a3a83aac, type: 3}
-      propertyPath: colliders.Array.data[0]
+      propertyPath: 'colliders.Array.data[0]'
       value: 
       objectReference: {fileID: 790222564}
     - target: {fileID: 1366601933829253229, guid: 2ed48ce8c799264458705812a3a83aac, type: 3}
-      propertyPath: colliders.Array.data[1]
+      propertyPath: 'colliders.Array.data[1]'
       value: 
       objectReference: {fileID: 0}
     - target: {fileID: 1366601933829253229, guid: 2ed48ce8c799264458705812a3a83aac, type: 3}
-      propertyPath: colliders.Array.data[2]
+      propertyPath: 'colliders.Array.data[2]'
       value: 
       objectReference: {fileID: 0}
     - target: {fileID: 1366601933829253229, guid: 2ed48ce8c799264458705812a3a83aac, type: 3}
-      propertyPath: colliders.Array.data[3]
+      propertyPath: 'colliders.Array.data[3]'
       value: 
       objectReference: {fileID: 0}
     - target: {fileID: 1366601933829253229, guid: 2ed48ce8c799264458705812a3a83aac, type: 3}
-      propertyPath: colliders.Array.data[4]
+      propertyPath: 'colliders.Array.data[4]'
       value: 
       objectReference: {fileID: 0}
     - target: {fileID: 1366601933829253229, guid: 2ed48ce8c799264458705812a3a83aac, type: 3}
-      propertyPath: colliders.Array.data[5]
+      propertyPath: 'colliders.Array.data[5]'
       value: 
       objectReference: {fileID: 0}
     - target: {fileID: 1366601933829253229, guid: 2ed48ce8c799264458705812a3a83aac, type: 3}
@@ -525,7 +521,7 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1366601933829253229, guid: 2ed48ce8c799264458705812a3a83aac, type: 3}
-      propertyPath: ignoreTransforms.Array.data[0]
+      propertyPath: 'ignoreTransforms.Array.data[0]'
       value: 
       objectReference: {fileID: 2031613549}
     - target: {fileID: 1366601933829253229, guid: 2ed48ce8c799264458705812a3a83aac, type: 3}
@@ -1224,27 +1220,27 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1366601933829253229, guid: 2ed48ce8c799264458705812a3a83aac, type: 3}
-      propertyPath: colliders.Array.data[0]
+      propertyPath: 'colliders.Array.data[0]'
       value: 
       objectReference: {fileID: 0}
     - target: {fileID: 1366601933829253229, guid: 2ed48ce8c799264458705812a3a83aac, type: 3}
-      propertyPath: colliders.Array.data[1]
+      propertyPath: 'colliders.Array.data[1]'
       value: 
       objectReference: {fileID: 0}
     - target: {fileID: 1366601933829253229, guid: 2ed48ce8c799264458705812a3a83aac, type: 3}
-      propertyPath: colliders.Array.data[2]
+      propertyPath: 'colliders.Array.data[2]'
       value: 
       objectReference: {fileID: 0}
     - target: {fileID: 1366601933829253229, guid: 2ed48ce8c799264458705812a3a83aac, type: 3}
-      propertyPath: colliders.Array.data[3]
+      propertyPath: 'colliders.Array.data[3]'
       value: 
       objectReference: {fileID: 0}
     - target: {fileID: 1366601933829253229, guid: 2ed48ce8c799264458705812a3a83aac, type: 3}
-      propertyPath: colliders.Array.data[4]
+      propertyPath: 'colliders.Array.data[4]'
       value: 
       objectReference: {fileID: 0}
     - target: {fileID: 1366601933829253229, guid: 2ed48ce8c799264458705812a3a83aac, type: 3}
-      propertyPath: colliders.Array.data[5]
+      propertyPath: 'colliders.Array.data[5]'
       value: 
       objectReference: {fileID: 0}
     - target: {fileID: 1366601933829253229, guid: 2ed48ce8c799264458705812a3a83aac, type: 3}
@@ -1256,7 +1252,7 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1366601933829253229, guid: 2ed48ce8c799264458705812a3a83aac, type: 3}
-      propertyPath: ignoreTransforms.Array.data[0]
+      propertyPath: 'ignoreTransforms.Array.data[0]'
       value: 
       objectReference: {fileID: 0}
     - target: {fileID: 1366601933829253229, guid: 2ed48ce8c799264458705812a3a83aac, type: 3}
@@ -1946,6 +1942,7 @@ MonoBehaviour:
   globalCollisionAllowOthers: 1
   globalCollisionFlags: 0
   _globalCollisionSerializationVersion: 1
+  globalIgnoredPhysBones: []
 --- !u!114 &68012197
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2049,8 +2046,8 @@ MonoBehaviour:
       ParentRotationOffset: {x: 0, y: 0, z: 0}
     totalLength: 1
     overflowList: []
-  cachedExecutionGroupIndex: 1
-  latestValidExecutionGroupIndex: 1
+  cachedExecutionGroupIndex: 2
+  latestValidExecutionGroupIndex: 2
   RotationAtRest: {x: -1.7774353, y: 0.5496622, z: -6.035858}
   RotationOffset: {x: 0, y: 0, z: 0}
   WorldUpTransform: {fileID: 1927983018}
@@ -3750,27 +3747,27 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1366601933829253229, guid: 2ed48ce8c799264458705812a3a83aac, type: 3}
-      propertyPath: colliders.Array.data[0]
+      propertyPath: 'colliders.Array.data[0]'
       value: 
       objectReference: {fileID: 0}
     - target: {fileID: 1366601933829253229, guid: 2ed48ce8c799264458705812a3a83aac, type: 3}
-      propertyPath: colliders.Array.data[1]
+      propertyPath: 'colliders.Array.data[1]'
       value: 
       objectReference: {fileID: 0}
     - target: {fileID: 1366601933829253229, guid: 2ed48ce8c799264458705812a3a83aac, type: 3}
-      propertyPath: colliders.Array.data[2]
+      propertyPath: 'colliders.Array.data[2]'
       value: 
       objectReference: {fileID: 0}
     - target: {fileID: 1366601933829253229, guid: 2ed48ce8c799264458705812a3a83aac, type: 3}
-      propertyPath: colliders.Array.data[3]
+      propertyPath: 'colliders.Array.data[3]'
       value: 
       objectReference: {fileID: 0}
     - target: {fileID: 1366601933829253229, guid: 2ed48ce8c799264458705812a3a83aac, type: 3}
-      propertyPath: colliders.Array.data[4]
+      propertyPath: 'colliders.Array.data[4]'
       value: 
       objectReference: {fileID: 0}
     - target: {fileID: 1366601933829253229, guid: 2ed48ce8c799264458705812a3a83aac, type: 3}
-      propertyPath: colliders.Array.data[5]
+      propertyPath: 'colliders.Array.data[5]'
       value: 
       objectReference: {fileID: 0}
     - target: {fileID: 1366601933829253229, guid: 2ed48ce8c799264458705812a3a83aac, type: 3}
@@ -3782,7 +3779,7 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1366601933829253229, guid: 2ed48ce8c799264458705812a3a83aac, type: 3}
-      propertyPath: ignoreTransforms.Array.data[0]
+      propertyPath: 'ignoreTransforms.Array.data[0]'
       value: 
       objectReference: {fileID: 0}
     - target: {fileID: 1366601933829253229, guid: 2ed48ce8c799264458705812a3a83aac, type: 3}
@@ -5244,6 +5241,9 @@ MeshRenderer:
   m_ReflectionProbeUsage: 1
   m_RayTracingMode: 2
   m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -5412,7 +5412,7 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4698088003249469408, guid: 6aa0e3f584d65ae4496441291900d923, type: 3}
-      propertyPath: ignoreTransforms.Array.data[0]
+      propertyPath: 'ignoreTransforms.Array.data[0]'
       value: 
       objectReference: {fileID: 0}
     - target: {fileID: 4698088003249469408, guid: 6aa0e3f584d65ae4496441291900d923, type: 3}
@@ -6391,7 +6391,7 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4698088003249469408, guid: 6aa0e3f584d65ae4496441291900d923, type: 3}
-      propertyPath: ignoreTransforms.Array.data[0]
+      propertyPath: 'ignoreTransforms.Array.data[0]'
       value: 
       objectReference: {fileID: 0}
     - target: {fileID: 4698088003249469408, guid: 6aa0e3f584d65ae4496441291900d923, type: 3}
@@ -6825,8 +6825,8 @@ MonoBehaviour:
       ParentRotationOffset: {x: 0, y: 0, z: 0}
     totalLength: 1
     overflowList: []
-  cachedExecutionGroupIndex: 0
-  latestValidExecutionGroupIndex: 0
+  cachedExecutionGroupIndex: 1
+  latestValidExecutionGroupIndex: 1
   RotationAtRest: {x: -0, y: 0, z: -0}
   RotationOffset: {x: 0, y: 0, z: 0}
   WorldUpTransform: {fileID: 1191322861}
@@ -9053,7 +9053,7 @@ PrefabInstance:
       value: -0.000000029802322
       objectReference: {fileID: 0}
     - target: {fileID: -2766413951026514399, guid: 54d2f7b340169df42bd20a76151781f5, type: 3}
-      propertyPath: m_Materials.Array.data[0]
+      propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 0df8c7da931d23344bc28c5974da8c7d, type: 2}
     - target: {fileID: -2241995309986121694, guid: 54d2f7b340169df42bd20a76151781f5, type: 3}
@@ -9273,19 +9273,19 @@ PrefabInstance:
       value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 1630794972795428178, guid: 54d2f7b340169df42bd20a76151781f5, type: 3}
-      propertyPath: m_Materials.Array.data[0]
+      propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: b3cd4167ddb0bf5429e2af0df261d16e, type: 2}
     - target: {fileID: 1630794972795428178, guid: 54d2f7b340169df42bd20a76151781f5, type: 3}
-      propertyPath: m_Materials.Array.data[1]
+      propertyPath: 'm_Materials.Array.data[1]'
       value: 
       objectReference: {fileID: 2100000, guid: c80ff6f22b1366140874c0e124242bdb, type: 2}
     - target: {fileID: 1630794972795428178, guid: 54d2f7b340169df42bd20a76151781f5, type: 3}
-      propertyPath: m_Materials.Array.data[2]
+      propertyPath: 'm_Materials.Array.data[2]'
       value: 
       objectReference: {fileID: 2100000, guid: e2b8c3a806f86054381e05fdd416be81, type: 2}
     - target: {fileID: 1630794972795428178, guid: 54d2f7b340169df42bd20a76151781f5, type: 3}
-      propertyPath: m_Materials.Array.data[3]
+      propertyPath: 'm_Materials.Array.data[3]'
       value: 
       objectReference: {fileID: 2100000, guid: af1d8dda1b1fbdc4a8399204944f2396, type: 2}
     - target: {fileID: 1810669255790989678, guid: 54d2f7b340169df42bd20a76151781f5, type: 3}
@@ -10432,8 +10432,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   version: 3
-  unityVersion: 2022.3.22f1
-  vrcfuryVersion: 1.1474.0
+  unityVersion: 6000.0.67f1
+  vrcfuryVersion: 1.1523.0
   somethingIsBroken: 0
   config:
     features: []
@@ -10459,8 +10459,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   version: 3
-  unityVersion: 2022.3.22f1
-  vrcfuryVersion: 1.1474.0
+  unityVersion: 6000.0.67f1
+  vrcfuryVersion: 1.1523.0
   somethingIsBroken: 0
   config:
     features: []
@@ -10487,8 +10487,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   version: 3
-  unityVersion: 2022.3.22f1
-  vrcfuryVersion: 1.1474.0
+  unityVersion: 6000.0.67f1
+  vrcfuryVersion: 1.1523.0
   somethingIsBroken: 0
   config:
     features: []
@@ -10514,8 +10514,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   version: 3
-  unityVersion: 2022.3.22f1
-  vrcfuryVersion: 1.1474.0
+  unityVersion: 6000.0.67f1
+  vrcfuryVersion: 1.1523.0
   somethingIsBroken: 0
   config:
     features: []
@@ -10541,8 +10541,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   version: 3
-  unityVersion: 2022.3.22f1
-  vrcfuryVersion: 1.1474.0
+  unityVersion: 6000.0.67f1
+  vrcfuryVersion: 1.1523.0
   somethingIsBroken: 0
   config:
     features: []
@@ -10598,6 +10598,7 @@ MonoBehaviour:
   MouthOpenBlendShapeName: Facial_Blends.Jaw_Down
   VisemeBlendShapes: []
   unityVersion: 2022.3.22f1
+  sdkVersion: 
   portraitCameraPositionOffset: {x: 0, y: 0, z: 0}
   portraitCameraRotationOffset: {x: 0, y: 1, z: 0, w: -0.00000004371139}
   networkIDs: []
@@ -12564,6 +12565,9 @@ MeshRenderer:
   m_ReflectionProbeUsage: 1
   m_RayTracingMode: 2
   m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -12635,8 +12639,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   version: 3
-  unityVersion: 2022.3.22f1
-  vrcfuryVersion: 1.1474.0
+  unityVersion: 6000.0.67f1
+  vrcfuryVersion: 1.1523.0
   somethingIsBroken: 0
   config:
     features: []
@@ -12662,8 +12666,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   version: 3
-  unityVersion: 2022.3.22f1
-  vrcfuryVersion: 1.1474.0
+  unityVersion: 6000.0.67f1
+  vrcfuryVersion: 1.1523.0
   somethingIsBroken: 0
   config:
     features: []
@@ -12690,8 +12694,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   version: 3
-  unityVersion: 2022.3.22f1
-  vrcfuryVersion: 1.1474.0
+  unityVersion: 6000.0.67f1
+  vrcfuryVersion: 1.1523.0
   somethingIsBroken: 0
   config:
     features: []
@@ -12717,8 +12721,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   version: 3
-  unityVersion: 2022.3.22f1
-  vrcfuryVersion: 1.1474.0
+  unityVersion: 6000.0.67f1
+  vrcfuryVersion: 1.1523.0
   somethingIsBroken: 0
   config:
     features: []
@@ -12774,6 +12778,7 @@ MonoBehaviour:
   MouthOpenBlendShapeName: Facial_Blends.Jaw_Down
   VisemeBlendShapes: []
   unityVersion: 2022.3.22f1
+  sdkVersion: 
   portraitCameraPositionOffset: {x: 0, y: 0, z: 0}
   portraitCameraRotationOffset: {x: 0, y: 1, z: 0, w: -0.00000004371139}
   networkIDs: []
@@ -13913,7 +13918,8 @@ AudioSource:
   m_Enabled: 1
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
-  m_audioClip: {fileID: 8300000, guid: e6147645591de244fb9b8f18bf910a68, type: 3}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 8300000, guid: e6147645591de244fb9b8f18bf910a68, type: 3}
   m_PlayOnAwake: 1
   m_Volume: 0
   m_Pitch: 0.5
@@ -14277,7 +14283,8 @@ AudioSource:
   m_Enabled: 1
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
-  m_audioClip: {fileID: 8300000, guid: e6147645591de244fb9b8f18bf910a68, type: 3}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 8300000, guid: e6147645591de244fb9b8f18bf910a68, type: 3}
   m_PlayOnAwake: 1
   m_Volume: 0
   m_Pitch: 0.5
@@ -15600,6 +15607,9 @@ MeshRenderer:
   m_ReflectionProbeUsage: 1
   m_RayTracingMode: 2
   m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -15694,7 +15704,8 @@ AudioSource:
   m_Enabled: 1
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
-  m_audioClip: {fileID: 8300000, guid: e6147645591de244fb9b8f18bf910a68, type: 3}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 8300000, guid: e6147645591de244fb9b8f18bf910a68, type: 3}
   m_PlayOnAwake: 1
   m_Volume: 0
   m_Pitch: 0.5
@@ -15829,7 +15840,7 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4698088003249469408, guid: 6aa0e3f584d65ae4496441291900d923, type: 3}
-      propertyPath: ignoreTransforms.Array.data[0]
+      propertyPath: 'ignoreTransforms.Array.data[0]'
       value: 
       objectReference: {fileID: 0}
     - target: {fileID: 4698088003249469408, guid: 6aa0e3f584d65ae4496441291900d923, type: 3}
@@ -15983,6 +15994,7 @@ MonoBehaviour:
   globalCollisionAllowOthers: 1
   globalCollisionFlags: 0
   _globalCollisionSerializationVersion: 1
+  globalIgnoredPhysBones: []
 --- !u!1 &523340543
 GameObject:
   m_ObjectHideFlags: 0
@@ -16034,6 +16046,9 @@ MeshRenderer:
   m_ReflectionProbeUsage: 1
   m_RayTracingMode: 2
   m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -17526,6 +17541,9 @@ MeshRenderer:
   m_ReflectionProbeUsage: 1
   m_RayTracingMode: 2
   m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -17912,7 +17930,7 @@ PrefabInstance:
       value: -0.000000029802322
       objectReference: {fileID: 0}
     - target: {fileID: -2766413951026514399, guid: 54d2f7b340169df42bd20a76151781f5, type: 3}
-      propertyPath: m_Materials.Array.data[0]
+      propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 0df8c7da931d23344bc28c5974da8c7d, type: 2}
     - target: {fileID: -2241995309986121694, guid: 54d2f7b340169df42bd20a76151781f5, type: 3}
@@ -18132,19 +18150,19 @@ PrefabInstance:
       value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 1630794972795428178, guid: 54d2f7b340169df42bd20a76151781f5, type: 3}
-      propertyPath: m_Materials.Array.data[0]
+      propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: b3cd4167ddb0bf5429e2af0df261d16e, type: 2}
     - target: {fileID: 1630794972795428178, guid: 54d2f7b340169df42bd20a76151781f5, type: 3}
-      propertyPath: m_Materials.Array.data[1]
+      propertyPath: 'm_Materials.Array.data[1]'
       value: 
       objectReference: {fileID: 2100000, guid: c80ff6f22b1366140874c0e124242bdb, type: 2}
     - target: {fileID: 1630794972795428178, guid: 54d2f7b340169df42bd20a76151781f5, type: 3}
-      propertyPath: m_Materials.Array.data[2]
+      propertyPath: 'm_Materials.Array.data[2]'
       value: 
       objectReference: {fileID: 2100000, guid: e2b8c3a806f86054381e05fdd416be81, type: 2}
     - target: {fileID: 1630794972795428178, guid: 54d2f7b340169df42bd20a76151781f5, type: 3}
-      propertyPath: m_Materials.Array.data[3]
+      propertyPath: 'm_Materials.Array.data[3]'
       value: 
       objectReference: {fileID: 2100000, guid: af1d8dda1b1fbdc4a8399204944f2396, type: 2}
     - target: {fileID: 1810669255790989678, guid: 54d2f7b340169df42bd20a76151781f5, type: 3}
@@ -18806,6 +18824,7 @@ MonoBehaviour:
   MouthOpenBlendShapeName: Facial_Blends.Jaw_Down
   VisemeBlendShapes: []
   unityVersion: 2022.3.22f1
+  sdkVersion: 
   portraitCameraPositionOffset: {x: 0, y: 0, z: 0}
   portraitCameraRotationOffset: {x: 0, y: 1, z: 0, w: -0.00000004371139}
   networkIDs: []
@@ -20572,8 +20591,8 @@ MonoBehaviour:
       ParentRotationOffset: {x: 0, y: 0, z: 0}
     totalLength: 1
     overflowList: []
-  cachedExecutionGroupIndex: 1
-  latestValidExecutionGroupIndex: 1
+  cachedExecutionGroupIndex: 2
+  latestValidExecutionGroupIndex: 2
   RotationAtRest: {x: 18.45792, y: 55.86763, z: 15.669644}
   RotationOffset: {x: 0, y: 0, z: 0}
   WorldUpTransform: {fileID: 1384204354}
@@ -21086,8 +21105,8 @@ MonoBehaviour:
       ParentRotationOffset: {x: 0, y: 0, z: 0}
     totalLength: 1
     overflowList: []
-  cachedExecutionGroupIndex: 1
-  latestValidExecutionGroupIndex: 1
+  cachedExecutionGroupIndex: 2
+  latestValidExecutionGroupIndex: 2
   RotationAtRest: {x: -5.234192, y: 0.1922631, z: 173.96391}
   RotationOffset: {x: 0, y: 0, z: 0}
   WorldUpTransform: {fileID: 1384204354}
@@ -21257,7 +21276,7 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4698088003249469408, guid: 6aa0e3f584d65ae4496441291900d923, type: 3}
-      propertyPath: ignoreTransforms.Array.data[0]
+      propertyPath: 'ignoreTransforms.Array.data[0]'
       value: 
       objectReference: {fileID: 0}
     - target: {fileID: 4698088003249469408, guid: 6aa0e3f584d65ae4496441291900d923, type: 3}
@@ -21478,6 +21497,9 @@ MeshRenderer:
   m_ReflectionProbeUsage: 1
   m_RayTracingMode: 2
   m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -21912,6 +21934,9 @@ MeshRenderer:
   m_ReflectionProbeUsage: 1
   m_RayTracingMode: 2
   m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -22419,6 +22444,7 @@ MonoBehaviour:
   globalCollisionAllowOthers: 1
   globalCollisionFlags: 0
   _globalCollisionSerializationVersion: 1
+  globalIgnoredPhysBones: []
 --- !u!1 &680183986 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -1215940177810698429, guid: 54d2f7b340169df42bd20a76151781f5, type: 3}
@@ -22752,8 +22778,8 @@ MonoBehaviour:
       ParentRotationOffset: {x: 0, y: 0, z: 0}
     totalLength: 1
     overflowList: []
-  cachedExecutionGroupIndex: 1
-  latestValidExecutionGroupIndex: 1
+  cachedExecutionGroupIndex: 2
+  latestValidExecutionGroupIndex: 2
   RotationAtRest: {x: -1.7774048, y: -0.5496826, z: 6.035894}
   RotationOffset: {x: 0, y: 0, z: 0}
   WorldUpTransform: {fileID: 1927983018}
@@ -22949,6 +22975,9 @@ MeshRenderer:
   m_ReflectionProbeUsage: 1
   m_RayTracingMode: 2
   m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -23085,8 +23114,8 @@ MonoBehaviour:
       ParentRotationOffset: {x: 0, y: 0, z: 0}
     totalLength: 1
     overflowList: []
-  cachedExecutionGroupIndex: 0
-  latestValidExecutionGroupIndex: 0
+  cachedExecutionGroupIndex: 1
+  latestValidExecutionGroupIndex: 1
   RotationAtRest: {x: -0, y: 0, z: -0}
   RotationOffset: {x: -0, y: -0, z: -0}
   WorldUpTransform: {fileID: 1384204305}
@@ -23686,9 +23715,8 @@ Light:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 765574155}
   m_Enabled: 1
-  serializedVersion: 10
+  serializedVersion: 11
   m_Type: 1
-  m_Shape: 0
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_Intensity: 1
   m_Range: 10
@@ -23738,8 +23766,12 @@ Light:
   m_BoundingSphereOverride: {x: 0, y: 0, z: 0, w: 0}
   m_UseBoundingSphereOverride: 0
   m_UseViewFrustumForShadowCasterCull: 1
+  m_ForceVisible: 0
   m_ShadowRadius: 0
   m_ShadowAngle: 0
+  m_LightUnit: 1
+  m_LuxAtDistance: 1
+  m_EnableSpotReflector: 1
 --- !u!4 &765574157
 Transform:
   m_ObjectHideFlags: 0
@@ -23867,8 +23899,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   version: 10
-  unityVersion: 2022.3.22f1
-  vrcfuryVersion: 1.1474.0
+  unityVersion: 6000.0.67f1
+  vrcfuryVersion: 1.1523.0
   autoRenderer: 0
   autoPosition: 1
   position: {x: 0, y: 0, z: 0}
@@ -23964,8 +23996,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   version: 3
-  unityVersion: 2022.3.22f1
-  vrcfuryVersion: 1.1474.0
+  unityVersion: 6000.0.67f1
+  vrcfuryVersion: 1.1523.0
   somethingIsBroken: 0
   config:
     features: []
@@ -23984,6 +24016,7 @@ MonoBehaviour:
           - rid: 3453823948811141195
         saved: 0
         slider: 0
+        sliderBitWidthOverride: 0
         sliderInactiveAtZero: 0
         securityEnabled: 0
         defaultOn: 0
@@ -24202,27 +24235,27 @@ PrefabInstance:
       value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 1366601933829253229, guid: 2ed48ce8c799264458705812a3a83aac, type: 3}
-      propertyPath: colliders.Array.data[0]
+      propertyPath: 'colliders.Array.data[0]'
       value: 
       objectReference: {fileID: 59237833}
     - target: {fileID: 1366601933829253229, guid: 2ed48ce8c799264458705812a3a83aac, type: 3}
-      propertyPath: colliders.Array.data[1]
+      propertyPath: 'colliders.Array.data[1]'
       value: 
       objectReference: {fileID: 0}
     - target: {fileID: 1366601933829253229, guid: 2ed48ce8c799264458705812a3a83aac, type: 3}
-      propertyPath: colliders.Array.data[2]
+      propertyPath: 'colliders.Array.data[2]'
       value: 
       objectReference: {fileID: 0}
     - target: {fileID: 1366601933829253229, guid: 2ed48ce8c799264458705812a3a83aac, type: 3}
-      propertyPath: colliders.Array.data[3]
+      propertyPath: 'colliders.Array.data[3]'
       value: 
       objectReference: {fileID: 0}
     - target: {fileID: 1366601933829253229, guid: 2ed48ce8c799264458705812a3a83aac, type: 3}
-      propertyPath: colliders.Array.data[4]
+      propertyPath: 'colliders.Array.data[4]'
       value: 
       objectReference: {fileID: 0}
     - target: {fileID: 1366601933829253229, guid: 2ed48ce8c799264458705812a3a83aac, type: 3}
-      propertyPath: colliders.Array.data[5]
+      propertyPath: 'colliders.Array.data[5]'
       value: 
       objectReference: {fileID: 0}
     - target: {fileID: 1366601933829253229, guid: 2ed48ce8c799264458705812a3a83aac, type: 3}
@@ -24234,7 +24267,7 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1366601933829253229, guid: 2ed48ce8c799264458705812a3a83aac, type: 3}
-      propertyPath: ignoreTransforms.Array.data[0]
+      propertyPath: 'ignoreTransforms.Array.data[0]'
       value: 
       objectReference: {fileID: 0}
     - target: {fileID: 1366601933829253229, guid: 2ed48ce8c799264458705812a3a83aac, type: 3}
@@ -24439,6 +24472,7 @@ MonoBehaviour:
   globalCollisionAllowOthers: 1
   globalCollisionFlags: 0
   _globalCollisionSerializationVersion: 1
+  globalIgnoredPhysBones: []
 --- !u!1 &795420357
 GameObject:
   m_ObjectHideFlags: 0
@@ -25076,11 +25110,11 @@ PrefabInstance:
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 1630794972795428178, guid: c7d054404b2a07a4a9e73ea362890c03, type: 3}
-      propertyPath: m_Materials.Array.data[0]
+      propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 34c9eaf13aa8f4748a04976b5674fda6, type: 2}
     - target: {fileID: 1630794972795428178, guid: c7d054404b2a07a4a9e73ea362890c03, type: 3}
-      propertyPath: m_Materials.Array.data[1]
+      propertyPath: 'm_Materials.Array.data[1]'
       value: 
       objectReference: {fileID: 2100000, guid: c80ff6f22b1366140874c0e124242bdb, type: 2}
     - target: {fileID: 2246372842161327034, guid: c7d054404b2a07a4a9e73ea362890c03, type: 3}
@@ -26053,6 +26087,9 @@ MeshRenderer:
   m_ReflectionProbeUsage: 1
   m_RayTracingMode: 2
   m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -26397,6 +26434,9 @@ MeshRenderer:
   m_ReflectionProbeUsage: 1
   m_RayTracingMode: 2
   m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -27042,8 +27082,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   version: 10
-  unityVersion: 2022.3.22f1
-  vrcfuryVersion: 1.1474.0
+  unityVersion: 6000.0.67f1
+  vrcfuryVersion: 1.1523.0
   autoRenderer: 0
   autoPosition: 1
   position: {x: 0, y: 0, z: 0}
@@ -27139,8 +27179,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   version: 3
-  unityVersion: 2022.3.22f1
-  vrcfuryVersion: 1.1474.0
+  unityVersion: 6000.0.67f1
+  vrcfuryVersion: 1.1523.0
   somethingIsBroken: 0
   config:
     features: []
@@ -27159,6 +27199,7 @@ MonoBehaviour:
           - rid: 3453823948811141195
         saved: 0
         slider: 0
+        sliderBitWidthOverride: 0
         sliderInactiveAtZero: 0
         securityEnabled: 0
         defaultOn: 0
@@ -29140,8 +29181,8 @@ MonoBehaviour:
       ParentRotationOffset: {x: 0, y: 0, z: 0}
     totalLength: 1
     overflowList: []
-  cachedExecutionGroupIndex: 2
-  latestValidExecutionGroupIndex: 2
+  cachedExecutionGroupIndex: 1
+  latestValidExecutionGroupIndex: 1
   RotationAtRest: {x: -1.7774353, y: 0.5496622, z: -6.035858}
   RotationOffset: {x: 0, y: 0, z: 0}
   WorldUpTransform: {fileID: 1384204354}
@@ -29214,6 +29255,7 @@ MonoBehaviour:
   globalCollisionAllowOthers: 1
   globalCollisionFlags: 0
   _globalCollisionSerializationVersion: 1
+  globalIgnoredPhysBones: []
 --- !u!4 &972829380 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5035139795775527523, guid: 54d2f7b340169df42bd20a76151781f5, type: 3}
@@ -29340,27 +29382,27 @@ PrefabInstance:
       value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 1366601933829253229, guid: 2ed48ce8c799264458705812a3a83aac, type: 3}
-      propertyPath: colliders.Array.data[0]
+      propertyPath: 'colliders.Array.data[0]'
       value: 
       objectReference: {fileID: 0}
     - target: {fileID: 1366601933829253229, guid: 2ed48ce8c799264458705812a3a83aac, type: 3}
-      propertyPath: colliders.Array.data[1]
+      propertyPath: 'colliders.Array.data[1]'
       value: 
       objectReference: {fileID: 0}
     - target: {fileID: 1366601933829253229, guid: 2ed48ce8c799264458705812a3a83aac, type: 3}
-      propertyPath: colliders.Array.data[2]
+      propertyPath: 'colliders.Array.data[2]'
       value: 
       objectReference: {fileID: 0}
     - target: {fileID: 1366601933829253229, guid: 2ed48ce8c799264458705812a3a83aac, type: 3}
-      propertyPath: colliders.Array.data[3]
+      propertyPath: 'colliders.Array.data[3]'
       value: 
       objectReference: {fileID: 0}
     - target: {fileID: 1366601933829253229, guid: 2ed48ce8c799264458705812a3a83aac, type: 3}
-      propertyPath: colliders.Array.data[4]
+      propertyPath: 'colliders.Array.data[4]'
       value: 
       objectReference: {fileID: 0}
     - target: {fileID: 1366601933829253229, guid: 2ed48ce8c799264458705812a3a83aac, type: 3}
-      propertyPath: colliders.Array.data[5]
+      propertyPath: 'colliders.Array.data[5]'
       value: 
       objectReference: {fileID: 0}
     - target: {fileID: 1366601933829253229, guid: 2ed48ce8c799264458705812a3a83aac, type: 3}
@@ -29372,7 +29414,7 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1366601933829253229, guid: 2ed48ce8c799264458705812a3a83aac, type: 3}
-      propertyPath: ignoreTransforms.Array.data[0]
+      propertyPath: 'ignoreTransforms.Array.data[0]'
       value: 
       objectReference: {fileID: 0}
     - target: {fileID: 1366601933829253229, guid: 2ed48ce8c799264458705812a3a83aac, type: 3}
@@ -30089,6 +30131,9 @@ MeshRenderer:
   m_ReflectionProbeUsage: 1
   m_RayTracingMode: 2
   m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -30684,27 +30729,27 @@ PrefabInstance:
       value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 1366601933829253229, guid: 2ed48ce8c799264458705812a3a83aac, type: 3}
-      propertyPath: colliders.Array.data[0]
+      propertyPath: 'colliders.Array.data[0]'
       value: 
       objectReference: {fileID: 1085311019}
     - target: {fileID: 1366601933829253229, guid: 2ed48ce8c799264458705812a3a83aac, type: 3}
-      propertyPath: colliders.Array.data[1]
+      propertyPath: 'colliders.Array.data[1]'
       value: 
       objectReference: {fileID: 0}
     - target: {fileID: 1366601933829253229, guid: 2ed48ce8c799264458705812a3a83aac, type: 3}
-      propertyPath: colliders.Array.data[2]
+      propertyPath: 'colliders.Array.data[2]'
       value: 
       objectReference: {fileID: 0}
     - target: {fileID: 1366601933829253229, guid: 2ed48ce8c799264458705812a3a83aac, type: 3}
-      propertyPath: colliders.Array.data[3]
+      propertyPath: 'colliders.Array.data[3]'
       value: 
       objectReference: {fileID: 0}
     - target: {fileID: 1366601933829253229, guid: 2ed48ce8c799264458705812a3a83aac, type: 3}
-      propertyPath: colliders.Array.data[4]
+      propertyPath: 'colliders.Array.data[4]'
       value: 
       objectReference: {fileID: 0}
     - target: {fileID: 1366601933829253229, guid: 2ed48ce8c799264458705812a3a83aac, type: 3}
-      propertyPath: colliders.Array.data[5]
+      propertyPath: 'colliders.Array.data[5]'
       value: 
       objectReference: {fileID: 0}
     - target: {fileID: 1366601933829253229, guid: 2ed48ce8c799264458705812a3a83aac, type: 3}
@@ -30716,7 +30761,7 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1366601933829253229, guid: 2ed48ce8c799264458705812a3a83aac, type: 3}
-      propertyPath: ignoreTransforms.Array.data[0]
+      propertyPath: 'ignoreTransforms.Array.data[0]'
       value: 
       objectReference: {fileID: 0}
     - target: {fileID: 1366601933829253229, guid: 2ed48ce8c799264458705812a3a83aac, type: 3}
@@ -31785,6 +31830,7 @@ MonoBehaviour:
   globalCollisionAllowOthers: 1
   globalCollisionFlags: 0
   _globalCollisionSerializationVersion: 1
+  globalIgnoredPhysBones: []
 --- !u!4 &1089285065 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8785870426075590770, guid: 3e93575d2aa020a45bece62fef9ffc12, type: 3}
@@ -32144,8 +32190,8 @@ MonoBehaviour:
       ParentRotationOffset: {x: 0, y: 0, z: 0}
     totalLength: 1
     overflowList: []
-  cachedExecutionGroupIndex: 1
-  latestValidExecutionGroupIndex: 1
+  cachedExecutionGroupIndex: 0
+  latestValidExecutionGroupIndex: 0
   RotationAtRest: {x: -0, y: 0, z: 0}
   RotationOffset: {x: 0, y: -0, z: -0}
   WorldUpTransform: {fileID: 648113987}
@@ -35524,8 +35570,8 @@ MonoBehaviour:
       ParentRotationOffset: {x: 0, y: 0, z: 0}
     totalLength: 1
     overflowList: []
-  cachedExecutionGroupIndex: 1
-  latestValidExecutionGroupIndex: 1
+  cachedExecutionGroupIndex: 0
+  latestValidExecutionGroupIndex: 0
   RotationAtRest: {x: -0, y: 0, z: 0}
   RotationOffset: {x: 0, y: -0, z: -0}
   WorldUpTransform: {fileID: 251655464}
@@ -36000,27 +36046,27 @@ PrefabInstance:
       value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 1366601933829253229, guid: 2ed48ce8c799264458705812a3a83aac, type: 3}
-      propertyPath: colliders.Array.data[0]
+      propertyPath: 'colliders.Array.data[0]'
       value: 
       objectReference: {fileID: 661067762}
     - target: {fileID: 1366601933829253229, guid: 2ed48ce8c799264458705812a3a83aac, type: 3}
-      propertyPath: colliders.Array.data[1]
+      propertyPath: 'colliders.Array.data[1]'
       value: 
       objectReference: {fileID: 0}
     - target: {fileID: 1366601933829253229, guid: 2ed48ce8c799264458705812a3a83aac, type: 3}
-      propertyPath: colliders.Array.data[2]
+      propertyPath: 'colliders.Array.data[2]'
       value: 
       objectReference: {fileID: 0}
     - target: {fileID: 1366601933829253229, guid: 2ed48ce8c799264458705812a3a83aac, type: 3}
-      propertyPath: colliders.Array.data[3]
+      propertyPath: 'colliders.Array.data[3]'
       value: 
       objectReference: {fileID: 0}
     - target: {fileID: 1366601933829253229, guid: 2ed48ce8c799264458705812a3a83aac, type: 3}
-      propertyPath: colliders.Array.data[4]
+      propertyPath: 'colliders.Array.data[4]'
       value: 
       objectReference: {fileID: 0}
     - target: {fileID: 1366601933829253229, guid: 2ed48ce8c799264458705812a3a83aac, type: 3}
-      propertyPath: colliders.Array.data[5]
+      propertyPath: 'colliders.Array.data[5]'
       value: 
       objectReference: {fileID: 0}
     - target: {fileID: 1366601933829253229, guid: 2ed48ce8c799264458705812a3a83aac, type: 3}
@@ -36032,7 +36078,7 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1366601933829253229, guid: 2ed48ce8c799264458705812a3a83aac, type: 3}
-      propertyPath: ignoreTransforms.Array.data[0]
+      propertyPath: 'ignoreTransforms.Array.data[0]'
       value: 
       objectReference: {fileID: 777417385}
     - target: {fileID: 1366601933829253229, guid: 2ed48ce8c799264458705812a3a83aac, type: 3}
@@ -36454,11 +36500,11 @@ PrefabInstance:
       value: -0.052517384
       objectReference: {fileID: 0}
     - target: {fileID: 752580321862493026, guid: 3e93575d2aa020a45bece62fef9ffc12, type: 3}
-      propertyPath: m_Materials.Array.data[0]
+      propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: f51e7a8b3f3d0264a93a7d0471e1fe3c, type: 2}
     - target: {fileID: 752580321862493026, guid: 3e93575d2aa020a45bece62fef9ffc12, type: 3}
-      propertyPath: m_Materials.Array.data[1]
+      propertyPath: 'm_Materials.Array.data[1]'
       value: 
       objectReference: {fileID: 2100000, guid: e2b8c3a806f86054381e05fdd416be81, type: 2}
     - target: {fileID: 845221186938623883, guid: 3e93575d2aa020a45bece62fef9ffc12, type: 3}
@@ -36526,15 +36572,15 @@ PrefabInstance:
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 1630794972795428178, guid: 3e93575d2aa020a45bece62fef9ffc12, type: 3}
-      propertyPath: m_Materials.Array.data[0]
+      propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 0df8c7da931d23344bc28c5974da8c7d, type: 2}
     - target: {fileID: 1630794972795428178, guid: 3e93575d2aa020a45bece62fef9ffc12, type: 3}
-      propertyPath: m_Materials.Array.data[1]
+      propertyPath: 'm_Materials.Array.data[1]'
       value: 
       objectReference: {fileID: 2100000, guid: e2b8c3a806f86054381e05fdd416be81, type: 2}
     - target: {fileID: 1630794972795428178, guid: 3e93575d2aa020a45bece62fef9ffc12, type: 3}
-      propertyPath: m_BlendShapeWeights.Array.data[0]
+      propertyPath: 'm_BlendShapeWeights.Array.data[0]'
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2074602928709634342, guid: 3e93575d2aa020a45bece62fef9ffc12, type: 3}
@@ -37348,8 +37394,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   version: 3
-  unityVersion: 2022.3.22f1
-  vrcfuryVersion: 1.1474.0
+  unityVersion: 6000.0.67f1
+  vrcfuryVersion: 1.1523.0
   somethingIsBroken: 0
   config:
     features: []
@@ -37375,8 +37421,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   version: 3
-  unityVersion: 2022.3.22f1
-  vrcfuryVersion: 1.1474.0
+  unityVersion: 6000.0.67f1
+  vrcfuryVersion: 1.1523.0
   somethingIsBroken: 0
   config:
     features: []
@@ -37403,8 +37449,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   version: 3
-  unityVersion: 2022.3.22f1
-  vrcfuryVersion: 1.1474.0
+  unityVersion: 6000.0.67f1
+  vrcfuryVersion: 1.1523.0
   somethingIsBroken: 0
   config:
     features: []
@@ -37430,8 +37476,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   version: 3
-  unityVersion: 2022.3.22f1
-  vrcfuryVersion: 1.1474.0
+  unityVersion: 6000.0.67f1
+  vrcfuryVersion: 1.1523.0
   somethingIsBroken: 0
   config:
     features: []
@@ -37457,8 +37503,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   version: 3
-  unityVersion: 2022.3.22f1
-  vrcfuryVersion: 1.1474.0
+  unityVersion: 6000.0.67f1
+  vrcfuryVersion: 1.1523.0
   somethingIsBroken: 0
   config:
     features: []
@@ -37514,6 +37560,7 @@ MonoBehaviour:
   MouthOpenBlendShapeName: Facial_Blends.Jaw_Down
   VisemeBlendShapes: []
   unityVersion: 2022.3.22f1
+  sdkVersion: 
   portraitCameraPositionOffset: {x: 0, y: 0, z: 0}
   portraitCameraRotationOffset: {x: 0, y: 1, z: 0, w: -0.00000004371139}
   networkIDs: []
@@ -39157,8 +39204,8 @@ MonoBehaviour:
       ParentRotationOffset: {x: 0, y: 0, z: 0}
     totalLength: 1
     overflowList: []
-  cachedExecutionGroupIndex: 2
-  latestValidExecutionGroupIndex: 2
+  cachedExecutionGroupIndex: 1
+  latestValidExecutionGroupIndex: 1
   RotationAtRest: {x: -1.7774048, y: -0.5496826, z: 6.035894}
   RotationOffset: {x: 0, y: 0, z: 0}
   WorldUpTransform: {fileID: 1384204354}
@@ -40779,8 +40826,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   version: 3
-  unityVersion: 2022.3.22f1
-  vrcfuryVersion: 1.1474.0
+  unityVersion: 6000.0.67f1
+  vrcfuryVersion: 1.1523.0
   somethingIsBroken: 0
   config:
     features: []
@@ -40799,6 +40846,7 @@ MonoBehaviour:
           - rid: 2589806632127955282
         saved: 1
         slider: 0
+        sliderBitWidthOverride: 0
         sliderInactiveAtZero: 0
         securityEnabled: 0
         defaultOn: 1
@@ -40875,9 +40923,8 @@ Light:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1316452544}
   m_Enabled: 1
-  serializedVersion: 10
+  serializedVersion: 11
   m_Type: 1
-  m_Shape: 0
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_Intensity: 0.01
   m_Range: 10
@@ -40927,8 +40974,12 @@ Light:
   m_BoundingSphereOverride: {x: 0, y: 0, z: 0, w: 0}
   m_UseBoundingSphereOverride: 0
   m_UseViewFrustumForShadowCasterCull: 1
+  m_ForceVisible: 0
   m_ShadowRadius: 0
   m_ShadowAngle: 0
+  m_LightUnit: 1
+  m_LuxAtDistance: 1
+  m_EnableSpotReflector: 1
 --- !u!4 &1316452546
 Transform:
   m_ObjectHideFlags: 0
@@ -41851,8 +41902,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   version: 3
-  unityVersion: 2022.3.22f1
-  vrcfuryVersion: 1.1474.0
+  unityVersion: 6000.0.67f1
+  vrcfuryVersion: 1.1523.0
   somethingIsBroken: 0
   config:
     features: []
@@ -41878,8 +41929,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   version: 3
-  unityVersion: 2022.3.22f1
-  vrcfuryVersion: 1.1474.0
+  unityVersion: 6000.0.67f1
+  vrcfuryVersion: 1.1523.0
   somethingIsBroken: 0
   config:
     features: []
@@ -41906,8 +41957,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   version: 3
-  unityVersion: 2022.3.22f1
-  vrcfuryVersion: 1.1474.0
+  unityVersion: 6000.0.67f1
+  vrcfuryVersion: 1.1523.0
   somethingIsBroken: 0
   config:
     features: []
@@ -41933,8 +41984,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   version: 3
-  unityVersion: 2022.3.22f1
-  vrcfuryVersion: 1.1474.0
+  unityVersion: 6000.0.67f1
+  vrcfuryVersion: 1.1523.0
   somethingIsBroken: 0
   config:
     features: []
@@ -41960,8 +42011,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   version: 3
-  unityVersion: 2022.3.22f1
-  vrcfuryVersion: 1.1474.0
+  unityVersion: 6000.0.67f1
+  vrcfuryVersion: 1.1523.0
   somethingIsBroken: 0
   config:
     features: []
@@ -42632,11 +42683,11 @@ PrefabInstance:
       value: -0.052517384
       objectReference: {fileID: 0}
     - target: {fileID: 752580321862493026, guid: 3e93575d2aa020a45bece62fef9ffc12, type: 3}
-      propertyPath: m_Materials.Array.data[0]
+      propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: f51e7a8b3f3d0264a93a7d0471e1fe3c, type: 2}
     - target: {fileID: 752580321862493026, guid: 3e93575d2aa020a45bece62fef9ffc12, type: 3}
-      propertyPath: m_Materials.Array.data[1]
+      propertyPath: 'm_Materials.Array.data[1]'
       value: 
       objectReference: {fileID: 2100000, guid: e2b8c3a806f86054381e05fdd416be81, type: 2}
     - target: {fileID: 845221186938623883, guid: 3e93575d2aa020a45bece62fef9ffc12, type: 3}
@@ -42704,15 +42755,15 @@ PrefabInstance:
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 1630794972795428178, guid: 3e93575d2aa020a45bece62fef9ffc12, type: 3}
-      propertyPath: m_Materials.Array.data[0]
+      propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 0df8c7da931d23344bc28c5974da8c7d, type: 2}
     - target: {fileID: 1630794972795428178, guid: 3e93575d2aa020a45bece62fef9ffc12, type: 3}
-      propertyPath: m_Materials.Array.data[1]
+      propertyPath: 'm_Materials.Array.data[1]'
       value: 
       objectReference: {fileID: 2100000, guid: e2b8c3a806f86054381e05fdd416be81, type: 2}
     - target: {fileID: 1630794972795428178, guid: 3e93575d2aa020a45bece62fef9ffc12, type: 3}
-      propertyPath: m_BlendShapeWeights.Array.data[0]
+      propertyPath: 'm_BlendShapeWeights.Array.data[0]'
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2074602928709634342, guid: 3e93575d2aa020a45bece62fef9ffc12, type: 3}
@@ -43542,8 +43593,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   version: 3
-  unityVersion: 2022.3.22f1
-  vrcfuryVersion: 1.1474.0
+  unityVersion: 6000.0.67f1
+  vrcfuryVersion: 1.1523.0
   somethingIsBroken: 0
   config:
     features: []
@@ -43569,8 +43620,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   version: 3
-  unityVersion: 2022.3.22f1
-  vrcfuryVersion: 1.1474.0
+  unityVersion: 6000.0.67f1
+  vrcfuryVersion: 1.1523.0
   somethingIsBroken: 0
   config:
     features: []
@@ -43597,8 +43648,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   version: 3
-  unityVersion: 2022.3.22f1
-  vrcfuryVersion: 1.1474.0
+  unityVersion: 6000.0.67f1
+  vrcfuryVersion: 1.1523.0
   somethingIsBroken: 0
   config:
     features: []
@@ -43624,8 +43675,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   version: 3
-  unityVersion: 2022.3.22f1
-  vrcfuryVersion: 1.1474.0
+  unityVersion: 6000.0.67f1
+  vrcfuryVersion: 1.1523.0
   somethingIsBroken: 0
   config:
     features: []
@@ -43651,8 +43702,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   version: 3
-  unityVersion: 2022.3.22f1
-  vrcfuryVersion: 1.1474.0
+  unityVersion: 6000.0.67f1
+  vrcfuryVersion: 1.1523.0
   somethingIsBroken: 0
   config:
     features: []
@@ -43708,6 +43759,7 @@ MonoBehaviour:
   MouthOpenBlendShapeName: Facial_Blends.Jaw_Down
   VisemeBlendShapes: []
   unityVersion: 2022.3.22f1
+  sdkVersion: 
   portraitCameraPositionOffset: {x: 0, y: 0, z: 0}
   portraitCameraRotationOffset: {x: 0, y: 1, z: 0, w: -0.00000004371139}
   networkIDs: []
@@ -44308,7 +44360,7 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: -8758485149229719320, guid: 3e93575d2aa020a45bece62fef9ffc12, type: 3}
-      propertyPath: m_Materials.Array.data[0]
+      propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 3debd31f96aa4a61ade7ebcd3e61104c, type: 2}
     - target: {fileID: -8679921383154817045, guid: 3e93575d2aa020a45bece62fef9ffc12, type: 3}
@@ -44540,11 +44592,11 @@ PrefabInstance:
       value: -0.052517384
       objectReference: {fileID: 0}
     - target: {fileID: 752580321862493026, guid: 3e93575d2aa020a45bece62fef9ffc12, type: 3}
-      propertyPath: m_Materials.Array.data[0]
+      propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: f51e7a8b3f3d0264a93a7d0471e1fe3c, type: 2}
     - target: {fileID: 752580321862493026, guid: 3e93575d2aa020a45bece62fef9ffc12, type: 3}
-      propertyPath: m_Materials.Array.data[1]
+      propertyPath: 'm_Materials.Array.data[1]'
       value: 
       objectReference: {fileID: 2100000, guid: e2b8c3a806f86054381e05fdd416be81, type: 2}
     - target: {fileID: 845221186938623883, guid: 3e93575d2aa020a45bece62fef9ffc12, type: 3}
@@ -44565,7 +44617,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 3e93575d2aa020a45bece62fef9ffc12, type: 3}
       propertyPath: m_Name
-      value: ncho_[evil]
+      value: 'ncho_[evil]'
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 3e93575d2aa020a45bece62fef9ffc12, type: 3}
       propertyPath: m_IsActive
@@ -44612,15 +44664,15 @@ PrefabInstance:
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 1630794972795428178, guid: 3e93575d2aa020a45bece62fef9ffc12, type: 3}
-      propertyPath: m_Materials.Array.data[0]
+      propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 0df8c7da931d23344bc28c5974da8c7d, type: 2}
     - target: {fileID: 1630794972795428178, guid: 3e93575d2aa020a45bece62fef9ffc12, type: 3}
-      propertyPath: m_Materials.Array.data[1]
+      propertyPath: 'm_Materials.Array.data[1]'
       value: 
       objectReference: {fileID: 2100000, guid: e2b8c3a806f86054381e05fdd416be81, type: 2}
     - target: {fileID: 1630794972795428178, guid: 3e93575d2aa020a45bece62fef9ffc12, type: 3}
-      propertyPath: m_BlendShapeWeights.Array.data[0]
+      propertyPath: 'm_BlendShapeWeights.Array.data[0]'
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2074602928709634342, guid: 3e93575d2aa020a45bece62fef9ffc12, type: 3}
@@ -45306,8 +45358,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   version: 3
-  unityVersion: 2022.3.22f1
-  vrcfuryVersion: 1.1474.0
+  unityVersion: 6000.0.67f1
+  vrcfuryVersion: 1.1523.0
   somethingIsBroken: 0
   config:
     features: []
@@ -45334,8 +45386,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   version: 3
-  unityVersion: 2022.3.22f1
-  vrcfuryVersion: 1.1474.0
+  unityVersion: 6000.0.67f1
+  vrcfuryVersion: 1.1523.0
   somethingIsBroken: 0
   config:
     features: []
@@ -45361,8 +45413,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   version: 3
-  unityVersion: 2022.3.22f1
-  vrcfuryVersion: 1.1474.0
+  unityVersion: 6000.0.67f1
+  vrcfuryVersion: 1.1523.0
   somethingIsBroken: 0
   config:
     features: []
@@ -45388,8 +45440,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   version: 3
-  unityVersion: 2022.3.22f1
-  vrcfuryVersion: 1.1474.0
+  unityVersion: 6000.0.67f1
+  vrcfuryVersion: 1.1523.0
   somethingIsBroken: 0
   config:
     features: []
@@ -45445,6 +45497,7 @@ MonoBehaviour:
   MouthOpenBlendShapeName: Facial_Blends.Jaw_Down
   VisemeBlendShapes: []
   unityVersion: 2022.3.22f1
+  sdkVersion: 
   portraitCameraPositionOffset: {x: 0, y: 0, z: 0}
   portraitCameraRotationOffset: {x: 0, y: 1, z: 0, w: -0.00000004371139}
   networkIDs: []
@@ -45981,8 +46034,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   version: 3
-  unityVersion: 2022.3.22f1
-  vrcfuryVersion: 1.1474.0
+  unityVersion: 6000.0.67f1
+  vrcfuryVersion: 1.1523.0
   somethingIsBroken: 0
   config:
     features: []
@@ -46901,8 +46954,8 @@ MonoBehaviour:
       ParentRotationOffset: {x: 0, y: 0, z: 0}
     totalLength: 1
     overflowList: []
-  cachedExecutionGroupIndex: 2
-  latestValidExecutionGroupIndex: 2
+  cachedExecutionGroupIndex: 1
+  latestValidExecutionGroupIndex: 1
   RotationAtRest: {x: 18.45792, y: 55.86763, z: 15.669644}
   RotationOffset: {x: 0, y: 0, z: 0}
   WorldUpTransform: {fileID: 1927983018}
@@ -47379,7 +47432,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 3e93575d2aa020a45bece62fef9ffc12, type: 3}
       propertyPath: m_Name
-      value: ncho_[quest]
+      value: 'ncho_[quest]'
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 3e93575d2aa020a45bece62fef9ffc12, type: 3}
       propertyPath: m_IsActive
@@ -47426,11 +47479,11 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1630794972795428178, guid: 3e93575d2aa020a45bece62fef9ffc12, type: 3}
-      propertyPath: m_Materials.Array.data[0]
+      propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 56fbc52be04fc454d82f464f7c685ae2, type: 2}
     - target: {fileID: 1630794972795428178, guid: 3e93575d2aa020a45bece62fef9ffc12, type: 3}
-      propertyPath: m_Materials.Array.data[1]
+      propertyPath: 'm_Materials.Array.data[1]'
       value: 
       objectReference: {fileID: 0}
     - target: {fileID: 2074602928709634342, guid: 3e93575d2aa020a45bece62fef9ffc12, type: 3}
@@ -47992,8 +48045,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   version: 3
-  unityVersion: 2022.3.22f1
-  vrcfuryVersion: 1.1474.0
+  unityVersion: 6000.0.67f1
+  vrcfuryVersion: 1.1523.0
   somethingIsBroken: 0
   config:
     features: []
@@ -48019,8 +48072,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   version: 3
-  unityVersion: 2022.3.22f1
-  vrcfuryVersion: 1.1474.0
+  unityVersion: 6000.0.67f1
+  vrcfuryVersion: 1.1523.0
   somethingIsBroken: 0
   config:
     features: []
@@ -48046,8 +48099,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   version: 3
-  unityVersion: 2022.3.22f1
-  vrcfuryVersion: 1.1474.0
+  unityVersion: 6000.0.67f1
+  vrcfuryVersion: 1.1523.0
   somethingIsBroken: 0
   config:
     features: []
@@ -48103,6 +48156,7 @@ MonoBehaviour:
   MouthOpenBlendShapeName: Facial_Blends.Jaw_Down
   VisemeBlendShapes: []
   unityVersion: 2022.3.22f1
+  sdkVersion: 
   portraitCameraPositionOffset: {x: 0, y: 0, z: 0}
   portraitCameraRotationOffset: {x: 0, y: 1, z: 0, w: -0.00000004371139}
   networkIDs: []
@@ -50039,8 +50093,8 @@ MonoBehaviour:
       ParentRotationOffset: {x: 0, y: 0, z: 0}
     totalLength: 1
     overflowList: []
-  cachedExecutionGroupIndex: 0
-  latestValidExecutionGroupIndex: 0
+  cachedExecutionGroupIndex: 1
+  latestValidExecutionGroupIndex: 1
   RotationAtRest: {x: -0, y: 0, z: 0}
   RotationOffset: {x: 0, y: -0, z: 0}
   WorldUpTransform: {fileID: 1831474644}
@@ -50069,8 +50123,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   version: 3
-  unityVersion: 2022.3.22f1
-  vrcfuryVersion: 1.1474.0
+  unityVersion: 6000.0.67f1
+  vrcfuryVersion: 1.1523.0
   somethingIsBroken: 0
   config:
     features: []
@@ -50089,6 +50143,7 @@ MonoBehaviour:
           - rid: 2589806632127955282
         saved: 1
         slider: 0
+        sliderBitWidthOverride: 0
         sliderInactiveAtZero: 0
         securityEnabled: 0
         defaultOn: 1
@@ -53893,8 +53948,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   version: 3
-  unityVersion: 2022.3.22f1
-  vrcfuryVersion: 1.1474.0
+  unityVersion: 6000.0.67f1
+  vrcfuryVersion: 1.1523.0
   somethingIsBroken: 0
   config:
     features: []
@@ -53913,6 +53968,7 @@ MonoBehaviour:
           - rid: 2589806632127955282
         saved: 1
         slider: 0
+        sliderBitWidthOverride: 0
         sliderInactiveAtZero: 0
         securityEnabled: 0
         defaultOn: 1
@@ -54082,7 +54138,7 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4698088003249469408, guid: 6aa0e3f584d65ae4496441291900d923, type: 3}
-      propertyPath: ignoreTransforms.Array.data[0]
+      propertyPath: 'ignoreTransforms.Array.data[0]'
       value: 
       objectReference: {fileID: 0}
     - target: {fileID: 4698088003249469408, guid: 6aa0e3f584d65ae4496441291900d923, type: 3}
@@ -54355,7 +54411,8 @@ AudioSource:
   m_Enabled: 1
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
-  m_audioClip: {fileID: 8300000, guid: e6147645591de244fb9b8f18bf910a68, type: 3}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 8300000, guid: e6147645591de244fb9b8f18bf910a68, type: 3}
   m_PlayOnAwake: 1
   m_Volume: 1
   m_Pitch: 0.32
@@ -54490,7 +54547,7 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4698088003249469408, guid: 6aa0e3f584d65ae4496441291900d923, type: 3}
-      propertyPath: ignoreTransforms.Array.data[0]
+      propertyPath: 'ignoreTransforms.Array.data[0]'
       value: 
       objectReference: {fileID: 0}
     - target: {fileID: 4698088003249469408, guid: 6aa0e3f584d65ae4496441291900d923, type: 3}
@@ -56094,6 +56151,9 @@ MeshRenderer:
   m_ReflectionProbeUsage: 1
   m_RayTracingMode: 2
   m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -56704,27 +56764,27 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1366601933829253229, guid: 2ed48ce8c799264458705812a3a83aac, type: 3}
-      propertyPath: colliders.Array.data[0]
+      propertyPath: 'colliders.Array.data[0]'
       value: 
       objectReference: {fileID: 972355021}
     - target: {fileID: 1366601933829253229, guid: 2ed48ce8c799264458705812a3a83aac, type: 3}
-      propertyPath: colliders.Array.data[1]
+      propertyPath: 'colliders.Array.data[1]'
       value: 
       objectReference: {fileID: 0}
     - target: {fileID: 1366601933829253229, guid: 2ed48ce8c799264458705812a3a83aac, type: 3}
-      propertyPath: colliders.Array.data[2]
+      propertyPath: 'colliders.Array.data[2]'
       value: 
       objectReference: {fileID: 0}
     - target: {fileID: 1366601933829253229, guid: 2ed48ce8c799264458705812a3a83aac, type: 3}
-      propertyPath: colliders.Array.data[3]
+      propertyPath: 'colliders.Array.data[3]'
       value: 
       objectReference: {fileID: 0}
     - target: {fileID: 1366601933829253229, guid: 2ed48ce8c799264458705812a3a83aac, type: 3}
-      propertyPath: colliders.Array.data[4]
+      propertyPath: 'colliders.Array.data[4]'
       value: 
       objectReference: {fileID: 0}
     - target: {fileID: 1366601933829253229, guid: 2ed48ce8c799264458705812a3a83aac, type: 3}
-      propertyPath: colliders.Array.data[5]
+      propertyPath: 'colliders.Array.data[5]'
       value: 
       objectReference: {fileID: 0}
     - target: {fileID: 1366601933829253229, guid: 2ed48ce8c799264458705812a3a83aac, type: 3}
@@ -56736,7 +56796,7 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1366601933829253229, guid: 2ed48ce8c799264458705812a3a83aac, type: 3}
-      propertyPath: ignoreTransforms.Array.data[0]
+      propertyPath: 'ignoreTransforms.Array.data[0]'
       value: 
       objectReference: {fileID: 885607427}
     - target: {fileID: 1366601933829253229, guid: 2ed48ce8c799264458705812a3a83aac, type: 3}
@@ -57849,11 +57909,11 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: 851835b265479114ab7b30bec35dee07, type: 3}
-      propertyPath: m_Materials.Array.data[0]
+      propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: c5678ecbe3b508a4da0667178f4104bd, type: 2}
     - target: {fileID: -4677932433554473582, guid: 851835b265479114ab7b30bec35dee07, type: 3}
-      propertyPath: m_Materials.Array.data[0]
+      propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: c5678ecbe3b508a4da0667178f4104bd, type: 2}
     - target: {fileID: -2792078574665612095, guid: 851835b265479114ab7b30bec35dee07, type: 3}
@@ -57893,7 +57953,7 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8417361359673230750, guid: 851835b265479114ab7b30bec35dee07, type: 3}
-      propertyPath: m_Materials.Array.data[0]
+      propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: c5678ecbe3b508a4da0667178f4104bd, type: 2}
     m_RemovedComponents: []
@@ -58048,8 +58108,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   version: 3
-  unityVersion: 2022.3.22f1
-  vrcfuryVersion: 1.1474.0
+  unityVersion: 6000.0.67f1
+  vrcfuryVersion: 1.1523.0
   somethingIsBroken: 0
   config:
     features: []
@@ -58069,6 +58129,7 @@ MonoBehaviour:
           - rid: 5419481362577752068
         saved: 0
         slider: 0
+        sliderBitWidthOverride: 0
         sliderInactiveAtZero: 0
         securityEnabled: 0
         defaultOn: 0
@@ -58146,8 +58207,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   version: 3
-  unityVersion: 2022.3.22f1
-  vrcfuryVersion: 1.1474.0
+  unityVersion: 6000.0.67f1
+  vrcfuryVersion: 1.1523.0
   somethingIsBroken: 0
   config:
     features: []
@@ -58166,6 +58227,7 @@ MonoBehaviour:
           - rid: 5419481362577752067
         saved: 0
         slider: 0
+        sliderBitWidthOverride: 0
         sliderInactiveAtZero: 0
         securityEnabled: 0
         defaultOn: 0
@@ -58592,6 +58654,9 @@ MeshRenderer:
   m_ReflectionProbeUsage: 1
   m_RayTracingMode: 2
   m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -59272,8 +59337,8 @@ MonoBehaviour:
       ParentRotationOffset: {x: 0, y: 0, z: 0}
     totalLength: 1
     overflowList: []
-  cachedExecutionGroupIndex: 0
-  latestValidExecutionGroupIndex: 0
+  cachedExecutionGroupIndex: 1
+  latestValidExecutionGroupIndex: 1
   RotationAtRest: {x: -0, y: 0, z: 0}
   RotationOffset: {x: 0, y: -0, z: -0}
   WorldUpTransform: {fileID: 1927982949}
@@ -60124,8 +60189,8 @@ MonoBehaviour:
       ParentRotationOffset: {x: 0, y: 0, z: 0}
     totalLength: 1
     overflowList: []
-  cachedExecutionGroupIndex: 1
-  latestValidExecutionGroupIndex: 1
+  cachedExecutionGroupIndex: 0
+  latestValidExecutionGroupIndex: 0
   RotationAtRest: {x: -0, y: 0, z: -0}
   RotationOffset: {x: -0, y: -0, z: -0}
   WorldUpTransform: {fileID: 1493484011}
@@ -60525,8 +60590,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   version: 3
-  unityVersion: 2022.3.22f1
-  vrcfuryVersion: 1.1474.0
+  unityVersion: 6000.0.67f1
+  vrcfuryVersion: 1.1523.0
   somethingIsBroken: 0
   config:
     features: []
@@ -60553,8 +60618,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   version: 3
-  unityVersion: 2022.3.22f1
-  vrcfuryVersion: 1.1474.0
+  unityVersion: 6000.0.67f1
+  vrcfuryVersion: 1.1523.0
   somethingIsBroken: 0
   config:
     features: []
@@ -60580,8 +60645,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   version: 3
-  unityVersion: 2022.3.22f1
-  vrcfuryVersion: 1.1474.0
+  unityVersion: 6000.0.67f1
+  vrcfuryVersion: 1.1523.0
   somethingIsBroken: 0
   config:
     features: []
@@ -60607,8 +60672,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   version: 3
-  unityVersion: 2022.3.22f1
-  vrcfuryVersion: 1.1474.0
+  unityVersion: 6000.0.67f1
+  vrcfuryVersion: 1.1523.0
   somethingIsBroken: 0
   config:
     features: []
@@ -60681,6 +60746,7 @@ MonoBehaviour:
   MouthOpenBlendShapeName: Facial_Blends.Jaw_Down
   VisemeBlendShapes: []
   unityVersion: 2022.3.22f1
+  sdkVersion: 
   portraitCameraPositionOffset: {x: 0, y: 0, z: 0}
   portraitCameraRotationOffset: {x: 0, y: 1, z: 0, w: -0.00000004371139}
   networkIDs: []
@@ -61467,8 +61533,7 @@ LightingSettings:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: Settings.lighting
-  serializedVersion: 6
-  m_GIWorkflowMode: 1
+  serializedVersion: 9
   m_EnableBakedLightmaps: 1
   m_EnableRealtimeLightmaps: 0
   m_RealtimeEnvironmentLighting: 1
@@ -61478,6 +61543,8 @@ LightingSettings:
   m_UsingShadowmask: 1
   m_BakeBackend: 1
   m_LightmapMaxSize: 1024
+  m_LightmapSizeFixed: 0
+  m_UseMipmapLimits: 1
   m_BakeResolution: 40
   m_Padding: 2
   m_LightmapCompression: 3
@@ -61491,13 +61558,11 @@ LightingSettings:
   m_FilterMode: 1
   m_LightmapParameters: {fileID: 15204, guid: 0000000000000000f000000000000000, type: 0}
   m_ExportTrainingData: 0
+  m_EnableWorkerProcessBaking: 1
   m_TrainingDataDestination: TrainingData
   m_RealtimeResolution: 2
   m_ForceWhiteAlbedo: 0
   m_ForceUpdates: 0
-  m_FinalGather: 0
-  m_FinalGatherRayCount: 256
-  m_FinalGatherFiltering: 1
   m_PVRCulling: 1
   m_PVRSampling: 1
   m_PVRDirectSampleCount: 32
@@ -61521,8 +61586,6 @@ LightingSettings:
   m_PVRFilteringAtrousPositionSigmaDirect: 0.5
   m_PVRFilteringAtrousPositionSigmaIndirect: 2
   m_PVRFilteringAtrousPositionSigmaAO: 1
-  m_PVRTiledBaking: 0
-  m_NumRaysToShootPerTexel: -1
   m_RespectSceneVisibilityWhenBakingGI: 0
 --- !u!137 &1892000075 stripped
 SkinnedMeshRenderer:
@@ -61867,8 +61930,8 @@ MonoBehaviour:
       ParentRotationOffset: {x: 0, y: 0, z: 0}
     totalLength: 1
     overflowList: []
-  cachedExecutionGroupIndex: 0
-  latestValidExecutionGroupIndex: 0
+  cachedExecutionGroupIndex: 1
+  latestValidExecutionGroupIndex: 1
   RotationAtRest: {x: 0, y: -0, z: 0}
   RotationOffset: {x: 0, y: 0, z: 0}
   WorldUpTransform: {fileID: 1927982955}
@@ -61940,7 +62003,8 @@ AudioSource:
   m_Enabled: 1
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
-  m_audioClip: {fileID: 8300000, guid: e6147645591de244fb9b8f18bf910a68, type: 3}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 8300000, guid: e6147645591de244fb9b8f18bf910a68, type: 3}
   m_PlayOnAwake: 1
   m_Volume: 0
   m_Pitch: 0.5
@@ -62362,27 +62426,27 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1366601933829253229, guid: 2ed48ce8c799264458705812a3a83aac, type: 3}
-      propertyPath: colliders.Array.data[0]
+      propertyPath: 'colliders.Array.data[0]'
       value: 
       objectReference: {fileID: 0}
     - target: {fileID: 1366601933829253229, guid: 2ed48ce8c799264458705812a3a83aac, type: 3}
-      propertyPath: colliders.Array.data[1]
+      propertyPath: 'colliders.Array.data[1]'
       value: 
       objectReference: {fileID: 0}
     - target: {fileID: 1366601933829253229, guid: 2ed48ce8c799264458705812a3a83aac, type: 3}
-      propertyPath: colliders.Array.data[2]
+      propertyPath: 'colliders.Array.data[2]'
       value: 
       objectReference: {fileID: 0}
     - target: {fileID: 1366601933829253229, guid: 2ed48ce8c799264458705812a3a83aac, type: 3}
-      propertyPath: colliders.Array.data[3]
+      propertyPath: 'colliders.Array.data[3]'
       value: 
       objectReference: {fileID: 0}
     - target: {fileID: 1366601933829253229, guid: 2ed48ce8c799264458705812a3a83aac, type: 3}
-      propertyPath: colliders.Array.data[4]
+      propertyPath: 'colliders.Array.data[4]'
       value: 
       objectReference: {fileID: 0}
     - target: {fileID: 1366601933829253229, guid: 2ed48ce8c799264458705812a3a83aac, type: 3}
-      propertyPath: colliders.Array.data[5]
+      propertyPath: 'colliders.Array.data[5]'
       value: 
       objectReference: {fileID: 0}
     - target: {fileID: 1366601933829253229, guid: 2ed48ce8c799264458705812a3a83aac, type: 3}
@@ -62394,7 +62458,7 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1366601933829253229, guid: 2ed48ce8c799264458705812a3a83aac, type: 3}
-      propertyPath: ignoreTransforms.Array.data[0]
+      propertyPath: 'ignoreTransforms.Array.data[0]'
       value: 
       objectReference: {fileID: 0}
     - target: {fileID: 1366601933829253229, guid: 2ed48ce8c799264458705812a3a83aac, type: 3}
@@ -62568,7 +62632,7 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: -8758485149229719320, guid: 3e93575d2aa020a45bece62fef9ffc12, type: 3}
-      propertyPath: m_Materials.Array.data[0]
+      propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 3debd31f96aa4a61ade7ebcd3e61104c, type: 2}
     - target: {fileID: -8679921383154817045, guid: 3e93575d2aa020a45bece62fef9ffc12, type: 3}
@@ -62800,11 +62864,11 @@ PrefabInstance:
       value: -0.052517384
       objectReference: {fileID: 0}
     - target: {fileID: 752580321862493026, guid: 3e93575d2aa020a45bece62fef9ffc12, type: 3}
-      propertyPath: m_Materials.Array.data[0]
+      propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: f51e7a8b3f3d0264a93a7d0471e1fe3c, type: 2}
     - target: {fileID: 752580321862493026, guid: 3e93575d2aa020a45bece62fef9ffc12, type: 3}
-      propertyPath: m_Materials.Array.data[1]
+      propertyPath: 'm_Materials.Array.data[1]'
       value: 
       objectReference: {fileID: 2100000, guid: e2b8c3a806f86054381e05fdd416be81, type: 2}
     - target: {fileID: 845221186938623883, guid: 3e93575d2aa020a45bece62fef9ffc12, type: 3}
@@ -62872,15 +62936,15 @@ PrefabInstance:
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 1630794972795428178, guid: 3e93575d2aa020a45bece62fef9ffc12, type: 3}
-      propertyPath: m_Materials.Array.data[0]
+      propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 0df8c7da931d23344bc28c5974da8c7d, type: 2}
     - target: {fileID: 1630794972795428178, guid: 3e93575d2aa020a45bece62fef9ffc12, type: 3}
-      propertyPath: m_Materials.Array.data[1]
+      propertyPath: 'm_Materials.Array.data[1]'
       value: 
       objectReference: {fileID: 2100000, guid: e2b8c3a806f86054381e05fdd416be81, type: 2}
     - target: {fileID: 1630794972795428178, guid: 3e93575d2aa020a45bece62fef9ffc12, type: 3}
-      propertyPath: m_BlendShapeWeights.Array.data[0]
+      propertyPath: 'm_BlendShapeWeights.Array.data[0]'
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2074602928709634342, guid: 3e93575d2aa020a45bece62fef9ffc12, type: 3}
@@ -62981,15 +63045,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4430423294705699105, guid: 3e93575d2aa020a45bece62fef9ffc12, type: 3}
       propertyPath: m_LocalRotation.x
-      value: 0.000000029802326
+      value: -0.000000029802326
       objectReference: {fileID: 0}
     - target: {fileID: 4430423294705699105, guid: 3e93575d2aa020a45bece62fef9ffc12, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0.000000014901163
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4430423294705699105, guid: 3e93575d2aa020a45bece62fef9ffc12, type: 3}
       propertyPath: m_LocalRotation.z
-      value: 0.00000005960465
+      value: 0.00000008940698
       objectReference: {fileID: 0}
     - target: {fileID: 4813191431730601328, guid: 3e93575d2aa020a45bece62fef9ffc12, type: 3}
       propertyPath: m_LocalRotation.w
@@ -63737,8 +63801,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   version: 3
-  unityVersion: 2022.3.22f1
-  vrcfuryVersion: 1.1474.0
+  unityVersion: 6000.0.67f1
+  vrcfuryVersion: 1.1523.0
   somethingIsBroken: 0
   config:
     features: []
@@ -63764,8 +63828,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   version: 3
-  unityVersion: 2022.3.22f1
-  vrcfuryVersion: 1.1474.0
+  unityVersion: 6000.0.67f1
+  vrcfuryVersion: 1.1523.0
   somethingIsBroken: 0
   config:
     features: []
@@ -63792,8 +63856,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   version: 3
-  unityVersion: 2022.3.22f1
-  vrcfuryVersion: 1.1474.0
+  unityVersion: 6000.0.67f1
+  vrcfuryVersion: 1.1523.0
   somethingIsBroken: 0
   config:
     features: []
@@ -63819,8 +63883,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   version: 3
-  unityVersion: 2022.3.22f1
-  vrcfuryVersion: 1.1474.0
+  unityVersion: 6000.0.67f1
+  vrcfuryVersion: 1.1523.0
   somethingIsBroken: 0
   config:
     features: []
@@ -63846,8 +63910,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   version: 3
-  unityVersion: 2022.3.22f1
-  vrcfuryVersion: 1.1474.0
+  unityVersion: 6000.0.67f1
+  vrcfuryVersion: 1.1523.0
   somethingIsBroken: 0
   config:
     features: []
@@ -63902,7 +63966,8 @@ MonoBehaviour:
   VisemeSkinnedMesh: {fileID: 0}
   MouthOpenBlendShapeName: Facial_Blends.Jaw_Down
   VisemeBlendShapes: []
-  unityVersion: 2022.3.22f1
+  unityVersion: 6000.0.67f1
+  sdkVersion: 3.11.0-beta.1
   portraitCameraPositionOffset: {x: 0, y: 0, z: 0}
   portraitCameraRotationOffset: {x: 0, y: 1, z: 0, w: -0.00000004371139}
   networkIDs: []
@@ -65547,15 +65612,15 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1630794972795428178, guid: 3e93575d2aa020a45bece62fef9ffc12, type: 3}
-      propertyPath: m_Materials.Array.data[0]
+      propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 725b1df8d48935745abfb54af625ee18, type: 2}
     - target: {fileID: 1630794972795428178, guid: 3e93575d2aa020a45bece62fef9ffc12, type: 3}
-      propertyPath: m_Materials.Array.data[1]
+      propertyPath: 'm_Materials.Array.data[1]'
       value: 
       objectReference: {fileID: 0}
     - target: {fileID: 1630794972795428178, guid: 3e93575d2aa020a45bece62fef9ffc12, type: 3}
-      propertyPath: m_BlendShapeWeights.Array.data[0]
+      propertyPath: 'm_BlendShapeWeights.Array.data[0]'
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1674273702033767523, guid: 3e93575d2aa020a45bece62fef9ffc12, type: 3}
@@ -66684,6 +66749,9 @@ MeshRenderer:
   m_ReflectionProbeUsage: 1
   m_RayTracingMode: 2
   m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -67593,7 +67661,8 @@ AudioSource:
   m_Enabled: 1
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
-  m_audioClip: {fileID: 8300000, guid: e6147645591de244fb9b8f18bf910a68, type: 3}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 8300000, guid: e6147645591de244fb9b8f18bf910a68, type: 3}
   m_PlayOnAwake: 1
   m_Volume: 0
   m_Pitch: 0.5
@@ -67976,7 +68045,8 @@ AudioSource:
   m_Enabled: 1
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
-  m_audioClip: {fileID: 8300000, guid: e6147645591de244fb9b8f18bf910a68, type: 3}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 8300000, guid: e6147645591de244fb9b8f18bf910a68, type: 3}
   m_PlayOnAwake: 1
   m_Volume: 1
   m_Pitch: 0.32
@@ -68113,8 +68183,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   version: 10
-  unityVersion: 2022.3.22f1
-  vrcfuryVersion: 1.1474.0
+  unityVersion: 6000.0.67f1
+  vrcfuryVersion: 1.1523.0
   autoRenderer: 0
   autoPosition: 1
   position: {x: 0, y: 0, z: 0}
@@ -68210,8 +68280,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   version: 3
-  unityVersion: 2022.3.22f1
-  vrcfuryVersion: 1.1474.0
+  unityVersion: 6000.0.67f1
+  vrcfuryVersion: 1.1523.0
   somethingIsBroken: 0
   config:
     features: []
@@ -68230,6 +68300,7 @@ MonoBehaviour:
           - rid: 3453823948811141195
         saved: 0
         slider: 0
+        sliderBitWidthOverride: 0
         sliderInactiveAtZero: 0
         securityEnabled: 0
         defaultOn: 0
@@ -69305,8 +69376,8 @@ MonoBehaviour:
       ParentRotationOffset: {x: 0, y: 0, z: 0}
     totalLength: 1
     overflowList: []
-  cachedExecutionGroupIndex: 1
-  latestValidExecutionGroupIndex: 1
+  cachedExecutionGroupIndex: 0
+  latestValidExecutionGroupIndex: 0
   RotationAtRest: {x: 0, y: -0, z: 0}
   RotationOffset: {x: 0, y: 0, z: 0}
   WorldUpTransform: {fileID: 1927982957}
@@ -69634,8 +69705,8 @@ MonoBehaviour:
       ParentRotationOffset: {x: 0, y: 0, z: 0}
     totalLength: 1
     overflowList: []
-  cachedExecutionGroupIndex: 1
-  latestValidExecutionGroupIndex: 1
+  cachedExecutionGroupIndex: 0
+  latestValidExecutionGroupIndex: 0
   RotationAtRest: {x: -0, y: 0, z: -0}
   RotationOffset: {x: -0, y: -0, z: -0}
   WorldUpTransform: {fileID: 1927982951}
@@ -69707,7 +69778,7 @@ PrefabInstance:
       value: 90
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: 90e74025f4d23af47899ae7704f722a6, type: 3}
-      propertyPath: m_Materials.Array.data[0]
+      propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 725b1df8d48935745abfb54af625ee18, type: 2}
     - target: {fileID: 919132149155446097, guid: 90e74025f4d23af47899ae7704f722a6, type: 3}
@@ -70220,8 +70291,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   version: 10
-  unityVersion: 2022.3.22f1
-  vrcfuryVersion: 1.1474.0
+  unityVersion: 6000.0.67f1
+  vrcfuryVersion: 1.1523.0
   autoRenderer: 1
   autoPosition: 1
   position: {x: 0, y: 0, z: 0}
@@ -70393,27 +70464,27 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1366601933829253229, guid: 2ed48ce8c799264458705812a3a83aac, type: 3}
-      propertyPath: colliders.Array.data[0]
+      propertyPath: 'colliders.Array.data[0]'
       value: 
       objectReference: {fileID: 520272112}
     - target: {fileID: 1366601933829253229, guid: 2ed48ce8c799264458705812a3a83aac, type: 3}
-      propertyPath: colliders.Array.data[1]
+      propertyPath: 'colliders.Array.data[1]'
       value: 
       objectReference: {fileID: 0}
     - target: {fileID: 1366601933829253229, guid: 2ed48ce8c799264458705812a3a83aac, type: 3}
-      propertyPath: colliders.Array.data[2]
+      propertyPath: 'colliders.Array.data[2]'
       value: 
       objectReference: {fileID: 0}
     - target: {fileID: 1366601933829253229, guid: 2ed48ce8c799264458705812a3a83aac, type: 3}
-      propertyPath: colliders.Array.data[3]
+      propertyPath: 'colliders.Array.data[3]'
       value: 
       objectReference: {fileID: 0}
     - target: {fileID: 1366601933829253229, guid: 2ed48ce8c799264458705812a3a83aac, type: 3}
-      propertyPath: colliders.Array.data[4]
+      propertyPath: 'colliders.Array.data[4]'
       value: 
       objectReference: {fileID: 0}
     - target: {fileID: 1366601933829253229, guid: 2ed48ce8c799264458705812a3a83aac, type: 3}
-      propertyPath: colliders.Array.data[5]
+      propertyPath: 'colliders.Array.data[5]'
       value: 
       objectReference: {fileID: 0}
     - target: {fileID: 1366601933829253229, guid: 2ed48ce8c799264458705812a3a83aac, type: 3}
@@ -70425,7 +70496,7 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1366601933829253229, guid: 2ed48ce8c799264458705812a3a83aac, type: 3}
-      propertyPath: ignoreTransforms.Array.data[0]
+      propertyPath: 'ignoreTransforms.Array.data[0]'
       value: 
       objectReference: {fileID: 0}
     - target: {fileID: 1366601933829253229, guid: 2ed48ce8c799264458705812a3a83aac, type: 3}
@@ -70692,8 +70763,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   version: 3
-  unityVersion: 2022.3.22f1
-  vrcfuryVersion: 1.1474.0
+  unityVersion: 6000.0.67f1
+  vrcfuryVersion: 1.1523.0
   somethingIsBroken: 0
   config:
     features: []
@@ -70712,6 +70783,7 @@ MonoBehaviour:
           - rid: 2589806632127955282
         saved: 1
         slider: 0
+        sliderBitWidthOverride: 0
         sliderInactiveAtZero: 0
         securityEnabled: 0
         defaultOn: 1
@@ -70986,8 +71058,8 @@ MonoBehaviour:
       ParentRotationOffset: {x: 0, y: 0, z: 0}
     totalLength: 1
     overflowList: []
-  cachedExecutionGroupIndex: 2
-  latestValidExecutionGroupIndex: 2
+  cachedExecutionGroupIndex: 1
+  latestValidExecutionGroupIndex: 1
   RotationAtRest: {x: -5.234192, y: 0.1922631, z: 173.96391}
   RotationOffset: {x: 0, y: 0, z: 0}
   WorldUpTransform: {fileID: 1927983018}

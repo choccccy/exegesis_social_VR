@@ -499,6 +499,10 @@ Material:
         m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
+    - _OutlineCurvatureData:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
     - _OutlineEmissionMap:
         m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
@@ -854,12 +858,14 @@ Material:
     - _AlphaAlphaAdd: 0
     - _AlphaAngular: 0
     - _AlphaAngularGlobalMask: 0
+    - _AlphaAngularGlobalMaskBlendType: 2
     - _AlphaAudioLinkAddBand: 0
     - _AlphaAudioLinkEnabled: 0
     - _AlphaBoostFA: 10
     - _AlphaColorThemeIndex: 0
     - _AlphaDistanceFade: 0
     - _AlphaDistanceFadeGlobalMask: 0
+    - _AlphaDistanceFadeGlobalMaskBlendType: 2
     - _AlphaDistanceFadeMax: 0
     - _AlphaDistanceFadeMaxAlpha: 1
     - _AlphaDistanceFadeMin: 0
@@ -867,11 +873,14 @@ Material:
     - _AlphaDistanceFadeType: 1
     - _AlphaDitherBias: 0
     - _AlphaDitherGradient: 0.1
+    - _AlphaDitherMode: 0
+    - _AlphaDitheredShadows: 0
     - _AlphaDithering: 0
     - _AlphaForceOpaque: 0
     - _AlphaFresnel: 0
     - _AlphaFresnelAlpha: 0
     - _AlphaFresnelGlobalMask: 0
+    - _AlphaFresnelGlobalMaskBlendType: 2
     - _AlphaFresnelInvert: 0
     - _AlphaFresnelSharpness: 0.5
     - _AlphaFresnelWidth: 0.5
@@ -899,6 +908,7 @@ Material:
     - _AngleType: 0
     - _Aniso0Blur: 0
     - _Aniso0Edge: 0.5
+    - _Aniso0EvenWidth: 0
     - _Aniso0Offset: 0
     - _Aniso0OffsetMapStrength: 0
     - _Aniso0Power: 0
@@ -908,6 +918,7 @@ Material:
     - _Aniso0ToonMode: 0
     - _Aniso1Blur: 0
     - _Aniso1Edge: 0.5
+    - _Aniso1EvenWidth: 0
     - _Aniso1Offset: 0
     - _Aniso1OffsetMapStrength: 0
     - _Aniso1Power: 0.1
@@ -1020,6 +1031,9 @@ Material:
     - _AudioLinkOutlineHighlightColorThemeIndex: 0
     - _AudioLinkOutlineHighlightEmissionBand: 0
     - _AudioLinkOutlineSizeBand: 0
+    - _AudioLinkOutlineTextureChronoBand: 0
+    - _AudioLinkOutlineTextureChronoType: 0
+    - _AudioLinkOutlineTextureOffsetBand: 0
     - _AudioLinkPathEmissionAddBandA: 0
     - _AudioLinkPathEmissionAddBandB: 0
     - _AudioLinkPathEmissionAddBandG: 0
@@ -1049,6 +1063,11 @@ Material:
     - _AudioLinkSmoothingLowMid: 0
     - _AudioLinkSmoothingTreble: 0
     - _AudioLinkVolumeOverride: 0
+    - _AudioLinkVoronoiCellsBand: 4
+    - _AudioLinkVoronoiCellsDim: 0.5
+    - _AudioLinkVoronoiCellsEmission: 2
+    - _AudioLinkVoronoiCellsEnabled: 0
+    - _AudioLinkVoronoiCellsHistory: 0.5
     - _AudioLinkVoronoiChronoSpeedXBand: 0
     - _AudioLinkVoronoiChronoSpeedXSpeed: 0
     - _AudioLinkVoronoiChronoSpeedXType: 0
@@ -1096,6 +1115,7 @@ Material:
     - _BackFaceReplaceAlpha: 0
     - _BackFaceShiftColorSpace: 0
     - _BackFaceTextureUV: 0
+    - _BackfaceForceShadow: 0
     - _BackfaceReminder: 0
     - _BacklightApplyGlobalMaskBlendType: 2
     - _BacklightApplyGlobalMaskBlendType__1: 2
@@ -1104,6 +1124,8 @@ Material:
     - _BacklightApplyToOutlines: 1
     - _BacklightApplyToOutlines__1: 1
     - _BacklightBackfaceMask: 1
+    - _BacklightBackfaceMaskReminder: 0
+    - _BacklightBackfaceMaskReminder__1: 0
     - _BacklightBackfaceMask__1: 1
     - _BacklightBlur: 0.05
     - _BacklightBlur__1: 0.05
@@ -1247,9 +1269,11 @@ Material:
     - _ConstellationBlendMode: 2
     - _ConstellationColorThemeIndex: 0
     - _ConstellationDensity: 10
+    - _ConstellationDepth: 0
     - _ConstellationEmissionStrength: 3
     - _ConstellationEnable: 0
     - _ConstellationLineBrightness: 1
+    - _ConstellationLineDensity: 1
     - _ConstellationLineThickness: 0.5
     - _ConstellationLineThicknessVariation: 0.7
     - _ConstellationMaskGlobalMask: 0
@@ -1261,6 +1285,7 @@ Material:
     - _ConstellationStarMovement: 0.4
     - _ConstellationStarSize: 0.75
     - _ConstellationStarSpeedMultiplier: 1
+    - _ConstellationStarVariation: 0
     - _ConstellationTwinkleSpeed: 5
     - _ConstellationUV: 0
     - _ContactShadowsAnimationToggle: 1
@@ -1270,6 +1295,7 @@ Material:
     - _ContactShadowsBias: 0.001
     - _ContactShadowsBlendType: 2
     - _ContactShadowsColorThemeIndex: 0
+    - _ContactShadowsCustomLightSpace: 0
     - _ContactShadowsDebug: 0
     - _ContactShadowsDepthWarning: 0
     - _ContactShadowsEnabled: 0
@@ -1336,14 +1362,23 @@ Material:
     - _Decal0ChannelSeparationVertical: 0
     - _Decal0Depth: 0
     - _Decal0FaceMask: 0
+    - _Decal0FlipInMirror: 0
     - _Decal0GlobalMask: 0
     - _Decal0GlobalMaskBlendType: 2
     - _Decal0HueAngleStrength: 0
+    - _Decal0MSDF: 0
     - _Decal0MaskChannel: 0
     - _Decal0OnOutlines: 0
     - _Decal0OnlyVideo: 0
     - _Decal0OverrideAlphaMode: 0
     - _Decal0PosHelp: 0
+    - _Decal0SpriteSheetColumns: 1
+    - _Decal0SpriteSheetEnabled: 0
+    - _Decal0SpriteSheetFPS: 10
+    - _Decal0SpriteSheetFrame: 0
+    - _Decal0SpriteSheetFrames: 0
+    - _Decal0SpriteSheetInset: 0
+    - _Decal0SpriteSheetRows: 1
     - _Decal0UseDecalAlpha: 0
     - _Decal0UseVideoEffects: 1
     - _Decal0VideoAspectFix: 0
@@ -1361,14 +1396,23 @@ Material:
     - _Decal1ChannelSeparationVertical: 0
     - _Decal1Depth: 0
     - _Decal1FaceMask: 0
+    - _Decal1FlipInMirror: 0
     - _Decal1GlobalMask: 0
     - _Decal1GlobalMaskBlendType: 2
     - _Decal1HueAngleStrength: 0
+    - _Decal1MSDF: 0
     - _Decal1MaskChannel: 1
     - _Decal1OnOutlines: 0
     - _Decal1OnlyVideo: 0
     - _Decal1OverrideAlphaMode: 0
     - _Decal1PosHelp: 0
+    - _Decal1SpriteSheetColumns: 1
+    - _Decal1SpriteSheetEnabled: 0
+    - _Decal1SpriteSheetFPS: 10
+    - _Decal1SpriteSheetFrame: 0
+    - _Decal1SpriteSheetFrames: 0
+    - _Decal1SpriteSheetInset: 0
+    - _Decal1SpriteSheetRows: 1
     - _Decal1UseDecalAlpha: 0
     - _Decal1UseVideoEffects: 1
     - _Decal1VideoAspectFix: 0
@@ -1386,14 +1430,23 @@ Material:
     - _Decal2ChannelSeparationVertical: 0
     - _Decal2Depth: 0
     - _Decal2FaceMask: 0
+    - _Decal2FlipInMirror: 0
     - _Decal2GlobalMask: 0
     - _Decal2GlobalMaskBlendType: 2
     - _Decal2HueAngleStrength: 0
+    - _Decal2MSDF: 0
     - _Decal2MaskChannel: 2
     - _Decal2OnOutlines: 0
     - _Decal2OnlyVideo: 0
     - _Decal2OverrideAlphaMode: 0
     - _Decal2PosHelp: 0
+    - _Decal2SpriteSheetColumns: 1
+    - _Decal2SpriteSheetEnabled: 0
+    - _Decal2SpriteSheetFPS: 10
+    - _Decal2SpriteSheetFrame: 0
+    - _Decal2SpriteSheetFrames: 0
+    - _Decal2SpriteSheetInset: 0
+    - _Decal2SpriteSheetRows: 1
     - _Decal2UseDecalAlpha: 0
     - _Decal2UseVideoEffects: 1
     - _Decal2VideoAspectFix: 0
@@ -1411,14 +1464,23 @@ Material:
     - _Decal3ChannelSeparationVertical: 0
     - _Decal3Depth: 0
     - _Decal3FaceMask: 0
+    - _Decal3FlipInMirror: 0
     - _Decal3GlobalMask: 0
     - _Decal3GlobalMaskBlendType: 2
     - _Decal3HueAngleStrength: 0
+    - _Decal3MSDF: 0
     - _Decal3MaskChannel: 3
     - _Decal3OnOutlines: 0
     - _Decal3OnlyVideo: 0
     - _Decal3OverrideAlphaMode: 0
     - _Decal3PosHelp: 0
+    - _Decal3SpriteSheetColumns: 1
+    - _Decal3SpriteSheetEnabled: 0
+    - _Decal3SpriteSheetFPS: 10
+    - _Decal3SpriteSheetFrame: 0
+    - _Decal3SpriteSheetFrames: 0
+    - _Decal3SpriteSheetInset: 0
+    - _Decal3SpriteSheetRows: 1
     - _Decal3UseDecalAlpha: 0
     - _Decal3UseVideoEffects: 1
     - _Decal3VideoAspectFix: 0
@@ -1518,6 +1580,10 @@ Material:
     - _DecalSaturation1: 0
     - _DecalSaturation2: 0
     - _DecalSaturation3: 0
+    - _DecalSmoothBorder: 0
+    - _DecalSmoothBorder1: 0
+    - _DecalSmoothBorder2: 0
+    - _DecalSmoothBorder3: 0
     - _DecalSymmetryMode: 0
     - _DecalSymmetryMode1: 0
     - _DecalSymmetryMode2: 0
@@ -1618,6 +1684,7 @@ Material:
     - _DissolveDetailNoiseMode: 0
     - _DissolveDetailNoiseUV: 0
     - _DissolveDetailStrength: 1
+    - _DissolveDotNoiseSpace: 0
     - _DissolveEdgeBlur1: 0.1
     - _DissolveEdgeBlur2: 0.1
     - _DissolveEdgeBorder1: 0.5
@@ -1689,6 +1756,7 @@ Material:
     - _DistortionMaskChannel: 0
     - _DistortionMaskUV: 0
     - _DistortionMode: 0
+    - _DistortionNoiseUV: 0
     - _DistortionSimplexScale: 1
     - _DistortionSimplexSpeed: 1
     - _DistortionSimplexStrength: 0.01
@@ -1727,6 +1795,10 @@ Material:
     - _EmissionAL3Enabled: 0
     - _EmissionAL3MultipliersBand: 0
     - _EmissionAL3StrengthBand: 0
+    - _EmissionApplyTransparency: 0
+    - _EmissionApplyTransparency1: 0
+    - _EmissionApplyTransparency2: 0
+    - _EmissionApplyTransparency3: 0
     - _EmissionBaseColorAsMap: 0
     - _EmissionBaseColorAsMap1: 0
     - _EmissionBaseColorAsMap2: 0
@@ -1901,6 +1973,7 @@ Material:
     - _FFBFStencilHelp1: 0
     - _FXProximityColor: 1
     - _FXProximityColorBackFace: 0
+    - _FXProximityColorBackFaceReminder: 0
     - _FXProximityColorEdgeWidth: 0.05
     - _FXProximityColorMaxColorThemeIndex: 0
     - _FXProximityColorMaxDistance: 0.15
@@ -1944,12 +2017,16 @@ Material:
     - _FlipbookCrossfadeEnabled1: 0
     - _FlipbookCurrentFrame: 0
     - _FlipbookCurrentFrame1: 0
+    - _FlipbookDepth: 0
+    - _FlipbookDepth1: 0
     - _FlipbookEmissionStrength: 0
     - _FlipbookEmissionStrength1: 0
     - _FlipbookEndFrame: 0
     - _FlipbookEndFrame1: 0
     - _FlipbookFPS: 30
     - _FlipbookFPS1: 30
+    - _FlipbookFlipInMirror: 0
+    - _FlipbookFlipInMirror1: 0
     - _FlipbookFrameOffset: 0
     - _FlipbookFrameOffset1: 0
     - _FlipbookHueSelectOrShift: 1
@@ -1992,6 +2069,8 @@ Material:
     - _FlipbookTexArrayUV1: 0
     - _FlipbookTiled: 0
     - _FlipbookTiled1: 0
+    - _FlipbookUseVideoEffects: 0
+    - _FlipbookUseVideoEffects1: 0
     - _FogHeightOffset: 0
     - _FogHeightScale: 1
     - _FogScale: 1
@@ -2128,6 +2207,88 @@ Material:
     - _GlobalMaskCamera_7: 0
     - _GlobalMaskCamera_8: 0
     - _GlobalMaskCamera_9: 0
+    - _GlobalMaskContactBlendType_0: 2
+    - _GlobalMaskContactBlendType_1: 2
+    - _GlobalMaskContactBlendType_2: 2
+    - _GlobalMaskContactBlendType_3: 2
+    - _GlobalMaskContactBlendType_4: 2
+    - _GlobalMaskContactBlendType_5: 2
+    - _GlobalMaskContactBlendType_6: 2
+    - _GlobalMaskContactBlendType_7: 2
+    - _GlobalMaskContactEnable_0: 0
+    - _GlobalMaskContactEnable_1: 0
+    - _GlobalMaskContactEnable_2: 0
+    - _GlobalMaskContactEnable_3: 0
+    - _GlobalMaskContactEnable_4: 0
+    - _GlobalMaskContactEnable_5: 0
+    - _GlobalMaskContactEnable_6: 0
+    - _GlobalMaskContactEnable_7: 0
+    - _GlobalMaskContactFalloff_0: 0.15
+    - _GlobalMaskContactFalloff_1: 0.15
+    - _GlobalMaskContactFalloff_2: 0.15
+    - _GlobalMaskContactFalloff_3: 0.15
+    - _GlobalMaskContactFalloff_4: 0.15
+    - _GlobalMaskContactFalloff_5: 0.15
+    - _GlobalMaskContactFalloff_6: 0.15
+    - _GlobalMaskContactFalloff_7: 0.15
+    - _GlobalMaskContactInvert_0: 0
+    - _GlobalMaskContactInvert_1: 0
+    - _GlobalMaskContactInvert_2: 0
+    - _GlobalMaskContactInvert_3: 0
+    - _GlobalMaskContactInvert_4: 0
+    - _GlobalMaskContactInvert_5: 0
+    - _GlobalMaskContactInvert_6: 0
+    - _GlobalMaskContactInvert_7: 0
+    - _GlobalMaskContactPeople_0: 0
+    - _GlobalMaskContactPeople_1: 0
+    - _GlobalMaskContactPeople_2: 0
+    - _GlobalMaskContactPeople_3: 0
+    - _GlobalMaskContactPeople_4: 0
+    - _GlobalMaskContactPeople_5: 0
+    - _GlobalMaskContactPeople_6: 0
+    - _GlobalMaskContactPeople_7: 0
+    - _GlobalMaskContactPosition_0: 1
+    - _GlobalMaskContactPosition_1: 1
+    - _GlobalMaskContactPosition_2: 1
+    - _GlobalMaskContactPosition_3: 1
+    - _GlobalMaskContactPosition_4: 1
+    - _GlobalMaskContactPosition_5: 1
+    - _GlobalMaskContactPosition_6: 1
+    - _GlobalMaskContactPosition_7: 1
+    - _GlobalMaskContactRadius_0: 0.05
+    - _GlobalMaskContactRadius_1: 0.05
+    - _GlobalMaskContactRadius_2: 0.05
+    - _GlobalMaskContactRadius_3: 0.05
+    - _GlobalMaskContactRadius_4: 0.05
+    - _GlobalMaskContactRadius_5: 0.05
+    - _GlobalMaskContactRadius_6: 0.05
+    - _GlobalMaskContactRadius_7: 0.05
+    - _GlobalMaskContactTarget_0: 0
+    - _GlobalMaskContactTarget_1: 0
+    - _GlobalMaskContactTarget_2: 0
+    - _GlobalMaskContactTarget_3: 0
+    - _GlobalMaskContactTarget_4: 0
+    - _GlobalMaskContactTarget_5: 0
+    - _GlobalMaskContactTarget_6: 0
+    - _GlobalMaskContactTarget_7: 0
+    - _GlobalMaskContactThemeColor_0: 0
+    - _GlobalMaskContactThemeColor_1: 0
+    - _GlobalMaskContactThemeColor_2: 0
+    - _GlobalMaskContactThemeColor_3: 0
+    - _GlobalMaskContactThemeColor_4: 0
+    - _GlobalMaskContactThemeColor_5: 0
+    - _GlobalMaskContactThemeColor_6: 0
+    - _GlobalMaskContactThemeColor_7: 0
+    - _GlobalMaskContactToucherScale_0: 0
+    - _GlobalMaskContactToucherScale_1: 0
+    - _GlobalMaskContactToucherScale_2: 0
+    - _GlobalMaskContactToucherScale_3: 0
+    - _GlobalMaskContactToucherScale_4: 0
+    - _GlobalMaskContactToucherScale_5: 0
+    - _GlobalMaskContactToucherScale_6: 0
+    - _GlobalMaskContactToucherScale_7: 0
+    - _GlobalMaskContactsEnable: 0
+    - _GlobalMaskContactsInfo: 0
     - _GlobalMaskDistanceBlendType_0: 0
     - _GlobalMaskDistanceBlendType_1: 0
     - _GlobalMaskDistanceBlendType_10: 0
@@ -2362,6 +2523,7 @@ Material:
     - _GreenColorThemeIndex: 0
     - _GreenTextureStochastic: 0
     - _GreenTextureUV: 0
+    - _HeightMapChannel: 0
     - _HeightMapUV: 0
     - _HeightOffset: 0
     - _HeightStepsMax: 128
@@ -2408,6 +2570,7 @@ Material:
     - _LightDataDetailShadowGlobalMaskBlendTypeR: 2
     - _LightDataDetailShadowGlobalMaskR: 0
     - _LightDataSDFBlendY: 1
+    - _LightDataSDFChannelsBA: 0
     - _LightDataSDFMapLOD: 0
     - _LightDataSDFMapUV: 0
     - _LightDataShadowMaskGlobalMaskBlendTypeR: 2
@@ -2424,6 +2587,7 @@ Material:
     - _LightingAdditiveGradientEnd: 0.5
     - _LightingAdditiveGradientStart: 0
     - _LightingAdditiveLimit: 1
+    - _LightingAdditiveLimitMode: 0
     - _LightingAdditiveLimited: 0
     - _LightingAdditiveMonochromatic: 0
     - _LightingAdditivePassthrough: 0.5
@@ -2431,6 +2595,7 @@ Material:
     - _LightingCap: 1
     - _LightingCapEnabled: 0
     - _LightingCapLuminance: 0
+    - _LightingCapMode: 0
     - _LightingCastedShadows: 1
     - _LightingCleanCastedShadows: 0
     - _LightingColorMode: 0
@@ -2450,6 +2615,7 @@ Material:
     - _LightingIndirectUsesNormals: 0
     - _LightingLightVolumesNormalBias: 0
     - _LightingLightVolumesSpecular: 1
+    - _LightingLightVolumesSpecularMaxLights: 0
     - _LightingMapMode: 0
     - _LightingMinLightBrightness: 0
     - _LightingMirrorVertexLightingEnabled: 1
@@ -2475,6 +2641,7 @@ Material:
     - _LookAtBlueAlpha: 1
     - _LookAtBlueMaskEnabled: 0
     - _LookAtBlueTargetUp: 0
+    - _LookAtFitBounds: 0
     - _LookAtGreenAlpha: 1
     - _LookAtGreenMaskEnabled: 0
     - _LookAtGreenTargetUp: 0
@@ -2494,6 +2661,19 @@ Material:
     - _MainALHueShiftBand: 0
     - _MainALHueShiftCTIndex: 0
     - _MainAlphaMaskMode: 2
+    - _MainBlackWhiteContrast: 1
+    - _MainBlackWhiteHighlightStrength: 1.6
+    - _MainBlackWhiteLightness: 1
+    - _MainBlackWhiteMaskChannel: 0
+    - _MainBlackWhiteMeasureButton: 0
+    - _MainBlackWhitePick: 0
+    - _MainBlackWhitePickPanel: 0
+    - _MainBlackWhiteSelect: 0
+    - _MainBlackWhiteSelectRange: 0.2
+    - _MainBlackWhiteStrength: 1
+    - _MainBlackWhiteTextureHighlight: 0.7
+    - _MainBlackWhiteTextureTone: 0.5
+    - _MainBlackWhiteToggle: 0
     - _MainBrightness: 0
     - _MainBrightnessGlobalMask: 0
     - _MainBrightnessGlobalMaskBlendType: 2
@@ -2897,6 +3077,16 @@ Material:
     - _OutlineColorAdjustMaskChannel: 4
     - _OutlineColorMaskChannel: 4
     - _OutlineCull: 1
+    - _OutlineCurvatureCreviceShrink: 1
+    - _OutlineCurvatureCrevices: 0
+    - _OutlineCurvatureHardEdgeLimit: 93
+    - _OutlineCurvatureHardEdges: 1
+    - _OutlineCurvatureSmoothNormals: 0
+    - _OutlineCurvatureSmoothStrength: 1
+    - _OutlineCurvatureTipAngle: 60
+    - _OutlineCurvatureTipStyle: 0
+    - _OutlineCurvatureUVs: 1
+    - _OutlineCurvatureVertexCount: 0
     - _OutlineDistanceFadeMaskChannel: 4
     - _OutlineDstBlend: 10
     - _OutlineDstBlendAlpha: 1
@@ -2910,6 +3100,8 @@ Material:
     - _OutlineFixedSize: 1
     - _OutlineFixedSizeMaskChannel: 4
     - _OutlineGamma: 1
+    - _OutlineGlobalMask: 0
+    - _OutlineGlobalMaskBlendType: 2
     - _OutlineHighlightALColorEnabled: 0
     - _OutlineHighlightApplyTex: 0
     - _OutlineHighlightBlur: 0.1
@@ -2927,6 +3119,8 @@ Material:
     - _OutlineLit: 1
     - _OutlineMaskChannel: 0
     - _OutlineMaskUV: 0
+    - _OutlineOffsetFactor: 0
+    - _OutlineOffsetUnits: 0
     - _OutlineOverrideAlpha: 0
     - _OutlineRevision: 2
     - _OutlineRimDarkWidth: 0
@@ -2968,12 +3162,14 @@ Material:
     - _OutlineStencilZFailOp: 0
     - _OutlineTextureBlendMaskChannel: 4
     - _OutlineTextureUV: 0
+    - _OutlineThinFade: 0
     - _OutlineTintMix: 0
     - _OutlineUseVertexColorNormals: 0
     - _OutlineValue: 1
     - _OutlineVertexColorMask: 0
     - _OutlineVertexColorMaskChannel: 4
     - _OutlineVertexColorMaskStrength: 1
+    - _OutlineZClip: 1
     - _OutlineZOffsetChannel: 0
     - _OutlineZOffsetInvertMaskChannel: 0
     - _OutlineZOffsetMaskStrength: 1
@@ -2983,6 +3179,8 @@ Material:
     - _OutlineZWrite: 1
     - _OutlinesMaxDistance: 1
     - _PBRNormalSelect: 1
+    - _PBRShadingWarning: 0
+    - _PBRShadingWarningCC: 0
     - _PBRSplitMaskSample: 0
     - _PBRSplitMaskStochastic: 0
     - _PPBrightness: 1
@@ -2996,10 +3194,13 @@ Material:
     - _PPHueOffsetMask: 0
     - _PPHueShiftColorSpace: 0
     - _PPHueSpeed: 0
+    - _PPIncludeEmission: 0
     - _PPLightingAddition: 0
     - _PPLightingMultiplier: 1
     - _PPLightness: 0
     - _PPMaskChannel: 0
+    - _PPMaskGlobalMask: 0
+    - _PPMaskGlobalMaskBlendType: 2
     - _PPMaskInvert: 0
     - _PPMaskUV: 0
     - _PPPosterization: 0
@@ -3032,8 +3233,13 @@ Material:
     - _ParallaxInternalALMinDepthBand: 0
     - _ParallaxInternalALPanBand: 0
     - _ParallaxInternalALPanType: 0
+    - _ParallaxInternalAlpha: 0
     - _ParallaxInternalAudioLinkEnabled: 0
     - _ParallaxInternalBlendMode: 0
+    - _ParallaxInternalEmissionStrength: 0
+    - _ParallaxInternalFogColorThemeIndex: 0
+    - _ParallaxInternalFogDensity: 2
+    - _ParallaxInternalFogEnabled: 0
     - _ParallaxInternalHeightFromAlpha: 0
     - _ParallaxInternalHeightmapMode: 0
     - _ParallaxInternalHueSelectOrShift: 1
@@ -3056,12 +3262,19 @@ Material:
     - _ParallaxInternalMinColorThemeIndex: 0
     - _ParallaxInternalMinDepth: 0
     - _ParallaxInternalMinFade: 1
+    - _ParallaxInternalMipMaps: 0
     - _ParallaxInternalPosHelp: 0
+    - _ParallaxInternalRefractionEnabled: 0
+    - _ParallaxInternalRefractionIOR: 1.33
+    - _ParallaxInternalRefractionNormal: 1
     - _ParallaxInternalRotation: 0
+    - _ParallaxInternalSmooth: 0
+    - _ParallaxInternalSmoothSteps: 64
     - _ParallaxInternalSurfaceBlendMode: 8
     - _ParallaxInternalTiled: 1
     - _ParallaxMipBias: 0
     - _ParallaxRelaxedCone: 1
+    - _ParallaxRevision: 1
     - _ParallaxUV: 0
     - _PathALAutoCorrelator: 0
     - _PathALAutoCorrelatorA: 0
@@ -3155,21 +3368,48 @@ Material:
     - _PoiGSAAThreshold: 0.1
     - _PoiGSAAVariance: 0.15
     - _PoiInternalParallax: 0
+    - _PoiPBRAnisotropy: 0
+    - _PoiPBRAnisotropyChannel: 4
+    - _PoiPBRAnisotropyRotation: 0
     - _PoiPBRClearCoat: 0
     - _PoiPBRClearCoatSmoothness: 0.9
     - _PoiPBRGSAA: 1
     - _PoiPBRGSAAThreshold: 0.2
     - _PoiPBRGSAAVariance: 0.15
+    - _PoiPBRGlintAmbient: 0
+    - _PoiPBRGlintColorVariation: 0
+    - _PoiPBRGlintDensity: 2000
+    - _PoiPBRGlintEyeBlend: 0
+    - _PoiPBRGlintGlobalMask: 0
+    - _PoiPBRGlintGlobalMaskBlendType: 2
+    - _PoiPBRGlintMaskChannel: 4
+    - _PoiPBRGlintMicroRoughness: 0.02
+    - _PoiPBRGlintSize: 0
+    - _PoiPBRGlintSmoothness: 0.5
+    - _PoiPBRGlintUV: 0
+    - _PoiPBRGlintUseBaseColor: 0
+    - _PoiPBRGlintVertexLights: 0
+    - _PoiPBRGlints: 0
     - _PoiPBRInfo: 0
     - _PoiPBRMaskMapStochastic: 0
     - _PoiPBRMaskMapUV: 0
     - _PoiPBRMetallic: 0
     - _PoiPBRMetallicChannel: 0
+    - _PoiPBRMetallicGlobalMask: 0
+    - _PoiPBRMetallicGlobalMaskBlendType: 2
+    - _PoiPBRMultiBounceAO: 0
     - _PoiPBROcclusionChannel: 1
+    - _PoiPBROcclusionGlobalMask: 0
+    - _PoiPBROcclusionGlobalMaskBlendType: 2
     - _PoiPBROcclusionStrength: 1
     - _PoiPBRReflectance: 0.5
+    - _PoiPBRSheen: 0
+    - _PoiPBRSheenChannel: 4
+    - _PoiPBRSheenSmoothness: 0.5
     - _PoiPBRSmoothness: 0.5
     - _PoiPBRSmoothnessChannel: 3
+    - _PoiPBRSmoothnessGlobalMask: 0
+    - _PoiPBRSmoothnessGlobalMaskBlendType: 2
     - _PoiParallax: 0
     - _PoiSkinBlend: 1
     - _PoiSkinBlendMode: 0
@@ -3206,6 +3446,7 @@ Material:
     - _RGBAAlphaAOStochastic: 0
     - _RGBAAlphaAOStrength: 0
     - _RGBAAlphaAOUV: 0
+    - _RGBAAlphaAffectsAlpha: 0
     - _RGBAAlphaBlendType: 5
     - _RGBAAlphaEmissionStrength: 0
     - _RGBAAlphaEnable: 1
@@ -3216,6 +3457,7 @@ Material:
     - _RGBAAlphaPBRSplitMaskSample: 0
     - _RGBAAlphaPBRSplitMaskStochastic: 0
     - _RGBAAlphaPBRUV: 0
+    - _RGBAAlphaSmoothnessBlend: 0
     - _RGBAAlphaSmoothnessInvert: 0
     - _RGBABlueAOCustomSampling: 0
     - _RGBABlueAOGlobalMaskBlendType: 2
@@ -3224,6 +3466,7 @@ Material:
     - _RGBABlueAOStochastic: 0
     - _RGBABlueAOStrength: 0
     - _RGBABlueAOUV: 0
+    - _RGBABlueAffectsAlpha: 0
     - _RGBABlueBlendType: 5
     - _RGBABlueEmissionStrength: 0
     - _RGBABlueEnable: 1
@@ -3234,6 +3477,7 @@ Material:
     - _RGBABluePBRSplitMaskSample: 0
     - _RGBABluePBRSplitMaskStochastic: 0
     - _RGBABluePBRUV: 0
+    - _RGBABlueSmoothnessBlend: 0
     - _RGBABlueSmoothnessInvert: 0
     - _RGBAGreenAOCustomSampling: 0
     - _RGBAGreenAOGlobalMaskBlendType: 2
@@ -3242,6 +3486,7 @@ Material:
     - _RGBAGreenAOStochastic: 0
     - _RGBAGreenAOStrength: 0
     - _RGBAGreenAOUV: 0
+    - _RGBAGreenAffectsAlpha: 0
     - _RGBAGreenBlendType: 5
     - _RGBAGreenEmissionStrength: 0
     - _RGBAGreenEnable: 1
@@ -3252,6 +3497,7 @@ Material:
     - _RGBAGreenPBRSplitMaskSample: 0
     - _RGBAGreenPBRSplitMaskStochastic: 0
     - _RGBAGreenPBRUV: 0
+    - _RGBAGreenSmoothnessBlend: 0
     - _RGBAGreenSmoothnessInvert: 0
     - _RGBAMetallicMapsStochastic: 0
     - _RGBAMetallicMapsUV: 0
@@ -3266,6 +3512,7 @@ Material:
     - _RGBARedAOStochastic: 0
     - _RGBARedAOStrength: 0
     - _RGBARedAOUV: 0
+    - _RGBARedAffectsAlpha: 0
     - _RGBARedBlendType: 5
     - _RGBARedEmissionStrength: 0
     - _RGBARedEnable: 1
@@ -3276,6 +3523,7 @@ Material:
     - _RGBARedPBRSplitMaskSample: 0
     - _RGBARedPBRSplitMaskStochastic: 0
     - _RGBARedPBRUV: 0
+    - _RGBARedSmoothnessBlend: 0
     - _RGBARedSmoothnessInvert: 0
     - _RGBASmoothnessAffectsSecondSpecular: 0
     - _RGBASmoothnessMapsStochastic: 0
@@ -3592,6 +3840,8 @@ Material:
     - _SquishApplyGlobalMaskBlendType: 0
     - _SquishApplyGlobalMaskIndex: 0
     - _SquishClipOffset: 0.05
+    - _SquishContact: 0
+    - _SquishContactsWarning: 0
     - _SquishEnabled: 1
     - _SquishFalloff: 0.15
     - _SquishGradientIntensity: 1
@@ -3602,7 +3852,9 @@ Material:
     - _SquishMaskUV: 0
     - _SquishMax: 1
     - _SquishMultiply: 0
+    - _SquishOrificeWarning: 0
     - _SquishReplace: 0
+    - _SquishSource: 0
     - _SquishSpawnGlass: 0
     - _SquishSpread: 0.15
     - _SquishStrength: 1
@@ -3649,6 +3901,7 @@ Material:
     - _StylizedSpecular2Feather: 0
     - _StylizedSpecularFeather: 0
     - _StylizedSpecularIgnoreNormal: 0
+    - _StylizedSpecularIgnoreNormalReminder: 0
     - _StylizedSpecularIgnoreShadow: 0
     - _StylizedSpecularInvertMask: 0
     - _StylizedSpecularNormalStrength: 1
@@ -3688,6 +3941,7 @@ Material:
     - _TextFPSEnabled: 0
     - _TextFPSRotation: 0
     - _TextFPSUV: 0
+    - _TextFlipInMirror: 0
     - _TextHollowEnabled: 0
     - _TextHollowWidth: 0.15
     - _TextNumericColorThemeIndex: 0
@@ -3850,6 +4104,7 @@ Material:
     - _VertexBarrelMode: 0
     - _VertexBarrelWidth: 0.2
     - _VertexBasicsMaskChannel: 0
+    - _VertexFitBounds: 0
     - _VertexGlitchDensity: 10
     - _VertexGlitchFrequency: 1
     - _VertexGlitchMapPanSpeed: 10
@@ -3942,6 +4197,8 @@ Material:
     - _VisibilityVRCRegular: 1
     - _VoronoiAffectsMaterialAlpha: 0
     - _VoronoiBlend: 0
+    - _VoronoiCellMotion: 0
+    - _VoronoiCellMotionSpeed: 1
     - _VoronoiEnableRandomCellColor: 0
     - _VoronoiEnabled: 0
     - _VoronoiGlobalMask: 0
@@ -3960,6 +4217,7 @@ Material:
     - _VoronoiOuterColorThemeIndex: 0
     - _VoronoiOuterEmissionStrength: 0
     - _VoronoiPower: 0.45454544
+    - _VoronoiRevision: 1
     - _VoronoiScale: 5
     - _VoronoiSpace: 0
     - _VoronoiType: 1
@@ -4011,6 +4269,7 @@ Material:
     - m_end_FXProximityColor: 0
     - m_end_FlipbookSection__1: 0
     - m_end_GlobalMask: 0
+    - m_end_GlobalMaskContacts: 0
     - m_end_GlobalMaskDistanceM_0: 0
     - m_end_GlobalMaskDistanceM_1: 0
     - m_end_GlobalMaskDistanceM_10: 0
@@ -4032,6 +4291,7 @@ Material:
     - m_end_GlobalMaskModifiersCamera: 0
     - m_end_GlobalMaskModifiersDistance: 0
     - m_end_GlobalMaskModifiersMirror: 0
+    - m_end_GlobalMaskNames: 0
     - m_end_GlobalMaskOptions: 0
     - m_end_GlobalMaskTextures: 0
     - m_end_GlobalMaskVertexColors: 0
@@ -4157,6 +4417,7 @@ Material:
     - m_start_FXProximityColor: 0
     - m_start_FlipbookSection: 0
     - m_start_GlobalMask: 0
+    - m_start_GlobalMaskContacts: 0
     - m_start_GlobalMaskDistanceM_0: 0
     - m_start_GlobalMaskDistanceM_1: 0
     - m_start_GlobalMaskDistanceM_10: 0
@@ -4178,6 +4439,7 @@ Material:
     - m_start_GlobalMaskModifiersCamera: 0
     - m_start_GlobalMaskModifiersDistance: 0
     - m_start_GlobalMaskModifiersMirror: 0
+    - m_start_GlobalMaskNames: 0
     - m_start_GlobalMaskOptions: 0
     - m_start_GlobalMaskTextures: 0
     - m_start_GlobalMaskVertexColors: 0
@@ -4329,24 +4591,28 @@ Material:
     - s_end_Decal0ColorAdjust: 0
     - s_end_Decal0GlobalMasking: 0
     - s_end_Decal0Position: 0
+    - s_end_Decal0SpriteSheet: 0
     - s_end_Decal0Video: 0
     - s_end_Decal1AudioLink: 0
     - s_end_Decal1ChannelSeparation: 0
     - s_end_Decal1ColorAdjust: 0
     - s_end_Decal1GlobalMasking: 0
     - s_end_Decal1Position: 0
+    - s_end_Decal1SpriteSheet: 0
     - s_end_Decal1Video: 0
     - s_end_Decal2AudioLink: 0
     - s_end_Decal2ChannelSeparation: 0
     - s_end_Decal2ColorAdjust: 0
     - s_end_Decal2GlobalMasking: 0
     - s_end_Decal2Position: 0
+    - s_end_Decal2SpriteSheet: 0
     - s_end_Decal2Video: 0
     - s_end_Decal3AudioLink: 0
     - s_end_Decal3ChannelSeparation: 0
     - s_end_Decal3ColorAdjust: 0
     - s_end_Decal3GlobalMasking: 0
     - s_end_Decal3Position: 0
+    - s_end_Decal3SpriteSheet: 0
     - s_end_Decal3Video: 0
     - s_end_DepthAlpha: 0
     - s_end_DepthFXColorEmission: 0
@@ -4409,6 +4675,14 @@ Material:
     - s_end_GlitterRotationSection: 0
     - s_end_GlitterSparkleControl: 0
     - s_end_GlitterSpriteSheet: 0
+    - s_end_GlobalMaskContact_0: 0
+    - s_end_GlobalMaskContact_1: 0
+    - s_end_GlobalMaskContact_2: 0
+    - s_end_GlobalMaskContact_3: 0
+    - s_end_GlobalMaskContact_4: 0
+    - s_end_GlobalMaskContact_5: 0
+    - s_end_GlobalMaskContact_6: 0
+    - s_end_GlobalMaskContact_7: 0
     - s_end_GlobalMaskOptionsForceToggles: 0
     - s_end_GlobalMaskOptionsMinMaxSliders: 0
     - s_end_GlobalMaskOptionsSliders: 0
@@ -4422,6 +4696,7 @@ Material:
     - s_end_LookAtGreenMask: 0
     - s_end_LookAtRedMask: 0
     - s_end_LookAtVisibility: 0
+    - s_end_MainBlackWhite: 0
     - s_end_MainHueShift: 0
     - s_end_MainHueShiftGlobalMask: 0
     - s_end_MainTint: 0
@@ -4465,6 +4740,7 @@ Material:
     - s_end_MultilayerShadowMap: 0
     - s_end_OutlineAlphaDistanceFade: 0
     - s_end_OutlineAudioLink: 0
+    - s_end_OutlineBake: 0
     - s_end_OutlineColorAdjust: 0
     - s_end_OutlineEmission: 0
     - s_end_OutlineFixedSize: 0
@@ -4483,10 +4759,12 @@ Material:
     - s_end_PPHueShift: 0
     - s_end_PPPosterization: 0
     - s_end_ParallaxInternalAudioLink: 0
+    - s_end_ParallaxInternalFog: 0
     - s_end_ParallaxInternalHueShift: 0
     - s_end_ParallaxInternalLayerColoring: 0
     - s_end_ParallaxInternalLayerControls: 0
     - s_end_ParallaxInternalPositioning: 0
+    - s_end_ParallaxInternalRefraction: 0
     - s_end_PathAppearance: 0
     - s_end_PathAudioLink: 0
     - s_end_PathColors: 0
@@ -4495,8 +4773,12 @@ Material:
     - s_end_PathShapeMotion: 0
     - s_end_PathSourceDirections: 0
     - s_end_PathTypes: 0
+    - s_end_PoiPBRAnisotropy: 0
     - s_end_PoiPBRClearCoat: 0
     - s_end_PoiPBRGSAA: 0
+    - s_end_PoiPBRGlints: 0
+    - s_end_PoiPBRGlobalMask: 0
+    - s_end_PoiPBRSheen: 0
     - s_end_PoiSkinFreckles: 0
     - s_end_PoiSkinPigment: 0
     - s_end_PoiSkinTan: 0
@@ -4679,24 +4961,28 @@ Material:
     - s_start_Decal0ColorAdjust: 0
     - s_start_Decal0GlobalMasking: 0
     - s_start_Decal0Position: 1
+    - s_start_Decal0SpriteSheet: 0
     - s_start_Decal0Video: 0
     - s_start_Decal1AudioLink: 0
     - s_start_Decal1ChannelSeparation: 0
     - s_start_Decal1ColorAdjust: 0
     - s_start_Decal1GlobalMasking: 0
     - s_start_Decal1Position: 1
+    - s_start_Decal1SpriteSheet: 0
     - s_start_Decal1Video: 0
     - s_start_Decal2AudioLink: 0
     - s_start_Decal2ChannelSeparation: 0
     - s_start_Decal2ColorAdjust: 0
     - s_start_Decal2GlobalMasking: 0
     - s_start_Decal2Position: 1
+    - s_start_Decal2SpriteSheet: 0
     - s_start_Decal2Video: 0
     - s_start_Decal3AudioLink: 0
     - s_start_Decal3ChannelSeparation: 0
     - s_start_Decal3ColorAdjust: 0
     - s_start_Decal3GlobalMasking: 0
     - s_start_Decal3Position: 1
+    - s_start_Decal3SpriteSheet: 0
     - s_start_Decal3Video: 0
     - s_start_DepthAlpha: 0
     - s_start_DepthFXColorEmission: 0
@@ -4759,6 +5045,14 @@ Material:
     - s_start_GlitterRotationSection: 0
     - s_start_GlitterSparkleControl: 1
     - s_start_GlitterSpriteSheet: 0
+    - s_start_GlobalMaskContact_0: 0
+    - s_start_GlobalMaskContact_1: 0
+    - s_start_GlobalMaskContact_2: 0
+    - s_start_GlobalMaskContact_3: 0
+    - s_start_GlobalMaskContact_4: 0
+    - s_start_GlobalMaskContact_5: 0
+    - s_start_GlobalMaskContact_6: 0
+    - s_start_GlobalMaskContact_7: 0
     - s_start_GlobalMaskOptionsForceToggles: 0
     - s_start_GlobalMaskOptionsMinMaxSliders: 0
     - s_start_GlobalMaskOptionsSliders: 0
@@ -4772,6 +5066,7 @@ Material:
     - s_start_LookAtGreenMask: 0
     - s_start_LookAtRedMask: 1
     - s_start_LookAtVisibility: 0
+    - s_start_MainBlackWhite: 0
     - s_start_MainHueShift: 0
     - s_start_MainHueShiftGlobalMask: 0
     - s_start_MainTint: 1
@@ -4815,6 +5110,7 @@ Material:
     - s_start_MultilayerShadowMap: 0
     - s_start_OutlineAlphaDistanceFade: 0
     - s_start_OutlineAudioLink: 0
+    - s_start_OutlineBake: 0
     - s_start_OutlineColorAdjust: 0
     - s_start_OutlineEmission: 0
     - s_start_OutlineFixedSize: 0
@@ -4833,10 +5129,12 @@ Material:
     - s_start_PPHueShift: 1
     - s_start_PPPosterization: 0
     - s_start_ParallaxInternalAudioLink: 0
+    - s_start_ParallaxInternalFog: 0
     - s_start_ParallaxInternalHueShift: 0
     - s_start_ParallaxInternalLayerColoring: 1
     - s_start_ParallaxInternalLayerControls: 1
     - s_start_ParallaxInternalPositioning: 1
+    - s_start_ParallaxInternalRefraction: 0
     - s_start_PathAppearance: 1
     - s_start_PathAudioLink: 0
     - s_start_PathColors: 1
@@ -4845,8 +5143,12 @@ Material:
     - s_start_PathShapeMotion: 0
     - s_start_PathSourceDirections: 1
     - s_start_PathTypes: 1
+    - s_start_PoiPBRAnisotropy: 0
     - s_start_PoiPBRClearCoat: 0
     - s_start_PoiPBRGSAA: 0
+    - s_start_PoiPBRGlints: 0
+    - s_start_PoiPBRGlobalMask: 0
+    - s_start_PoiPBRSheen: 0
     - s_start_PoiSkinFreckles: 0
     - s_start_PoiSkinPigment: 0
     - s_start_PoiSkinTan: 0
@@ -4982,8 +5284,11 @@ Material:
     - ss_end_ALVertexHeight: 0
     - ss_end_Aniso0ToonModeSS: 0
     - ss_end_Aniso1ToonModeSS: 0
+    - ss_end_Antipodean_Rim2_SubSection: 0
+    - ss_end_Antipodean_Rim_SubSection: 0
     - ss_end_AudioLinkRim2ColorOverrideS: 0
     - ss_end_AudioLinkRimColorOverrideS: 0
+    - ss_end_AudioLinkVoronoiCells: 0
     - ss_end_AudioLinkVoronoiInnerColorOverride: 0
     - ss_end_AudioLinkVoronoiOuterColorOverride: 0
     - ss_end_ConstellationALColorOverrideSS: 0
@@ -5025,11 +5330,16 @@ Material:
     - ss_end_GlitterALColorOverrideSS: 0
     - ss_end_LocalRotation: 0
     - ss_end_LocalTranslation: 0
+    - ss_end_MainBlackWhiteRange: 0
     - ss_end_MainHueShiftAL: 0
     - ss_end_Matcap0ALColorOverrideS: 0
     - ss_end_Matcap1ALColorOverrideS: 0
     - ss_end_Matcap2ALColorOverrideS: 0
     - ss_end_Matcap3ALColorOverrideS: 0
+    - ss_end_OutlineBakeCrevices: 0
+    - ss_end_OutlineBakeHardEdges: 0
+    - ss_end_OutlineBakeSmoothNormals: 0
+    - ss_end_OutlineEmissionCustomColor: 0
     - ss_end_OutlineStencilGridBack: 0
     - ss_end_OutlineStencilGridFront: 0
     - ss_end_OutlineStencilGridSimple: 0
@@ -5075,8 +5385,11 @@ Material:
     - ss_start_ALVertexHeight: 0
     - ss_start_Aniso0ToonModeSS: 0
     - ss_start_Aniso1ToonModeSS: 0
+    - ss_start_Antipodean_Rim2_SubSection: 0
+    - ss_start_Antipodean_Rim_SubSection: 0
     - ss_start_AudioLinkRim2ColorOverrideS: 0
     - ss_start_AudioLinkRimColorOverrideS: 0
+    - ss_start_AudioLinkVoronoiCells: 0
     - ss_start_AudioLinkVoronoiInnerColorOverride: 0
     - ss_start_AudioLinkVoronoiOuterColorOverride: 0
     - ss_start_ConstellationALColorOverrideSS: 0
@@ -5118,11 +5431,16 @@ Material:
     - ss_start_GlitterALColorOverrideSS: 0
     - ss_start_LocalRotation: 0
     - ss_start_LocalTranslation: 0
+    - ss_start_MainBlackWhiteRange: 0
     - ss_start_MainHueShiftAL: 0
     - ss_start_Matcap0ALColorOverrideS: 0
     - ss_start_Matcap1ALColorOverrideS: 0
     - ss_start_Matcap2ALColorOverrideS: 0
     - ss_start_Matcap3ALColorOverrideS: 0
+    - ss_start_OutlineBakeCrevices: 0
+    - ss_start_OutlineBakeHardEdges: 0
+    - ss_start_OutlineBakeSmoothNormals: 0
+    - ss_start_OutlineEmissionCustomColor: 0
     - ss_start_OutlineStencilGridBack: 0
     - ss_start_OutlineStencilGridFront: 0
     - ss_start_OutlineStencilGridSimple: 1
@@ -5272,6 +5590,8 @@ Material:
     - _AudioLinkOutlineHighlightColorRamp: {r: 0, g: 1, b: 0, a: 1}
     - _AudioLinkOutlineHighlightEmission: {r: 0, g: 0, b: 0, a: 0}
     - _AudioLinkOutlineSize: {r: 0, g: 0, b: 0, a: 0}
+    - _AudioLinkOutlineTextureChronoSpeed: {r: 0, g: 0, b: 0, a: 0}
+    - _AudioLinkOutlineTextureOffset: {r: 0, g: 0, b: 0, a: 0}
     - _AudioLinkPathEmissionAddA: {r: 0, g: 0, b: 0, a: 1}
     - _AudioLinkPathEmissionAddB: {r: 0, g: 0, b: 0, a: 1}
     - _AudioLinkPathEmissionAddG: {r: 0, g: 0, b: 0, a: 1}
@@ -5396,6 +5716,10 @@ Material:
     - _CubeMapMaskVertexMask: {r: 0, g: 0, b: 0, a: 0}
     - _CubeMapRotation: {r: 0, g: 0, b: 0, a: 0}
     - _CubeMapRotationPan: {r: 0, g: 0, b: 0, a: 0}
+    - _Decal0SpriteSheetArea: {r: 1, g: 1, b: 0, a: 0}
+    - _Decal1SpriteSheetArea: {r: 1, g: 1, b: 0, a: 0}
+    - _Decal2SpriteSheetArea: {r: 1, g: 1, b: 0, a: 0}
+    - _Decal3SpriteSheetArea: {r: 1, g: 1, b: 0, a: 0}
     - _DecalColor: {r: 1, g: 1, b: 1, a: 1}
     - _DecalColor1: {r: 1, g: 1, b: 1, a: 1}
     - _DecalColor2: {r: 1, g: 1, b: 1, a: 1}
@@ -5655,6 +5979,14 @@ Material:
     - _GlitterMinMaxSize: {r: 0.1, g: 0.5, b: 0, a: 1}
     - _GlitterRandomRotationSpeed: {r: 0, g: 0, b: 0, a: 0}
     - _GlitterUVPanning: {r: 0, g: 0, b: 0, a: 0}
+    - _GlobalMaskContactTag_0: {r: 0, g: 0, b: 0, a: 0}
+    - _GlobalMaskContactTag_1: {r: 0, g: 0, b: 0, a: 0}
+    - _GlobalMaskContactTag_2: {r: 0, g: 0, b: 0, a: 0}
+    - _GlobalMaskContactTag_3: {r: 0, g: 0, b: 0, a: 0}
+    - _GlobalMaskContactTag_4: {r: 0, g: 0, b: 0, a: 0}
+    - _GlobalMaskContactTag_5: {r: 0, g: 0, b: 0, a: 0}
+    - _GlobalMaskContactTag_6: {r: 0, g: 0, b: 0, a: 0}
+    - _GlobalMaskContactTag_7: {r: 0, g: 0, b: 0, a: 0}
     - _GlobalMaskMinMaxSlider_0: {r: 0, g: 1, b: 0, a: 1}
     - _GlobalMaskMinMaxSlider_1: {r: 0, g: 1, b: 0, a: 1}
     - _GlobalMaskMinMaxSlider_10: {r: 0, g: 1, b: 0, a: 1}
@@ -5847,6 +6179,10 @@ Material:
     - _LookAtRedOriginOffset: {r: 0, g: 0, b: 0, a: 1}
     - _LookAtRedPivotOffset: {r: 0, g: 0, b: 0, a: 1}
     - _LookAtRedUpDirection: {r: 0, g: 1, b: 0, a: 1}
+    - _MainBlackWhiteBaseColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
+    - _MainBlackWhiteHighlightColor: {r: 0, g: 0, b: 0, a: 1}
+    - _MainBlackWhiteSelectColor: {r: 1, g: 0, b: 0, a: 1}
+    - _MainBlackWhiteTint: {r: 1, g: 1, b: 1, a: 1}
     - _MainColorAdjustTextureMLBoundsMax: {r: 1, g: 1, b: 1, a: 1}
     - _MainColorAdjustTextureMLBoundsMin: {r: 0, g: 0, b: 0, a: 0}
     - _MainColorAdjustTextureMLInputMax: {r: 1, g: 1, b: 1, a: 1}
@@ -5967,7 +6303,16 @@ Material:
     - _OutlineRimFalloff: {r: 0, g: 1, b: 0, a: 1}
     - _OutlineTexturePan: {r: 0, g: 0, b: 0, a: 0}
     - _PBRMaskScaleTiling: {r: 1, g: 1, b: 0, a: 0}
+    - _PPMaskMLBoundsMax: {r: 1, g: 1, b: 1, a: 1}
+    - _PPMaskMLBoundsMin: {r: 0, g: 0, b: 0, a: 0}
+    - _PPMaskMLInputMax: {r: 1, g: 1, b: 1, a: 1}
+    - _PPMaskMLInputMin: {r: 0, g: 0, b: 0, a: 0}
+    - _PPMaskMLMidpoint: {r: 0.5, g: 0.5, b: 0.5, a: 0.5}
+    - _PPMaskMLNormalize: {r: 0, g: 0, b: 0, a: 0}
+    - _PPMaskMLOutputMax: {r: 1, g: 1, b: 1, a: 1}
+    - _PPMaskMLOutputMin: {r: 0, g: 0, b: 0, a: 0}
     - _PPMaskPan: {r: 0, g: 0, b: 0, a: 0}
+    - _PPMaskVertexMask: {r: 0, g: 0, b: 0, a: 0}
     - _PPRGB: {r: 1, g: 1, b: 1, a: 1}
     - _PPTint: {r: 1, g: 1, b: 1, a: 1}
     - _ParallaxInternalALEmissionMod: {r: 0, g: 0, b: 0, a: 0}
@@ -5980,6 +6325,7 @@ Material:
     - _ParallaxInternalALMinColorOverrideRamp: {r: 0, g: 1, b: 0, a: 1}
     - _ParallaxInternalALMinDepthMod: {r: 0, g: 0, b: 0, a: 0}
     - _ParallaxInternalALPanSpeed: {r: 0, g: 0, b: 0, a: 0}
+    - _ParallaxInternalFogColor: {r: 0.049999982, g: 0.19999996, b: 0.39999998, a: 1}
     - _ParallaxInternalIterationsDistance: {r: 5, g: 15, b: 0, a: 0}
     - _ParallaxInternalMapMaskMLBoundsMax: {r: 1, g: 1, b: 1, a: 1}
     - _ParallaxInternalMapMaskMLBoundsMin: {r: 0, g: 0, b: 0, a: 0}
@@ -6048,6 +6394,7 @@ Material:
     - _PathingMaskMapMLOutputMin: {r: 0, g: 0, b: 0, a: 0}
     - _PathingMaskMapPan: {r: 0, g: 0, b: 0, a: 0}
     - _PathingMaskMapVertexMask: {r: 0, g: 0, b: 0, a: 0}
+    - _PoiPBRGlintColor: {r: 0.95, g: 0.95, b: 0.95, a: 1}
     - _PoiPBRMaskMapMLBoundsMax: {r: 1, g: 1, b: 1, a: 1}
     - _PoiPBRMaskMapMLBoundsMin: {r: 0, g: 0, b: 0, a: 0}
     - _PoiPBRMaskMapMLInputMax: {r: 1, g: 1, b: 1, a: 1}
@@ -6059,6 +6406,7 @@ Material:
     - _PoiPBRMaskMapMLOutputMin: {r: 0, g: 0, b: 0, a: 0}
     - _PoiPBRMaskMapPan: {r: 0, g: 0, b: 0, a: 0}
     - _PoiPBRMaskMapVertexMask: {r: 0, g: 0, b: 0, a: 0}
+    - _PoiPBRSheenColor: {r: 1, g: 1, b: 1, a: 1}
     - _PoiSkinColorTint: {r: 1, g: 1, b: 1, a: 1}
     - _PoiSkinDetailMapMLBoundsMax: {r: 1, g: 1, b: 1, a: 1}
     - _PoiSkinDetailMapMLBoundsMin: {r: 0, g: 0, b: 0, a: 0}
@@ -6448,3 +6796,4 @@ Material:
     - _VoronoiRandomMinMaxSaturation: {r: 0.8, g: 1, b: 0, a: 1}
     - _VoronoiSpeed: {r: 1, g: 1, b: 1, a: 1}
   m_BuildTextureStacks: []
+  m_AllowLocking: 1
