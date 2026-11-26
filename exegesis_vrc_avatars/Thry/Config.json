@@ -10,6 +10,7 @@
     "showColorspaceWarnings": true,
     "allowCustomLockingRenaming": false,
     "autoMarkPropertiesAnimated": true,
+    "useUnityColorPicker": false,
     "showStarNextToNonDefaultProperties": true,
     "showAnimatedDotOnHeaders": true,
     "showNotes": true,
@@ -21,6 +22,7 @@
     "inspectorTextSize": 0,
     "inspectorPropertyHeight": 18,
     "inspectorHeaderHeight": 22,
+    "inspectorTheme": "",
     "texturePackerCompressionWithAlphaOverwrite": -1,
     "texturePackerCompressionNoAlphaOverwrite": -1,
     "gradientEditorCompressionOverwrite": -1,
@@ -38,5 +40,6 @@
     "forceAsyncCompilationPreview": true,
     "fixKeywordsWhenLocking": true,
     "saveAfterLockUnlock": true,
+    "sectionLockWhileEditing": true,
     "lockedShaderCacheBudgetMB": 2048
 }

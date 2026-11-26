@@ -1,8 +1,5 @@
 {
   "dependencies": {
-    "com.vrchat.avatars": {
-      "version": "3.10.1"
-    },
     "com.llealloo.audiolink": {
       "version": "3.1.0"
     },
@@ -119,19 +116,12 @@
     },
     "dev.vrlabs.world-constraint": {
       "version": "1.2.5"
+    },
+    "com.vrchat.avatars": {
+      "version": "3.11.0-beta.1"
     }
   },
   "locked": {
-    "com.vrchat.base": {
-      "version": "3.10.6",
-      "dependencies": {}
-    },
-    "com.vrchat.avatars": {
-      "version": "3.10.6",
-      "dependencies": {
-        "com.vrchat.base": "3.10.6"
-      }
-    },
     "com.llealloo.audiolink": {
       "version": "3.1.2",
       "dependencies": {}
@@ -187,7 +177,7 @@
       "dependencies": {}
     },
     "com.vrcfury.vrcfury": {
-      "version": "1.1522.0",
+      "version": "1.1523.0",
       "dependencies": {}
     },
     "adjerry91.vrcft.templates": {
@@ -346,6 +336,16 @@
     },
     "dev.vrlabs.instancer": {
       "version": "1.0.6",
+      "dependencies": {}
+    },
+    "com.vrchat.avatars": {
+      "version": "3.11.0-beta.1",
+      "dependencies": {
+        "com.vrchat.base": "3.11.0-beta.1"
+      }
+    },
+    "com.vrchat.base": {
+      "version": "3.11.0-beta.1",
       "dependencies": {}
     }
   }

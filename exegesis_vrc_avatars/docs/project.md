@@ -2,7 +2,10 @@
 
 A **VRChat avatar** Unity project. The avatar is "ncho".
 
-- **Unity 2022.3.22f1 LTS** (`ProjectSettings/ProjectVersion.txt`). Match this exactly.
+- **Unity 6000.0.67f1 (Unity 6 LTS)** (`ProjectSettings/ProjectVersion.txt`). Match this exactly;
+  it is [the version VRChat currently requires](https://creators.vrchat.com/sdk/upgrade/current-unity-version/).
+  Migrated from 2022.3.22f1 in Nov 2026. Content uploaded from Unity 6 cannot be re-uploaded
+  from 2022, so there is no going back.
 - **Built-in Render Pipeline (BiRP)** — not URP/HDRP. Shaders are `.shader` + `.cginc`
   with `CGPROGRAM` blocks. VRChat requires BiRP.
 - Vendored in `Assets/`: **Poiyomi** shaders (`_PoiyomiShaders/`), VRChat SDK, Pumkin

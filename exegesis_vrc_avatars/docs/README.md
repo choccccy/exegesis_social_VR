@@ -1,6 +1,6 @@
 # docs
 
-Project documentation for the exegesis ncho VRChat avatar (Unity 2022.3.22f1, BiRP).
+Project documentation for the exegesis ncho VRChat avatar (Unity 6000.0.67f1, BiRP).
 
 - **[project.md](project.md)** — repo layout, Unity/render pipeline, VRChat property
   contract, and the "check the lockfile before headless Unity" rule. Start here.

@@ -37,7 +37,7 @@ param(
     [switch]$RebuildDeps,    # rebuild the baseline even if it exists
     [switch]$EnablePS1,      # also script + verify README step "enable the PS1 module"
     [int]$MaxMinutes = 45,
-    [string]$UnityExe = "C:\Program Files\Unity\Hub\Editor\2022.3.22f1\Editor\Unity.exe",
+    [string]$UnityExe = "C:\Program Files\Unity\Hub\Editor\6000.0.67f1\Editor\Unity.exe",
     [string]$Template = "$env:LOCALAPPDATA\VRChatCreatorCompanion\VRCTemplates\Avatar"
 )
 

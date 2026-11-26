@@ -22,7 +22,7 @@ param(
     [Parameter(Mandatory = $true)][string]$Out,
     [string[]]$Asset = @(),     # default: ncho + obi-me, per FbxIdDump.DefaultAssets
     [int]$MaxMinutes = 20,
-    [string]$UnityExe = "C:\Program Files\Unity\Hub\Editor\2022.3.22f1\Editor\Unity.exe"
+    [string]$UnityExe = "C:\Program Files\Unity\Hub\Editor\6000.0.67f1\Editor\Unity.exe"
 )
 
 $ErrorActionPreference = "Stop"

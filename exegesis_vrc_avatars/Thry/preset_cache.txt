@@ -30,6 +30,7 @@ SpecialFX/DepthFX/Fade Near Object;85ae851a357ebf4429ba502c9c0a1a64
 Blu's Shading Styles/Anthro Balanced Wrapped;288888fa0d7529943a4137082063ce92
 Example/Crystal;33906e3bda9ff07479969b49abf52107
 Example/Ice;8d183e97b99f26040a156cbc60955feb
+Example/Slime;a4f86e8a74171954fbc15b5ee578dfb7
 Example/Sunglasses (Early Outline);e882f4d57a954904b8a144bdcea017ea
 Lighting/Full UTS2;b3ea4f0c69d93b14ca1f17342c9502fa
 Rendering/Double Sided;3015a1788cdd8dc4cb79bd921cbffb59
@@ -39,7 +40,6 @@ Teeh's Quick Shading Models/QuickToon;a9b85a227a5eca54eb8736f6221ed4b3
 Teeh's Quick Shading Models/QuickWrap;c3bc736fe193e3f43a32e9f2ab399887
 TwoPassParticle/Aura;e901563556c598048b412751960648fc
 LilToon Shading Preset;bf8c5ab91bf6aaa49b949bf74998ddc2
-MP_Slime;a4f86e8a74171954fbc15b5ee578dfb7
 PBR+GI Compatibility;97cc2bfac2a8e7e4692d7c7ad9eeec80
 
 m_start_emission1Options
@@ -163,7 +163,7 @@ Min Brightness/.1 (Glowstick);a5dc2b822da4d1a428581dfadf5f3dbb
 Min Brightness/0 (Correct);26af5cb87deb3ed4c8c2032134d84d5d
 "PBR";372d7ee2fdaa3914986be8eb2b0cdd0d
 Blu's Custom;0eb1ace2030fc5b4085d0ce62e18d84e
-Teeh Custom;9392d94f15870434facaa649d54973f0
+Teeh Custom;6b98b5e879972824d913a41f992c833c
 
 m_OutlineCategory
 AudioLink/10W;4439ffc714f4ad44ab0bd637620826d7
@@ -214,12 +214,18 @@ Inorganic/Car Paint;85d2476e67e6610419e0265098613b3b
 Inorganic/Car Tire;b894de3c86ef0604eaf447838ba9863b
 Inorganic/Concrete;3f92dadafa574bd4d896feb5a5a6796e
 Inorganic/Printer Paper;d8101154325dd004ca296151d209d8f1
+Inorganic/Sand;c09b6ef1623814e4dbd9217511e4cc5b
 Inorganic/Snow;b05f62977a1f1c44e97dc068cf81f9bc
 Inorganic/VantaBlack;0735bea753100c44594030ead486c757
 Metal/Aluminum;1e18bd90beaa5dd4c972d2498d822535
 Metal/Brass;ec56a760aa26f734884bbc5a25085b77
+Metal/Chrome;fc979e646c9ee9345ab35109aae76986
 Metal/Copper;7008fdd3a6a933c42a93e9b6b28b5a3d
 Metal/Gold;a4bc9ce072b206643bf68c9b86ea576e
+Metal/Iron;660e7041972d8844e8aafdee282a0fd3
+Metal/Lead;b50aff94fe50a674e8ab5e35f31831fc
+Metal/Mercury;e1d7b5c51fb025d4287dd1efb3d9b7fc
+Metal/Nickel;4e09c312dd6596e49b332440d7167128
 Metal/Platinum;be2ee8fa1fca9a2458101fee0d0eb3ea
 Metal/Silicon;b307964ceb6fa834aba12812e2e76e84
 Metal/Silver;3dc08d531650c76489a7f5a12f4fc021
@@ -256,6 +262,7 @@ Inorganic/Car Tire;b894de3c86ef0604eaf447838ba9863b
 Inorganic/Concrete;3f92dadafa574bd4d896feb5a5a6796e
 Inorganic/Gem;0f70a47cca5e8f74e9acad7f202e1d8a
 Inorganic/Printer Paper;d8101154325dd004ca296151d209d8f1
+Inorganic/Sand;c09b6ef1623814e4dbd9217511e4cc5b
 Inorganic/Snow;b05f62977a1f1c44e97dc068cf81f9bc
 Inorganic/VantaBlack;0735bea753100c44594030ead486c757
 Organic/Banana;0fddac62422b99f438030398894fd24c

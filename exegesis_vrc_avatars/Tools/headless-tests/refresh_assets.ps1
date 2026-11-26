@@ -26,7 +26,7 @@ param(
     [switch]$Clone,             # target the headless clone instead of the main project
     [string]$ProjectPath = "",  # explicit project path (overrides -Clone / default)
     [int]$MaxMinutes = 20,
-    [string]$UnityExe = "C:\Program Files\Unity\Hub\Editor\2022.3.22f1\Editor\Unity.exe"
+    [string]$UnityExe = "C:\Program Files\Unity\Hub\Editor\6000.0.67f1\Editor\Unity.exe"
 )
 
 $ErrorActionPreference = "Stop"

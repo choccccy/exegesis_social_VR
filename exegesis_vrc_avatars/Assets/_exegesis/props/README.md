@@ -12,7 +12,7 @@ The evil screwdriver features SPS.
 
 ## Requirements
 - [VRChat Avatars SDK 3.10.6](https://creators.vrchat.com/sdk/) or newer
-- [Poiyomi 11.0.27](https://www.poiyomi.com/download/#method-2-alcom--creator-companion) or newer
+- [Poiyomi 11.0.x](https://www.poiyomi.com/download/#method-2-alcom--creator-companion) or newer
 - [VRCFury 1.1437](https://vrcfury.com/download/) or newer
 - [TheCodeWarrior](https://github.com/thecodewarrior)'s [PS1 module for Poiyomi](https://discord.com/channels/550477546958094348/553319525387599910/1555713076618334228) ([thecodewarrior.dev](https://thecodewarrior.dev/); **included in this package** at `Assets/Editor/Poi_PS1/`, redistributed with permission)
 

@@ -17,9 +17,9 @@ The whole `Assets/_exegesis/` folder of the [Exegesis VRChat avatar project](htt
 ## Requirements
 Get these through [ALCOM](https://vrc-get.anatawa12.com/alcom/) or the [VRChat Creator Companion](https://vcc.docs.vrchat.com/) where possible.
 
-- [Unity 2022.3.22f1](https://unity.com/releases/editor/whats-new/2022.3.22)
+- [Unity 6000.0.67f1](https://unity.com/releases/editor/whats-new/6000.0.67)
 - [VRChat Avatars SDK 3.10.6](https://creators.vrchat.com/sdk/) or newer
-- [Poiyomi Pro 11.0.27](https://www.poiyomi.com/download#poiyomi-pro) or newer (the avatars use Pro features; the props only need the free version)
+- [Poiyomi Pro 11.0.x](https://www.poiyomi.com/download#poiyomi-pro) or newer (the avatars use Pro features; the props only need the free version)
 - [TheCodeWarrior](https://github.com/thecodewarrior)'s [PS1 module for Poiyomi](https://discord.com/channels/550477546958094348/553319525387599910/1555713076618334228) ([thecodewarrior.dev](https://thecodewarrior.dev/); **included in this package** at `Assets/Editor/Poi_PS1/`, redistributed with permission)
 - [VRCFury 1.1437](https://vrcfury.com/download/) or newer
 - [Animator As Code V1 and Animator As Code V1 - VRChat](https://docs.hai-vr.dev/docs/products/animator-as-code/install) (the editor tools won't compile without them)

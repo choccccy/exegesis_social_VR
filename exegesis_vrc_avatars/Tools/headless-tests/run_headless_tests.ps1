@@ -26,7 +26,7 @@ param(
     [string]$TestFilter = "",  # optional NUnit filter, e.g. Exegesis.HudShader.Tests.ShaderCompileTests
     [int]$MaxMinutes = 45,     # how long to wait for the (forked) Unity run
     [string]$CloneDir = "",    # override clone location (default: sibling of the git repo)
-    [string]$UnityExe = "C:\Program Files\Unity\Hub\Editor\2022.3.22f1\Editor\Unity.exe"
+    [string]$UnityExe = "C:\Program Files\Unity\Hub\Editor\6000.0.67f1\Editor\Unity.exe"
 )
 
 $ErrorActionPreference = "Stop"

@@ -202,11 +202,41 @@ namespace Exegesis.HudShader.Tests
             SetIfPresent(mat, "_XWobbleAmount", 0f);
             SetIfPresent(mat, "_YWobbleAmount", 0f);
 
+            // Scanner states pin the scanner to the SHADER's defaults, not ncho_HUD.mat's
+            // saved tuning. Their overrides only name the modes under test, so anything
+            // left unset used to leak in from the live material (range tint, white tint,
+            // contrast 4) and the goldens depended on whatever the material held.
+            if (overrides != null && overrides.ContainsKey("_ScanEnabled"))
+                ResetScanToShaderDefaults(mat);
+
             if (overrides != null)
                 foreach (var kv in overrides)
                     SetIfPresent(mat, kv.Key, kv.Value);
 
             return mat;
+        }
+
+        private static void ResetScanToShaderDefaults(Material mat)
+        {
+            var shader = mat.shader;
+            for (int i = 0; i < shader.GetPropertyCount(); i++)
+            {
+                string name = shader.GetPropertyName(i);
+                if (!name.StartsWith("_Scan")) continue;
+                switch (shader.GetPropertyType(i))
+                {
+                    case UnityEngine.Rendering.ShaderPropertyType.Float:
+                    case UnityEngine.Rendering.ShaderPropertyType.Range:
+                        mat.SetFloat(name, shader.GetPropertyDefaultFloatValue(i));
+                        break;
+                    case UnityEngine.Rendering.ShaderPropertyType.Color:
+                        mat.SetColor(name, shader.GetPropertyDefaultVectorValue(i));
+                        break;
+                    case UnityEngine.Rendering.ShaderPropertyType.Vector:
+                        mat.SetVector(name, shader.GetPropertyDefaultVectorValue(i));
+                        break;
+                }
+            }
         }
 
         private static void SetIfPresent(Material mat, string prop, float value)

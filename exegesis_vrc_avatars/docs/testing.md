@@ -21,7 +21,7 @@ future edits (cleanup, then the IR/radar features) can't silently break it. Writ
 because the shader is being refactored and we want backend-style TDD confidence on a
 graphics asset.
 
-- **Unity:** 2022.3.22f1 LTS, Built-in Render Pipeline (BiRP).
+- **Unity:** 6000.0.67f1 (Unity 6 LTS), Built-in Render Pipeline (BiRP).
 - **Framework:** Unity Test Framework (NUnit), pinned in `Packages/manifest.json`
   (`com.unity.test-framework`). EditMode only.
 - **Tests live in:** `Assets/_exegesis/HUD_shader/Tests/Editor/`

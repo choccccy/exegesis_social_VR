@@ -91,7 +91,7 @@ details. Short version, in PowerShell:
 
 ```powershell
 $t = "exegesis_vrc_avatars\Tools\headless-tests"
-$u = "C:\Program Files\Unity\Hub\Editor\2022.3.22f1\Editor\Unity.exe"
+$u = "C:\Program Files\Unity\Hub\Editor\6000.0.67f1\Editor\Unity.exe"
 $c = "C:\Users\choccy\dev\exegesis_headless_clone"
 
 # 1. sync your working tree into the clone, compile, run the animator tests

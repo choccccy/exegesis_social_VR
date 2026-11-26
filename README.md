@@ -72,10 +72,10 @@ The full checklist, and what to do if a release fails, are in [docs/releasing.md
 
 Hard requirements for opening and working on this project. You can and probably should get most of these via [ALCOM/VCC repositories](#recommended-alcomvcc-repositories)
 
-- [Unity 2022.3.22f1](https://unity.com/releases/editor/whats-new/2022.3.22) ([VRChat recommended version](https://creators.vrchat.com/sdk/upgrade/current-unity-version/))
+- [Unity 6000.0.67f1](https://unity.com/releases/editor/whats-new/6000.0.67) ([VRChat recommended version](https://creators.vrchat.com/sdk/upgrade/current-unity-version/))
 - [ALCOM](https://vrc-get.anatawa12.com/alcom/) (preferred) or [VRChat Creator Companion](https://vcc.docs.vrchat.com/#download-it)
 - [VRChat Avatars SDK 3.10.6](https://creators.vrchat.com/sdk/)
-- [Poiyomi Pro 11.0.27](https://www.poiyomi.com/download#poiyomi-pro) (ships the 9.3 and 10.0 shaders some materials still use)
+- [Poiyomi Pro 11.0.x](https://www.poiyomi.com/download#poiyomi-pro) (ships the 9.3 and 10.0 shaders some materials still use)
 - [TheCodeWarrior](https://github.com/thecodewarrior)'s [PS1 module for Poiyomi](https://discord.com/channels/550477546958094348/553319525387599910/1555713076618334228) ([thecodewarrior.dev](https://thecodewarrior.dev/); included in this repo at `Assets/Editor/Poi_PS1/`, redistributed with permission; it must be enabled as a Poiyomi module)
 - [VRCFury 1.1437](https://vrcfury.com/download)
 - [Animator As Code V1](https://docs.hai-vr.dev/docs/products/animator-as-code/install) and Animator As Code V1 - VRChat (the generator tools won't compile without them)

@@ -5,7 +5,47 @@
     ],
     "seenGuids": [
         "6d3727a2d7b196646939c62c71b6d0f8",
-        "22d87a0b135d45d4e8f66c01f07e1ea9"
+        "22d87a0b135d45d4e8f66c01f07e1ea9",
+        "a91ad61d74db3d4469cade1646abcad6"
     ],
-    "pendingRebuildGuids": []
+    "pendingRebuildGuids": [
+        "b3c20a702f933ad479a4a4d0fef9df83",
+        "1bc209f1574045541ba798e0a33ff495",
+        "b40949861598bc84c98f63e147d9bf8e",
+        "38701617f3c9ca249a716e3672e7ada1",
+        "a9aa85acdaa8983468f32f72657e3646",
+        "d40441e5d4d1e634e93c70f7acd28519",
+        "66447ae0720d89142a501a4502054761",
+        "e304e71ab4631314d853554ba2a1bf5c",
+        "9e5603150f2d12f4ca0d607e13fbfe11",
+        "cf3d6fc89a7fff14dac1522118c50b06",
+        "c20f9f959bfefab4aaf558a3583134df",
+        "253ddbd0b25adae43a1dc1c0a0b43e1d",
+        "06425652cf7b8b840a6b1303b7807a05",
+        "ef5200d2193582742827b43b09dafb4e",
+        "570a791f76635cc4991c61643d25d0e6",
+        "a2a22a6a8f0c4ab3ace157933892faad",
+        "73f6b04857d1caf4ba7569219d0c180b",
+        "5832f2628ac2a0e47a40cf7be1295c22",
+        "9d575a64ca1d050409315589c9bdf1ae",
+        "03ed7b9adce142742952a8dcd1d68a19",
+        "83f2aabb7ce1d6e4688d985d0b397068",
+        "94b4b3921e404a3ab3a1706d119ef24b",
+        "f841c185deb19e6498f652367c9c35ce",
+        "97f4649dd94ef1a4eb22542b28eaf850",
+        "80fd35231e1df2a40954f516c991ad60",
+        "e822087889265d441af2a870de50b99c"
+    ],
+    "builtModules": [
+        {
+            "guid": "22d87a0b135d45d4e8f66c01f07e1ea9",
+            "hash": "c386ece46064fa259c698ed4e25b5d85",
+            "version": "0.11.0"
+        },
+        {
+            "guid": "6d3727a2d7b196646939c62c71b6d0f8",
+            "hash": "30e3d4dee1a65068aa163b4eb6d3e3f8",
+            "version": ""
+        }
+    ]
 }
