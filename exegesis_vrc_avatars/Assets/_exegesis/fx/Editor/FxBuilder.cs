@@ -94,6 +94,7 @@ namespace Exegesis.Fx
             {
                 // The slot and RCS tools own their prefixes, debug probes included.
                 if (layers.Contains(l.name) || l.name.StartsWith("slot_") || l.name.StartsWith("rcs_")) continue;
+                if (avatar.RetiredLayers.Contains(l.name)) continue;
                 yield return $"layer '{l.name}' is in the controller but no code declares it. Building " +
                              "would delete it. If it was added in the Animator window, write it as a " +
                              $"LayerSpec in {avatar.Fx.Name}'s definition (fx/Editor/Avatars) instead.";

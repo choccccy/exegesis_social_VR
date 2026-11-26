@@ -36,10 +36,24 @@ delete `ncho_callouts`: Quest only allows VRChat's mobile shaders.
 
   (The first version built the quad in clip space, parallel to the image plane, so it turned
   with the HMD. That's what "too well" meant.)
-- **Constant size on screen:** the card is `2 · _LabelHeight · distance / cot(fov_y/2)` tall,
-  which is `_LabelHeight` of the screen height when it's at the centre of view. Off-axis it
-  projects a little larger, as any real object facing you does on a flat projection. Only the
-  card's own pixels are shaded, so nothing gets cut off at range.
+- **Size: one art texel = one HUD texel.**
+  - **How the HUD is sized.** The HUD maps a view direction to
+    `uv = 0.5·(1 − view.xy/view.z)`, scaled by its `_HUDScale` (1.25), over its 512-texel
+    `HUD.png` (`CSUV.cginc`, `HUD_core.cginc`). So one HUD texel is a fixed **angle**:
+    `1 / (0.5 · 512 · 1.25)` = 1/320 of a view-space tangent, about 0.18°.
+  - **How the tooltips match it.** Each art texel spans `_TexelScale` (default 1) of those.
+    The card is `pushed · cellTexels · _TexelScale / 320` tall.
+  - **Consequences.** Like the HUD, the size is independent of distance and resolution, but
+    not of FOV: zooming in magnifies both. A 32-px cell is about 5.7° tall. Off-axis it
+    projects a little larger, as any real object facing you does on a flat projection. Only
+    the card's own pixels are shaded, so nothing gets cut off at range.
+  - **Kept in sync with the HUD.** `_HudScale` and `_HudTexels` are copies of the HUD's
+    values. `CalloutTests.HudSync_MatchesHudMaterial` fails if they drift from `ncho_HUD.mat`
+    and its texture.
+  - **Not snapped to the HUD's pixel grid** (tried on paper, 2026-11-20). Texels can only
+    line up with that grid on a card parallel to each eye's image plane. That's the card that
+    swivels with your head, which is what the camera-position billboarding above fixed. So the
+    tooltips match the HUD's texel *size* and move smoothly.
 - **Depth push:** the card physically sits `_DepthPush` (default 0.35 m) closer to the viewer
   than its anchor, on the line from the eye to the anchor, so it stays in the same place on
   screen. It's capped at half the distance for very close viewers. With `ZTest LEqual`:
@@ -198,15 +212,20 @@ text. Draw the real ones in Aseprite. Rules:
 - Keep the dimensions **power of two** (`nPOTScale: 0`): a rescale would change the cell
   aspect.
 - Import it **Bilinear, no mipmaps, no compression** (the placeholder's `.meta` has this).
-  `_PixelArt` (on by default) snaps sampling to texel centres and blends only across a
-  one-pixel band at texel edges, so the art stays crisp at any non-integer scale. It needs
-  bilinear filtering to do that; Point filtering would shimmer.
+  The shader does the pixel-art sampling itself, through `_PixelArt`:
+  - **Hard** (default): samples texel centres, giving hard texel edges like the
+    point-filtered HUD. Because the tooltips aren't grid-snapped, the edges crawl a little as
+    things move.
+  - **Soft**: snaps to texel centres too, but blends a one-pixel band at each texel edge, so
+    it shimmers less. It needs the Bilinear import.
+  - **Smooth**: plain bilinear.
 - Keep a transparent 1-texel gutter at cell edges where possible; sampling is also clamped
   half a texel inside the cell.
 - Colour can be painted in, or the art kept white and tinted with `_Color`.
 
 ## Tuning
 
-`_LabelHeight` (fraction of screen height, default 0.06), `_DepthPush` (m), `_FadeStart` /
+`_TexelScale` (HUD texels per art texel, default 1), `_DepthPush` (m), `_FadeStart` /
 `_FadeEnd` (m, default 20 / 30), `_PixelArt`, `_LayoutMode`, `_StereoDepth`; for Callout layout also
-`_LineWidth`, `_DotSize`, `_Nudge*`, `_AutoSide*`.
+`_LineWidth` / `_DotSize` (HUD texels), `_Nudge*`, `_AutoSide*`. Leave `_HudScale` / `_HudTexels`
+alone: they mirror the HUD (and a test pins them to it).

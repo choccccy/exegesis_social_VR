@@ -1,0 +1,71 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1039f25740a92fc4292bb1d94d07ad19, type: 3}
+  m_Name: VRLM_ExegesisNchoEyes
+  m_EditorClassIdentifier: 
+  Id: Exegesis_NchoEyes
+  Name: "Nch\u1ECD LED Eyes"
+  Version: 0.11.0
+  Author: Exegesis
+  Description: 'ncho''s LED-chevron eyes: writes the lit-LED mask into a global mask
+    for Emission 0. See docs/ncho-eyes.md.'
+  AllowDuplicates: 0
+  ForceDuplicateLogic: 0
+  EnableProperties: []
+  Properties: []
+  ModuleDependencies: []
+  IncompatibleWith: []
+  Templates:
+  - Template: {fileID: 4622552974248891558, guid: d8181209c2deeea4fae97ea015eaa891, type: 3}
+    Keywords:
+    - SPECIALFX_PROPERTIES
+    NeedsVariant: 0
+    Queue: 100
+    QueueOffsetPerInstance: 0
+    PreserveIdentifiers: 0
+  - Template: {fileID: 4800371587049146603, guid: d8181209c2deeea4fae97ea015eaa891, type: 3}
+    Keywords:
+    - BASE_PASS_KEYWORDS
+    NeedsVariant: 0
+    Queue: 100
+    QueueOffsetPerInstance: 0
+    PreserveIdentifiers: 0
+  - Template: {fileID: 2238944353278375068, guid: d8181209c2deeea4fae97ea015eaa891, type: 3}
+    Keywords:
+    - BASE_PROPERTY_VARIABLES_EXPOSED
+    NeedsVariant: 0
+    Queue: 100
+    QueueOffsetPerInstance: 0
+    PreserveIdentifiers: 0
+  - Template: {fileID: -3402031782117754532, guid: d8181209c2deeea4fae97ea015eaa891, type: 3}
+    Keywords:
+    - BASE_PROPERTY_VARIABLES
+    NeedsVariant: 0
+    Queue: 100
+    QueueOffsetPerInstance: 0
+    PreserveIdentifiers: 0
+  - Template: {fileID: -5471543963983562282, guid: d8181209c2deeea4fae97ea015eaa891, type: 3}
+    Keywords:
+    - FRAGMENT_BASE_FUNCTIONS
+    NeedsVariant: 0
+    Queue: 100
+    QueueOffsetPerInstance: 0
+    PreserveIdentifiers: 0
+  - Template: {fileID: 5292753474673288792, guid: d8181209c2deeea4fae97ea015eaa891, type: 3}
+    Keywords:
+    - FRAGMENT_BASE_INIT_LATE
+    NeedsVariant: 0
+    Queue: 100
+    QueueOffsetPerInstance: 0
+    PreserveIdentifiers: 0
+  Functions: []
+  AdditionalSerializedData: 

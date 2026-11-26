@@ -11,7 +11,23 @@ namespace Exegesis.Fx
     /// </summary>
     public static class NchoAvatar
     {
-        public static AvatarDefinition Define() => new AvatarDefinition(FxControllers.Ncho, Layers(), Parameters(), Expressions());
+        public static AvatarDefinition Define() =>
+            new AvatarDefinition(FxControllers.Ncho, Layers(), Parameters(), Expressions(), RetiredLayers);
+
+        /// <summary>
+        /// `blink` drove the spritesheet eyes through _EmissionMap_ST; the LED eyes replaced it
+        /// (November 2026). See AvatarDefinition.RetiredLayers.
+        /// </summary>
+        private static readonly string[] RetiredLayers = { "blink" };
+
+        /// <summary>
+        /// The combined VRCFT lid/squint the old `blink` layer read. ncho's LED eyes read the
+        /// per-eye ones instead, so ncho drops these from its EXPRESSION parameters (they were
+        /// synced: 16 bits for nothing). They stay in the animator: deleting an animator
+        /// parameter needs CommonParameters.Retired, which is global, and lemaitre and obi-me
+        /// still blink from them. An unused animator parameter costs nothing.
+        /// </summary>
+        private static readonly HashSet<string> RetiredFaceTracking = new HashSet<string> { "FT/v2/EyeLid", "FT/v2/EyeSquint" };
 
         private static IEnumerable<ParamSpec> Parameters() =>
             CommonParameters.BuiltIns()
@@ -22,7 +38,127 @@ namespace Exegesis.Fx
                     // Wing contact sensors (see WingDeployWithSensors).
                     ParamSpec.Bool("wing_sensor_lower"),
                     ParamSpec.Bool("wing_sensor_upper"),
-                });
+                })
+                .Concat(LedEyeParameters());
+
+        // ------------------------------------------------------------------ LED eyes
+
+        /// <summary>
+        /// The VRCFT inputs the LED eyes read (docs/ncho-eyes.md). EyeTrackingActive is a bool
+        /// with no v2/ prefix, per VRCFT's docs.
+        ///
+        /// EyeTrackingActive defaults TRUE. VRCFT only sends it on load or when a module's
+        /// status changes, and in testing it never reached the avatar, so with a default of
+        /// false the eyes sat in neutral forever while the gaze/lid values arrived. Defaulting
+        /// true costs nothing: at the other inputs' defaults (lids 1, squint 0, gaze 0) the
+        /// shader draws exactly the neutral eyes anyway. An explicit false from VRCFT still
+        /// switches to neutral, which is what stops stale values when tracking drops.
+        /// </summary>
+        private static readonly (string Param, string Property, float Min, float Max, float Default)[] LedEyeFloats =
+        {
+            ("FT/v2/EyeLidLeft", "_NchoEyeLidL", 0f, 1f, 1f),
+            ("FT/v2/EyeLidRight", "_NchoEyeLidR", 0f, 1f, 1f),
+            ("FT/v2/EyeSquintLeft", "_NchoEyeSquintL", 0f, 1f, 0f),
+            ("FT/v2/EyeSquintRight", "_NchoEyeSquintR", 0f, 1f, 0f),
+            ("FT/v2/EyeX", "_NchoEyeX", -1f, 1f, 0f),
+            ("FT/v2/EyeY", "_NchoEyeY", -1f, 1f, 0f),
+        };
+
+        private const string EyeTrackingActive = "EyeTrackingActive";
+
+        /// <summary>
+        /// Config ▸ Gaze X. Off: both chevrons on each side stay lit and gaze X is ignored (gaze
+        /// X swapping was always the experimental part). Saved and synced, so everyone sees the
+        /// same chevrons; default on.
+        /// </summary>
+        private const string GazeXEnabled = "eyes_gaze_x";
+
+        private static bool IsGaze(string property) => property == "_NchoEyeX" || property == "_NchoEyeY";
+
+        private static IEnumerable<ParamSpec> LedEyeParameters() =>
+            LedEyeFloats.Select(e => ParamSpec.Float(e.Param, e.Default))
+                .Append(ParamSpec.Bool(EyeTrackingActive, true))
+                .Append(ParamSpec.Bool(GazeXEnabled, true));
+
+        /// <summary>
+        /// Synced, so remote viewers see the eyes move: 6 floats x 8 bits + 1 bool = 49 bits
+        /// (ncho was at 113 of 256 before them). EyeTrackingActive is synced too, so a remote
+        /// viewer drops to neutral when the wearer's tracking does, instead of freezing on the
+        /// last synced values. Not saved: live tracking data.
+        /// </summary>
+        private static IEnumerable<ExpressionParam> LedEyeExpressions() =>
+            LedEyeFloats.Select(e => ExpressionParam.Float(e.Param, e.Default, saved: false, synced: true))
+                .Append(ExpressionParam.Bool(EyeTrackingActive, true, saved: false, synced: true))
+                .Append(ExpressionParam.Bool(GazeXEnabled, true, saved: true, synced: true));
+
+        /// <summary>
+        /// Gaze is held (not updated) while either lid is below this. The Beyond 2e + Baballonia
+        /// + VRCFT setup reports a centred gaze once the eyes close, which swapped the chevrons
+        /// back to front mid-blink. 0.5 is where the blink starts closing LEDs (lid frame 1).
+        /// </summary>
+        private const float GazeHoldBelowLid = 0.5f;
+
+        /// <summary>
+        /// One layer per input, each copying its parameter onto ncho.mat's ncho LED Eyes
+        /// module (Body). One plain 1D tree per layer rather than one Direct tree for all: see
+        /// Blend1D. These replace the old spritesheet `blink` layer.
+        /// </summary>
+        private static IEnumerable<LayerSpec> LedEyes()
+        {
+            foreach (var e in LedEyeFloats)
+            {
+                string layer = "eyes_led" + e.Property.Replace("_NchoEye", "_").ToLowerInvariant();
+                yield return IsGaze(e.Property)
+                    ? GazeWithHold(layer, e.Param, e.Property, e.Min, e.Max)
+                    : Shapes.FloatToMaterial(layer, e.Param, "Body", e.Property, e.Min, e.Max);
+            }
+            yield return Shapes.BoolToMaterial("eyes_led_tracking", EyeTrackingActive, "Body", "_NchoEyeTrackingActive");
+            yield return Shapes.BoolToMaterial("eyes_led_gaze_x", GazeXEnabled, "Body", "_NchoEyeGazeXEnable");
+        }
+
+        /// <summary>
+        /// FloatToMaterial plus a hold state. The hold state plays the empty clip, and with
+        /// Write Defaults off a state that writes nothing leaves the property at its last
+        /// value, so the material keeps the gaze from just before the eyes closed.
+        /// </summary>
+        private static LayerSpec GazeWithHold(string layer, string param, string property, float min, float max)
+        {
+            const string lidL = "FT/v2/EyeLidLeft", lidR = "FT/v2/EyeLidRight";
+            string hold = layer + "_hold";
+            var tree = new Blend1D(layer, param,
+                (min, new ConstantClip($"{layer}_min", new MaterialValue("Body", property, min))),
+                (max, new ConstantClip($"{layer}_max", new MaterialValue("Body", property, max))));
+            return new LayerSpec(layer)
+                .State(layer, tree)
+                .State(hold, Clips.Empty)
+                .Go(layer, hold, 0f, Cond.Lt(lidL, GazeHoldBelowLid))
+                .Go(layer, hold, 0f, Cond.Lt(lidR, GazeHoldBelowLid))
+                .Go(hold, layer, 0f, Cond.Gt(lidL, GazeHoldBelowLid), Cond.Gt(lidR, GazeHoldBelowLid))
+                .Default(layer);
+        }
+
+        /// <summary>
+        /// ncho's eyeshadow, both states generated. Each points Emission 0 at the LED eyes'
+        /// global mask (2R = 5, the module's _NchoEyeGlobalMask) and sets the module's
+        /// eyeshadow input.
+        ///
+        /// _EmissionMask0GlobalMask is animated by the eyeshadow layer, which beats the
+        /// material's own value. The shared clips write 0 (off) and 13 (4R, the eyeshadow mask
+        /// texture), and either one disconnects the LED eyes: with 0 the mask was never read in
+        /// game (all four chevrons lit, nothing moving) while the Editor, with no animator
+        /// running, showed the material's 2R and looked fine; with 13 the eyeshadow texture
+        /// replaced eye tracking entirely. The module draws eyeshadow itself now: the inactive
+        /// chevron at _NchoEyeShadowLevel, which is the shared texture's rear-chevron 24/255.
+        /// </summary>
+        private static readonly ConstantClip LedEyeshadowOn =
+            new ConstantClip("eyeshadow_on_led_eyes",
+                new MaterialValue("Body", "_EmissionMask0GlobalMask", 5f),
+                new MaterialValue("Body", "_NchoEyeShadow", 1f));
+
+        private static readonly ConstantClip LedEyeshadowOff =
+            new ConstantClip("eyeshadow_off_led_eyes",
+                new MaterialValue("Body", "_EmissionMask0GlobalMask", 5f),
+                new MaterialValue("Body", "_NchoEyeShadow", 0f));
 
         private const string Anim = "Assets/_exegesis/ncho/ncho_anim";
 
@@ -54,7 +190,7 @@ namespace Exegesis.Fx
                 .SubMenu("Equipment", equipment, Icons.Equipment)
                 .Toggle("RCS", "rcs")
                 .SubMenu("Panels", CommonExpressions.NchoPanels(), Icons.Panels)
-                .SubMenu("Config", CommonExpressions.Config(), Icons.Config)
+                .SubMenu("Config", CommonExpressions.NchoConfig(), Icons.Config)
                 .SubMenu("Expression", CommonExpressions.Expression(), Icons.Expression);
 
             // Not on the main menu: ncho_verypoor_features.prefab installs it through VRCFury.
@@ -62,14 +198,16 @@ namespace Exegesis.Fx
                 .Toggle("Tail between Legs", "tail_state", 1f)
                 .Toggle("Tail in Hand", "tail_state", 2f);
 
-            return new ExpressionsSpec(CommonExpressions.NchoParams, CommonExpressions.Parameters(), main,
+            return new ExpressionsSpec(CommonExpressions.NchoParams, CommonExpressions.Parameters().Where(p => !RetiredFaceTracking.Contains(p.Name)).Concat(LedEyeExpressions()), main,
                                        new[] { tail });
         }
 
         private static IEnumerable<LayerSpec> Layers()
         {
             yield return Base();
-            yield return Blink("[ncho]_blink", Clips.Ncho("[ncho]_blink"));
+            // The LED eyes replace the spritesheet `blink` layer (CommonLayers.Blink), which
+            // scrolled _EmissionMap_ST. obi-me still uses Blink.
+            foreach (var l in LedEyes()) yield return l;
             yield return ToolHolstering();
             yield return GlyphsNeutral();
             yield return Blushie();
@@ -109,7 +247,7 @@ namespace Exegesis.Fx
             yield return Transponder();
             yield return TouchNeutral();
             foreach (var t in Touches()) yield return t;
-            yield return Eyeshadow();
+            yield return Eyeshadow(off: LedEyeshadowOff, on: LedEyeshadowOn);
         }
     }
 }

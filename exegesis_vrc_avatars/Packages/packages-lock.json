@@ -321,7 +321,9 @@
       "version": "file:dev.hai-vr.lightbox-viewer",
       "depth": 0,
       "source": "embedded",
-      "dependencies": {}
+      "dependencies": {
+        "com.unity.nuget.newtonsoft-json": "3.2.1"
+      }
     },
     "dev.hai-vr.property-finder": {
       "version": "file:dev.hai-vr.property-finder",

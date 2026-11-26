@@ -40,6 +40,10 @@ A screen-space HUD composited from several sub-effects: an **image overlay**, a
   divide. Consequences:
   - Requires a **perspective** camera; an **orthographic** camera degenerates the HUD.
   - **Aspect ratio / `_ScreenParams`** affect the UVs, so render resolution matters.
+  - One texel of the 512-px `HUD.png` at `_HUDScale` 1.25 is 1/320 of a view-space tangent
+    (~0.18°). The status tooltips (docs/callouts.md) are sized to match and keep **copies** of
+    `_HUDScale` and the texture width. Change either here and update `Callout.shader`
+    (`_HudScale`, `_HudTexels`); `CalloutTests.HudSync_MatchesHudMaterial` fails until you do.
 - **Culling** (`CSDiscriminate.cginc`): `_MirrorMode=1` (MIRROR_DISABLE) hides it in
   mirrors, detected via an oblique projection matrix (`proj[2][0]/[2][1] != 0`); a plain
   non-oblique camera renders it. `_EyeSelector=0` / `_PlatformSelector=0` = no eye/

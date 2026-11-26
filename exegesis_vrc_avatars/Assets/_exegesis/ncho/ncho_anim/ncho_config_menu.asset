@@ -75,11 +75,11 @@ MonoBehaviour:
     subMenu: {fileID: 0}
     subParameters: []
     labels: []
-  - name: snub
-    icon: {fileID: 0}
+  - name: Gaze X
+    icon: {fileID: 2800000, guid: fdf7ddb5645c0504c9e033b02213ee9c, type: 3}
     type: 102
     parameter:
-      name: 
+      name: eyes_gaze_x
     value: 1
     style: 0
     subMenu: {fileID: 0}

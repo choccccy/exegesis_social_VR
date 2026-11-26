@@ -16,39 +16,54 @@ Shader "Exegesis/ncho LED Eyes (proto)"
         _EmissionStrength ("Emission Strength", Float) = 1
 
         [Header(Inputs  driven by FX from VRCFT)]
-        _EyeLidL ("Eye Lid Left (v2/EyeLidLeft)", Range(0, 1)) = 1
-        _EyeLidR ("Eye Lid Right (v2/EyeLidRight)", Range(0, 1)) = 1
-        _EyeSquintL ("Eye Squint Left (v2/EyeSquintLeft)", Range(0, 1)) = 0
-        _EyeSquintR ("Eye Squint Right (v2/EyeSquintRight)", Range(0, 1)) = 0
-        _EyeX ("Gaze X (v2/EyeX)", Range(-1, 1)) = 0
-        _EyeY ("Gaze Y (v2/EyeY)", Range(-1, 1)) = 0
-        [ToggleUI] _EyeTrackingActive ("Eye Tracking Active", Float) = 0
+        _NchoEyeLidL ("Eye Lid Left (v2/EyeLidLeft)", Range(0, 1)) = 1
+        _NchoEyeLidR ("Eye Lid Right (v2/EyeLidRight)", Range(0, 1)) = 1
+        _NchoEyeSquintL ("Eye Squint Left (v2/EyeSquintLeft)", Range(0, 1)) = 0
+        _NchoEyeSquintR ("Eye Squint Right (v2/EyeSquintRight)", Range(0, 1)) = 0
+        _NchoEyeX ("Gaze X (v2/EyeX)", Range(-1, 1)) = 0
+        _NchoEyeY ("Gaze Y (v2/EyeY)", Range(-1, 1)) = 0
+        [ToggleUI] _NchoEyeTrackingActive ("Eye Tracking Active", Float) = 1
+        [ToggleUI] _NchoEyeGazeXEnable ("Gaze X Enabled (off = both chevrons lit)", Float) = 1
+        [ToggleUI] _NchoEyeShadow ("Eyeshadow", Float) = 0
 
         [Header(Debug inputs  override the above when enabled)]
-        [ToggleUI] _DbgOverride ("Use Debug Inputs", Float) = 0
-        [ToggleUI] _DbgLinkEyes ("Link Eyes (Right follows Left)", Float) = 1
-        _DbgLidL ("Lid Left", Range(0, 1)) = 0.75
-        _DbgSquintL ("Squint Left", Range(0, 1)) = 0
-        _DbgLidR ("Lid Right", Range(0, 1)) = 0.75
-        _DbgSquintR ("Squint Right", Range(0, 1)) = 0
-        _DbgX ("Gaze X", Range(-1, 1)) = 0
-        _DbgY ("Gaze Y", Range(-1, 1)) = 0
-        [ToggleUI] _DbgTrackingActive ("Tracking Active", Float) = 1
+        [ToggleUI] _NchoEyeDbgOverride ("Use Debug Inputs", Float) = 0
+        [ToggleUI] _NchoEyeDbgLinkEyes ("Link Eyes (Right follows Left)", Float) = 1
+        _NchoEyeDbgLidL ("Lid Left", Range(0, 1)) = 0.75
+        _NchoEyeDbgSquintL ("Squint Left", Range(0, 1)) = 0
+        _NchoEyeDbgLidR ("Lid Right", Range(0, 1)) = 0.75
+        _NchoEyeDbgSquintR ("Squint Right", Range(0, 1)) = 0
+        _NchoEyeDbgX ("Gaze X", Range(-1, 1)) = 0
+        _NchoEyeDbgY ("Gaze Y", Range(-1, 1)) = 0
+        [ToggleUI] _NchoEyeDbgTrackingActive ("Tracking Active", Float) = 1
+        [ToggleUI] _NchoEyeDbgGazeXEnable ("Gaze X Enabled", Float) = 1
+        [ToggleUI] _NchoEyeDbgShadow ("Eyeshadow", Float) = 0
         // Chevron: red = ncho-left, blue = ncho-right, bright = front. Face Vertical: green = up.
-        [Enum(Off,0,Chevron,1,Blink Off Frame,2,Face Vertical,3,Lit Mask,4)] _DebugView ("Debug View", Float) = 0
+        [Enum(Off,0,Chevron,1,Blink Off Frame,2,Face Vertical,3,Emission Level,4)] _DebugView ("Debug View", Float) = 0
 
-        [Header(Calibration)]
-        [ToggleUI] _SwapSides ("Swap Sides (off = texture-left half is ncho right)", Float) = 0
-        [ToggleUI] _UpFlipTexL ("Flip Up Direction  texture-left half (ncho right)", Float) = 0
-        [ToggleUI] _UpFlipTexR ("Flip Up Direction  texture-right half (ncho left)", Float) = 1
-        _GazeXDeadzone ("Gaze X Deadzone", Range(0, 1)) = 0.25
-        _GazeYMaxShift ("Gaze Y Max Shift (texels, 2 per LED)", Range(0, 8)) = 2
-
-        [Header(Blink tuning  defaults match the old FX blink clips)]
-        _LidOpenAt ("Lid Fully Open At", Range(0, 1)) = 0.5
-        _LidStep ("Lid Step Per Frame", Range(0.01, 0.25)) = 0.1
-        _SquintOn ("Squint On", Range(0, 1)) = 0.3
-        _SquintFull ("Squint Full", Range(0, 1)) = 0.4
+        // Calibration: same settings and defaults as the Poi module; its help boxes (and
+        // docs/ncho-eyes.md, Calibration) explain each one.
+        [Header(Calibration  layout)]
+        [ToggleUI] _NchoEyeSwapSides ("Swap Sides (off = texture-left half is ncho right)", Float) = 0
+        [ToggleUI] _NchoEyeUpFlipTexL ("Flip Up Direction  texture-left half (ncho right)", Float) = 0
+        [ToggleUI] _NchoEyeUpFlipTexR ("Flip Up Direction  texture-right half (ncho left)", Float) = 1
+        [Header(Calibration  gaze)]
+        _NchoEyeGazeXDeadzone ("Gaze X Deadzone", Range(0, 1)) = 0.55
+        _NchoEyeGazeYMaxShift ("Gaze Y Max Shift (texels)", Range(0, 16)) = 8
+        _NchoEyeGazeYFullAtUp ("Gaze Y Range  Up", Range(0.05, 1)) = 0.375
+        _NchoEyeGazeYFullAtDown ("Gaze Y Range  Down", Range(0.05, 1)) = 0.75
+        _NchoEyeGazeYDeadzoneUp ("Gaze Y Deadzone  Up", Range(0, 0.5)) = 0.25
+        _NchoEyeGazeYDeadzoneDown ("Gaze Y Deadzone  Down", Range(0, 0.5)) = 0.4
+        _NchoEyeGazeYKeepVisible ("Gaze Y Keep Visible (texels)", Range(1, 16)) = 4
+        [Header(Calibration  blink and squint)]
+        _NchoEyeLidOpenAt ("Lid Open At", Range(0, 1)) = 0.5
+        _NchoEyeLidClosedAt ("Lid Closed At", Range(0, 1)) = 0.1
+        _NchoEyeSquintOn ("Squint On", Range(0, 1)) = 0.35
+        _NchoEyeSquintFull ("Squint Full", Range(0, 1)) = 0.6
+        _NchoEyeSquintMax ("Squint Max (fraction of closed)", Range(0, 1)) = 0.867
+        _NchoEyeShadowLevel ("Eyeshadow Level", Range(0, 1)) = 0.094
+        _NchoEyeShadowUpperTexels ("Eyeshadow Upper Height (texels)", Range(0, 16)) = 8
+        _NchoEyeShadowLowerTexels ("Eyeshadow Lower Height (texels)", Range(0, 8)) = 2
     }
 
     SubShader
@@ -74,10 +89,10 @@ Shader "Exegesis/ncho LED Eyes (proto)"
             sampler2D _EmissionMask;
             float4 _EmissionColor; float _EmissionStrength;
 
-            float _EyeLidL, _EyeLidR, _EyeSquintL, _EyeSquintR, _EyeX, _EyeY, _EyeTrackingActive;
-            float _DbgOverride, _DbgLinkEyes, _DbgLidL, _DbgSquintL, _DbgLidR, _DbgSquintR, _DbgX, _DbgY, _DbgTrackingActive, _DebugView;
-            float _SwapSides, _UpFlipTexL, _UpFlipTexR, _GazeXDeadzone, _GazeYMaxShift;
-            float _LidOpenAt, _LidStep, _SquintOn, _SquintFull;
+            float _NchoEyeLidL, _NchoEyeLidR, _NchoEyeSquintL, _NchoEyeSquintR, _NchoEyeX, _NchoEyeY, _NchoEyeTrackingActive, _NchoEyeGazeXEnable, _NchoEyeShadow;
+            float _NchoEyeDbgOverride, _NchoEyeDbgLinkEyes, _NchoEyeDbgLidL, _NchoEyeDbgSquintL, _NchoEyeDbgLidR, _NchoEyeDbgSquintR, _NchoEyeDbgX, _NchoEyeDbgY, _NchoEyeDbgTrackingActive, _NchoEyeDbgGazeXEnable, _NchoEyeDbgShadow, _DebugView;
+            float _NchoEyeSwapSides, _NchoEyeUpFlipTexL, _NchoEyeUpFlipTexR, _NchoEyeGazeXDeadzone, _NchoEyeGazeYMaxShift, _NchoEyeGazeYFullAtUp, _NchoEyeGazeYFullAtDown, _NchoEyeGazeYDeadzoneUp, _NchoEyeGazeYDeadzoneDown, _NchoEyeGazeYKeepVisible;
+            float _NchoEyeLidOpenAt, _NchoEyeLidClosedAt, _NchoEyeSquintOn, _NchoEyeSquintFull, _NchoEyeSquintMax, _NchoEyeShadowUpperTexels, _NchoEyeShadowLowerTexels, _NchoEyeShadowLevel;
 
             struct appdata { float4 vertex : POSITION; float3 normal : NORMAL; float2 uv : TEXCOORD0; };
             struct v2f { float4 pos : SV_POSITION; float2 uv : TEXCOORD0; float3 worldNormal : TEXCOORD1; };
@@ -94,21 +109,25 @@ Shader "Exegesis/ncho LED Eyes (proto)"
             NchoEyeInputs GatherInputs()
             {
                 NchoEyeInputs i;
-                if (_DbgOverride > 0.5)
+                if (_NchoEyeDbgOverride > 0.5)
                 {
-                    bool link = _DbgLinkEyes > 0.5;
-                    i.lidL = _DbgLidL;  i.squintL = _DbgSquintL;
-                    i.lidR = link ? _DbgLidL : _DbgLidR;
-                    i.squintR = link ? _DbgSquintL : _DbgSquintR;
-                    i.gazeX = _DbgX; i.gazeY = _DbgY;
-                    i.trackingActive = _DbgTrackingActive;
+                    bool link = _NchoEyeDbgLinkEyes > 0.5;
+                    i.lidL = _NchoEyeDbgLidL;  i.squintL = _NchoEyeDbgSquintL;
+                    i.lidR = link ? _NchoEyeDbgLidL : _NchoEyeDbgLidR;
+                    i.squintR = link ? _NchoEyeDbgSquintL : _NchoEyeDbgSquintR;
+                    i.gazeX = _NchoEyeDbgX; i.gazeY = _NchoEyeDbgY;
+                    i.trackingActive = _NchoEyeDbgTrackingActive;
+                    i.gazeXEnable = _NchoEyeDbgGazeXEnable;
+                    i.shadow = _NchoEyeDbgShadow;
                 }
                 else
                 {
-                    i.lidL = _EyeLidL; i.lidR = _EyeLidR;
-                    i.squintL = _EyeSquintL; i.squintR = _EyeSquintR;
-                    i.gazeX = _EyeX; i.gazeY = _EyeY;
-                    i.trackingActive = _EyeTrackingActive;
+                    i.lidL = _NchoEyeLidL; i.lidR = _NchoEyeLidR;
+                    i.squintL = _NchoEyeSquintL; i.squintR = _NchoEyeSquintR;
+                    i.gazeX = _NchoEyeX; i.gazeY = _NchoEyeY;
+                    i.trackingActive = _NchoEyeTrackingActive;
+                    i.gazeXEnable = _NchoEyeGazeXEnable;
+                    i.shadow = _NchoEyeShadow;
                 }
                 return i;
             }
@@ -116,10 +135,10 @@ Shader "Exegesis/ncho LED Eyes (proto)"
             NchoEyeSettings GatherSettings()
             {
                 NchoEyeSettings s;
-                s.swapSides = _SwapSides; s.upFlipTexL = _UpFlipTexL; s.upFlipTexR = _UpFlipTexR;
-                s.gazeXDeadzone = _GazeXDeadzone; s.gazeYMaxShift = _GazeYMaxShift;
-                s.lidOpenAt = _LidOpenAt; s.lidStep = _LidStep;
-                s.squintOn = _SquintOn; s.squintFull = _SquintFull;
+                s.swapSides = _NchoEyeSwapSides; s.upFlipTexL = _NchoEyeUpFlipTexL; s.upFlipTexR = _NchoEyeUpFlipTexR;
+                s.gazeXDeadzone = _NchoEyeGazeXDeadzone; s.gazeYMaxShift = _NchoEyeGazeYMaxShift; s.gazeYFullAtUp = _NchoEyeGazeYFullAtUp; s.gazeYFullAtDown = _NchoEyeGazeYFullAtDown; s.gazeYDeadzoneUp = _NchoEyeGazeYDeadzoneUp; s.gazeYDeadzoneDown = _NchoEyeGazeYDeadzoneDown; s.gazeYKeepVisible = _NchoEyeGazeYKeepVisible;
+                s.lidOpenAt = _NchoEyeLidOpenAt; s.lidClosedAt = _NchoEyeLidClosedAt;
+                s.squintOn = _NchoEyeSquintOn; s.squintFull = _NchoEyeSquintFull; s.squintMax = _NchoEyeSquintMax; s.shadowUpperTexels = _NchoEyeShadowUpperTexels; s.shadowLowerTexels = _NchoEyeShadowLowerTexels; s.shadowLevel = _NchoEyeShadowLevel;
                 return s;
             }
 
@@ -139,8 +158,7 @@ Shader "Exegesis/ncho LED Eyes (proto)"
                 float4 dbg = NchoEyeDebug((int)_DebugView, led, i, s, _LedMap);
                 if (dbg.a > 0) return float4(dbg.rgb, 1);
 
-                if (NchoEyeLit(led, i, s, _LedMap))
-                    col += _EmissionColor.rgb * _EmissionStrength * tex2D(_EmissionMask, IN.uv).r;
+                col += NchoEyeLevel(led, i, s, _LedMap) * _EmissionColor.rgb * _EmissionStrength * tex2D(_EmissionMask, IN.uv).r;
 
                 return float4(col, 1);
             }

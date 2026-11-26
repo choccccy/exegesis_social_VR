@@ -92,18 +92,34 @@ namespace Exegesis.Fx
             yield return Bool("rcs", true);
         }
 
-        /// <summary>Config: render and world toggles. Shared by all three avatars.</summary>
+        /// <summary>
+        /// Config: render and world toggles. lemaitre and obi-me share this asset; its seventh
+        /// slot is a placeholder.
+        /// </summary>
         public static MenuSpec Config() =>
-            new MenuSpec($"{NchoAnim}/ncho_config_menu.asset", NchoParams)
+            ConfigMenu($"{NchoAnim}/shared_config_menu.asset",
+                       // A parameterless toggle: placeholder.
+                       m => m.Toggle("snub", ""));
+
+        /// <summary>
+        /// ncho's Config: the same menu, built by the same method, with the LED eyes' Gaze X
+        /// toggle in the slot the others leave as a placeholder. A separate asset, because a
+        /// shared menu asset must be identical for every avatar that uses it.
+        /// </summary>
+        public static MenuSpec NchoConfig() =>
+            ConfigMenu($"{NchoAnim}/ncho_config_menu.asset",
+                       m => m.Toggle("Gaze X", "eyes_gaze_x", icon: Icons.Get("icons8-eye-96")));
+
+        private static MenuSpec ConfigMenu(string path, System.Func<MenuSpec, MenuSpec> slot7) =>
+            slot7(new MenuSpec(path, NchoParams)
                 .Toggle("AudioLink", "audiolink", icon: Icons.Get("icons8-musical-note-96"))
                 .Toggle("Vertex Rounding", "vertex_rounding", icon: Icons.Get("Playstation_logo"),
                         subParameters: "vertex_rounding")
                 .Toggle("Floor", "floor", icon: Icons.Get("icons8-floor-96"))
                 .Toggle("Prox Wagging", "tail_wagging", icon: Icons.Get("noun-fox-tail-wag"))
                 .Toggle("Transponder", "transponder", icon: Icons.Get("icons8-walkie-talkie-64"))
-                .Toggle("HUD", "hud", icon: Icons.Get("icons8-google-glass-64"))
-                // A parameterless toggle and a submenu with nothing behind it: placeholders.
-                .Toggle("snub", "")
+                .Toggle("HUD", "hud", icon: Icons.Get("icons8-google-glass-64")))
+                // A submenu with nothing behind it: placeholder.
                 .SubMenu("Page 2 (snub)", null, icon: Icons.Get("icons8-circled-2-96"), value: 0f);
 
         /// <summary>Expression: face and cuddle controls. Shared by all three avatars.</summary>

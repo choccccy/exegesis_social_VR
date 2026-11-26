@@ -1,9 +1,11 @@
 {
     "enabledGuids": [
-        "6d3727a2d7b196646939c62c71b6d0f8"
+        "6d3727a2d7b196646939c62c71b6d0f8",
+        "22d87a0b135d45d4e8f66c01f07e1ea9"
     ],
     "seenGuids": [
-        "6d3727a2d7b196646939c62c71b6d0f8"
+        "6d3727a2d7b196646939c62c71b6d0f8",
+        "22d87a0b135d45d4e8f66c01f07e1ea9"
     ],
     "pendingRebuildGuids": []
 }

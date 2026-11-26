@@ -26,7 +26,9 @@ namespace Exegesis.Callout.Tests
         const string ModelPath = "Assets/_exegesis/ncho/ncho.fbx";
         const float SceneScale = 0.225f;      // ncho's root scale in exegesis.unity (~1.8 m tall)
         const int W = 1280, H = 720;          // non-square on purpose: exercises aspect correction
-        const float LabelHeight = 0.04f;      // the material default, fraction of screen height
+        const float LabelHeight = 0.04f;      // tests size labels as this fraction of screen height (SetLabelScreenHeight)
+        const float TestFov = 60f;
+        const string HudMaterialPath = "Assets/_exegesis/HUD/ncho_HUD.mat";
 
         // label ID -> expected anchor bone (docs/callouts.md ▸ Label slots)
         static readonly string[] AnchorBones =
@@ -72,7 +74,7 @@ namespace Exegesis.Callout.Tests
             _mat.SetTexture("_MainTex", _white);
             _mat.SetColor("_Color", Color.white);
             _mat.SetColor("_LineColor", Color.green);
-            _mat.SetFloat("_LabelHeight", LabelHeight);
+            SetLabelScreenHeight(LabelHeight);
             _mat.SetFloat("_FadeStart", 1000f);
             _mat.SetFloat("_FadeEnd", 2000f);
             SetOn(chest: 1);
@@ -101,7 +103,7 @@ namespace Exegesis.Callout.Tests
             _camGo = new GameObject("Callout_Test_Camera") { hideFlags = HideFlags.HideAndDontSave };
             _cam = _camGo.AddComponent<Camera>();
             _cam.enabled = false;
-            _cam.fieldOfView = 60f;
+            _cam.fieldOfView = TestFov;
             _cam.nearClipPlane = 0.05f;
             _cam.farClipPlane = 500f;
             _cam.clearFlags = CameraClearFlags.SolidColor;
@@ -137,6 +139,23 @@ namespace Exegesis.Callout.Tests
             _mat.SetVector("_CalloutOnB", new Vector4(leftArm, rightArm, 0, 0));
             _mat.SetVector("_CalloutOnC", new Vector4(pouches, 0, 0, 0));
             _mat.SetVector("_CalloutOnD", Vector4.zero);
+        }
+
+        /// <summary>HUD texels per label height (one atlas cell) at _TexelScale.</summary>
+        float LabelTexels => _mat.GetTexture("_MainTex").height / 4f * _mat.GetFloat("_TexelScale");
+
+        /// <summary>View-space tangent per HUD texel: the HUD maps uv = 0.5(1 - view.xy/view.z), scaled
+        /// by _HUDScale, over _HudTexels texels (CSUV.cginc, HUD_core.cginc).</summary>
+        float HudTexelTangent => 1f / (0.5f * _mat.GetFloat("_HudTexels") * _mat.GetFloat("_HudScale"));
+
+        /// <summary>Sets _TexelScale so a label is <paramref name="fraction"/> of the screen height at
+        /// TestFov. The tooltips are sized in HUD texels (an angle), not in screen fractions; this just
+        /// keeps the render tests' geometry readable.</summary>
+        void SetLabelScreenHeight(float fraction)
+        {
+            float tangent = fraction * 2f * Mathf.Tan(0.5f * TestFov * Mathf.Deg2Rad);
+            float cellTexels = _mat.GetTexture("_MainTex").height / 4f;
+            _mat.SetFloat("_TexelScale", tangent / (HudTexelTangent * cellTexels));
         }
 
         static Transform FindDeep(Transform root, string name)
@@ -461,7 +480,8 @@ namespace Exegesis.Callout.Tests
 
         /// <summary>The Centered-layout card, rebuilt on the CPU from the documented model: it faces
         /// <paramref name="eye"/>, its up is the camera's up made perpendicular to the line of sight,
-        /// it sits _DepthPush in front of the anchor, and it's sized for _LabelHeight of the screen.
+        /// it sits _DepthPush in front of the anchor, and one art texel spans _TexelScale HUD texels
+        /// (an angle: HudTexelTangent at the pushed distance).
         /// Returns its screen bounding box (pixels) through the camera's current matrices.</summary>
         Rect ExpectedCardBox(int id, Vector3 eye, bool eyeLocked = false)
         {
@@ -476,7 +496,7 @@ namespace Exegesis.Callout.Tests
             right = (right - up * Vector3.Dot(right, up)).normalized;
             float pushed = Mathf.Max(dist - _mat.GetFloat("_DepthPush"), dist * 0.5f);
             var centre = eye - toEye * pushed;
-            float unit = 2f * _mat.GetFloat("_LabelHeight") * pushed / Mathf.Abs(_cam.projectionMatrix.m11);
+            float unit = pushed * LabelTexels * HudTexelTangent;   // metres per label height
             var tex = _mat.GetTexture("_MainTex");
             float aspect = (tex.width / 4f) / (tex.height / 4f);
             float minX = float.MaxValue, maxX = float.MinValue, minY = float.MaxValue, maxY = float.MinValue;
@@ -796,7 +816,7 @@ namespace Exegesis.Callout.Tests
             // camera's rotation stays parallel to the image plane, so it keeps its on-axis size. A card
             // that LOOKS AT the camera is tilted against the image plane off-axis; its near edge is
             // closer, so it projects visibly taller. Compare against the exact projected card.
-            _mat.SetFloat("_LabelHeight", 0.1f);   // bigger, for a precise measurement
+            SetLabelScreenHeight(0.1f);   // bigger, for a precise measurement
             var pos = FrontCam(_avatarHeight * 1.5f);
             var onAxis = Render(pos, _chestAnchor);
             AssertMatchesCard("on-axis", onAxis, ExpectedCardBox(0, pos));
@@ -847,10 +867,15 @@ namespace Exegesis.Callout.Tests
         }
 
         [Test]
-        public void PixelArt_KeepsTexelsCrisp()
+        public void PixelArt_HardIsTheDefault_AndKeepsTexelEdgesHard()
         {
             // A 4x4-texel checker per cell, magnified ~18x. Plain bilinear smears every texel edge
-            // across many pixels; pixel-art sampling keeps each edge to about one pixel.
+            // across many pixels; Soft keeps each edge to about one blended pixel; Hard (the default,
+            // like the point-filtered HUD) blends none.
+            var shader = AssetDatabase.LoadAssetAtPath<Shader>(ShaderPath);
+            Assert.AreEqual(2f, shader.GetPropertyDefaultFloatValue(shader.FindPropertyIndex("_PixelArt")),
+                "_PixelArt should default to Hard (2), like the HUD");
+
             var checker = new Texture2D(16, 16, TextureFormat.RGBA32, false) { hideFlags = HideFlags.HideAndDontSave };
             checker.filterMode = FilterMode.Bilinear;
             checker.wrapMode = TextureWrapMode.Clamp;
@@ -860,9 +885,9 @@ namespace Exegesis.Callout.Tests
             checker.SetPixels32(px); checker.Apply();
             _trash.Add(checker);
             _mat.SetTexture("_MainTex", checker);
-            _mat.SetFloat("_LabelHeight", 0.1f);
+            SetLabelScreenHeight(0.1f);
 
-            int Smeared()
+            int Blended()
             {
                 Render(FrontCam(_avatarHeight * 1.5f), _chestAnchor);
                 var prev = RenderTexture.active;
@@ -880,11 +905,74 @@ namespace Exegesis.Callout.Tests
             }
 
             _mat.SetFloat("_PixelArt", 0f);
-            int bilinear = Smeared();
+            int bilinear = Blended();
             _mat.SetFloat("_PixelArt", 1f);
-            int crisp = Smeared();
+            int soft = Blended();
+            _mat.SetFloat("_PixelArt", 2f);
+            int hard = Blended();
             Assert.Greater(bilinear, 500, "test setup: plain bilinear should smear visibly");
-            Assert.Less(crisp, bilinear / 4, "pixel-art sampling: " + crisp + " smeared pixels vs " + bilinear + " bilinear");
+            Assert.Less(soft, bilinear / 4, "Soft: " + soft + " blended pixels vs " + bilinear + " bilinear");
+            Assert.Greater(soft, 50, "test setup: Soft should blend a one-pixel band at texel edges");
+            Assert.Less(hard, soft / 10, "Hard: " + hard + " blended pixels vs " + soft + " Soft; texel edges should be hard");
+        }
+
+        // ---------------------------------------------------------------- size: HUD texels
+
+        float RenderedHeight()
+        {
+            var s = Render(FrontCam(_avatarHeight * 1.5f), _chestAnchor);
+            Assert.Greater(s.Label, 0, "label not visible");
+            return s.Height;
+        }
+
+        float ExpectedPx(float tangent) => tangent / (2f * Mathf.Tan(0.5f * _cam.fieldOfView * Mathf.Deg2Rad)) * H;
+
+        [Test]
+        public void Size_IsOneHudTexelPerArtTexel()
+        {
+            // The white test atlas has 64-texel-tall cells: at _TexelScale 1 a label is 64 HUD texels,
+            // 64/320 of a view-space tangent (~11.4 deg), on-axis.
+            _mat.SetFloat("_TexelScale", 1f);
+            Assert.AreEqual(1f / 320f, HudTexelTangent, 1e-6f, "test setup: a HUD texel should be 1/320 tangent");
+            float one = RenderedHeight();
+            Assert.AreEqual(ExpectedPx(64f / 320f), one, 3f, "64 art texels should be 64 HUD texels tall");
+            _mat.SetFloat("_TexelScale", 0.5f);
+            float half = RenderedHeight();
+            Assert.AreEqual(one * 0.5f, half, 2f, "_TexelScale 0.5 should halve it");
+        }
+
+        [Test]
+        public void Size_IsAngular_NotScreenFraction()
+        {
+            // Like the HUD, a tooltip is a fixed angle: narrowing the FOV magnifies it by the tan ratio.
+            // A screen-fraction size (the old _LabelHeight model) would stay the same.
+            _mat.SetFloat("_TexelScale", 0.5f);
+            _cam.fieldOfView = 60f;
+            float wide = RenderedHeight();
+            _cam.fieldOfView = 40f;
+            float narrow = RenderedHeight();
+            float ratio = Mathf.Tan(30f * Mathf.Deg2Rad) / Mathf.Tan(20f * Mathf.Deg2Rad);
+            Assert.AreEqual(wide * ratio, narrow, 3f, "FOV 60 -> 40 should magnify the tooltip by " + ratio);
+            Assert.AreEqual(ExpectedPx(32f / 320f), narrow, 3f, "at FOV 40");
+        }
+
+        [Test]
+        public void HudSync_MatchesHudMaterial()
+        {
+            // Callout.shader mirrors two of the HUD's values to size its texels. Change the HUD's
+            // scale or texture size without these and the tooltips stop matching it.
+            var hud = AssetDatabase.LoadAssetAtPath<Material>(HudMaterialPath);
+            Assert.IsNotNull(hud, HudMaterialPath + " not found");
+            var shader = AssetDatabase.LoadAssetAtPath<Shader>(ShaderPath);
+            var callouts = AssetDatabase.LoadAssetAtPath<Material>(MaterialPath);
+            float hudScale = hud.GetFloat("_HUDScale");
+            float Default(string p) => shader.GetPropertyDefaultFloatValue(shader.FindPropertyIndex(p));
+            Assert.AreEqual(hudScale, Default("_HudScale"), 1e-5f, "Callout.shader _HudScale default != ncho_HUD.mat _HUDScale");
+            Assert.AreEqual(hudScale, callouts.GetFloat("_HudScale"), 1e-5f, "callouts.mat _HudScale != ncho_HUD.mat _HUDScale");
+            var hudTex = hud.GetTexture("_MainTex");
+            Assert.IsNotNull(hudTex, "ncho_HUD.mat has no _MainTex");
+            Assert.AreEqual((float)hudTex.width, Default("_HudTexels"), "Callout.shader _HudTexels default != the HUD texture's width");
+            Assert.AreEqual((float)hudTex.width, callouts.GetFloat("_HudTexels"), "callouts.mat _HudTexels != the HUD texture's width");
         }
 
         [Test]

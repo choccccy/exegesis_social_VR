@@ -1,5 +1,5 @@
-// Status tooltips: art anchored to bones and visible to everyone, kept at a constant size on
-// screen. Every tooltip shares this one material. See docs/callouts.md.
+// Status tooltips: art anchored to bones and visible to everyone, kept at a constant ANGULAR size:
+// one art texel is one ncho HUD texel. Every tooltip shares this one material. See docs/callouts.md.
 //
 // Mesh contract (one tiny quad per tooltip, weighted 100% to its bone):
 //   UV0 = the tooltip's cell in the atlas; its corners sit exactly on the cell's corners.
@@ -8,8 +8,12 @@
 // _CalloutOnA..D (and _Nudge* in Callout layout).
 //
 // Each tooltip is a world-space card that faces the camera's POSITION (head rotation does not
-// swing it) and takes its roll from the camera's up axis. It's sized so its height on screen is
-// _LabelHeight of the screen at any distance. In VR the card is built from the centre-eye
+// swing it) and takes its roll from the camera's up axis. It's sized so one art texel spans one
+// HUD texel (_TexelScale of them): the HUD maps a view direction to uv = 0.5(1 - view.xy/view.z),
+// scaled by _HUDScale, over a 512-texel texture (CSUV.cginc), so a HUD texel is
+// 1 / (0.5 * _HudTexels * _HudScale) of a view-space tangent (1/320, ~0.18 deg) whatever the FOV
+// or resolution. The art is NOT snapped to the HUD's pixel grid: texels can only line up with that
+// grid on a card parallel to the image plane, which swivels with the head (rejected). In VR the card is built from the centre-eye
 // position. By default (_StereoDepth = Card) both eyes look at that one card, so it fuses at its
 // real depth, _DepthPush in front of its anchor. Match HUD (each eye sees it in the same view
 // direction, at optical infinity like the ncho HUD) is available but was nauseating in-headset.
@@ -21,10 +25,15 @@ Shader "exegesis/Callout"
         _MainTex ("Tooltip Atlas", 2D) = "white" {}
         _AtlasGrid ("Atlas Grid (columns, rows)", Vector) = (4, 4, 0, 0)
         [HDR] _Color ("Tint", Color) = (1, 1, 1, 1)
-        [ToggleUI] _PixelArt ("Pixel Art Sampling (crisp texels at any size; import the texture as Bilinear)", Float) = 1
+        // Hard = point-sampled texel centres, like the HUD. Soft = crisp texels with a one-pixel
+        // blend at their edges (needs the texture imported Bilinear). Smooth = plain bilinear.
+        [Enum(Smooth,0,Soft pixel,1,Hard pixel,2)] _PixelArt ("Pixel Art Sampling", Float) = 2
 
-        [Header(Size and layout  sizes are fractions of screen height)]
-        _LabelHeight ("Tooltip Height", Range(0.005, 0.3)) = 0.06
+        [Header(Size and layout  sizes are in ncho HUD texels)]
+        _TexelScale ("HUD Texels Per Art Texel", Range(0.25, 8)) = 1
+        // Mirrors of the ncho HUD's own values; CalloutTests.HudSync pins them to ncho_HUD.mat / HUD.png.
+        _HudScale ("HUD Scale (= ncho_HUD.mat _HUDScale)", Float) = 1.25
+        _HudTexels ("HUD Texture Size (= HUD.png width)", Float) = 512
         [Enum(Centered,0,Callout,1)] _LayoutMode ("Layout (Centered: art centred on its anchor | Callout: offset label + leader line)", Float) = 0
 
         [Header(Callout layout only)]
@@ -40,8 +49,8 @@ Shader "exegesis/Callout"
         _NudgeCD ("Nudge  spare | spare", Vector) = (3, 0, 3, 0)
         _NudgeEF ("Nudge  spare | spare", Vector) = (3, 0, 3, 0)
         [HDR] _LineColor ("Leader Line Color", Color) = (1, 0.72, 0.2, 1)
-        _LineWidth ("Leader Line Width", Range(0, 0.01)) = 0.0015
-        _DotSize ("Anchor Dot Radius", Range(0, 0.02)) = 0.004
+        _LineWidth ("Leader Line Width (HUD texels)", Range(0, 8)) = 1
+        _DotSize ("Anchor Dot Radius (HUD texels)", Range(0, 8)) = 1.5
 
         [Header(Depth)]
         _DepthPush ("Depth Push Toward Viewer (m)", Range(0, 1)) = 0.35
@@ -86,7 +95,7 @@ Shader "exegesis/Callout"
             float4 _AtlasGrid;
             float4 _Color;
             float _PixelArt;
-            float _LabelHeight, _LayoutMode, _AutoSide, _AutoSideDeadzone;
+            float _TexelScale, _HudScale, _HudTexels, _LayoutMode, _AutoSide, _AutoSideDeadzone;
             float4 _Nudge01, _Nudge23, _Nudge45, _Nudge67, _Nudge89, _NudgeAB, _NudgeCD, _NudgeEF;
             float4 _LineColor;
             float _LineWidth, _DotSize;
@@ -140,16 +149,6 @@ Shader "exegesis/Callout"
                 if (_VRChatMirrorMode > 0.5) p = _VRChatMirrorCameraPos;
                 if (_CalloutTestEyeCentre.w > 0.5) p = _CalloutTestEyeCentre.xyz;
                 return p;
-            }
-
-            // cot(vertical FOV / 2), shared by both eyes so the card is the same size in each.
-            float calloutProjY()
-            {
-            #if defined(USING_STEREO_MATRICES)
-                return 0.5 * (abs(unity_StereoMatrixP[0]._m11) + abs(unity_StereoMatrixP[1]._m11));
-            #else
-                return abs(UNITY_MATRIX_P._m11);
-            #endif
             }
 
             float pick4(float4 v, uint c)
@@ -215,10 +214,11 @@ Shader "exegesis/Callout"
                 // the anchor. (Where it APPEARS in VR is _StereoDepth's job, below.)
                 float pushed = max(dist - _DepthPush, dist * 0.5);
                 float3 centre = eye - toEye * pushed;
-                float unit = 2 * _LabelHeight * pushed / max(calloutProjY(), 1e-4);   // metres per label height
-
-                // Layout, in label-height units around the anchor.
-                float cellAspect = (_MainTex_TexelSize.z / grid.x) / (_MainTex_TexelSize.w / grid.y);
+                // Layout, in label-height units (one cell height) around the anchor.
+                float2 cellTexels = _MainTex_TexelSize.zw / grid;
+                float hudTexel = 1 / max(0.5 * _HudTexels * _HudScale, 1e-4);   // view-space tangent per HUD texel
+                float unit = pushed * cellTexels.y * _TexelScale * hudTexel;      // metres per label height
+                float cellAspect = cellTexels.x / cellTexels.y;
                 float2 halfSize = float2(cellAspect, 1) * 0.5;
                 float2 n = 0;
                 float pad = 0;
@@ -234,7 +234,7 @@ Shader "exegesis/Callout"
                         if (abs(side) > _AutoSideDeadzone) n.x = abs(n.x) * sign(side);
                     }
                     // The quad also covers the anchor dot and the leader line.
-                    pad = max(_DotSize, _LineWidth) / max(_LabelHeight, 1e-4) + 0.05;
+                    pad = max(_DotSize, _LineWidth) / max(cellTexels.y * _TexelScale, 1e-4) + 0.05;
                 }
                 float2 rmin = n - halfSize;
                 float2 rmax = n + halfSize;
@@ -284,17 +284,19 @@ Shader "exegesis/Callout"
                 float2 u = luv;
                 if (_MirrorFlip > 0.5 && calloutInMirror()) u.x = 1 - u.x;
                 float2 cellTexels = _MainTex_TexelSize.zw / grid;
+                float labelTexels = cellTexels.y * _TexelScale;   // HUD texels per label height
                 u = clamp(u, 0.5 / cellTexels, 1 - 0.5 / cellTexels);   // keep filtering inside the cell
                 float2 uv = (i.info.xy + u) / grid;
 
-                // Pixel-art sampling: snap to texel centres, blending only across a one-pixel band at
-                // each texel edge. Crisp texels at any (non-integer) scale, without shimmer. It needs
-                // the texture imported as Bilinear.
+                // Soft: snap to texel centres, blending only across a one-pixel band at each texel
+                // edge (crisp at any non-integer scale, little shimmer; needs Bilinear import).
+                // Hard: the texel centre, a hard edge, like the point-filtered HUD.
                 float2 texel = uv * _MainTex_TexelSize.zw;
                 float2 seam = floor(texel + 0.5);
                 float2 perPixel = max(fwidth(texel), 1e-5);
-                float2 crispUV = (seam + clamp((texel - seam) / perPixel, -0.5, 0.5)) * _MainTex_TexelSize.xy;
-                uv = _PixelArt > 0.5 ? crispUV : uv;
+                float2 softUV = (seam + clamp((texel - seam) / perPixel, -0.5, 0.5)) * _MainTex_TexelSize.xy;
+                float2 hardUV = (floor(texel) + 0.5) * _MainTex_TexelSize.xy;
+                uv = _PixelArt > 1.5 ? hardUV : _PixelArt > 0.5 ? softUV : uv;
 
                 float4 art = tex2D(_MainTex, uv) * _Color;
                 float la = saturate(art.a) * inside;
@@ -303,9 +305,9 @@ Shader "exegesis/Callout"
                 // it grows with reveal.
                 float2 seg = clamp(float2(0, 0), rmin, rmax) * reveal;
                 float t = saturate(dot(p, seg) / max(dot(seg, seg), 1e-6));
-                float halfWidth = 0.5 * _LineWidth / max(_LabelHeight, 1e-4);
+                float halfWidth = 0.5 * _LineWidth / max(labelTexels, 1e-4);
                 float lineA = saturate((halfWidth - length(p - seg * t)) / px + 0.5);
-                float dotA = saturate((_DotSize / max(_LabelHeight, 1e-4) - length(p)) / px + 0.5);
+                float dotA = saturate((_DotSize / max(labelTexels, 1e-4) - length(p)) / px + 0.5);
                 float leader = (_LayoutMode > 0.5) ? max(lineA, dotA) * _LineColor.a : 0;
 
                 // Premultiplied: art over leader.

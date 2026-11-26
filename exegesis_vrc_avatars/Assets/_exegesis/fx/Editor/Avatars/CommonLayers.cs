@@ -192,10 +192,20 @@ namespace Exegesis.Fx
                 .Go("transponder_on", "transponder_off", 0f, IfNot("transponder"))
                 .Default("transponder_off");
 
-        public static LayerSpec Eyeshadow() =>
+        /// <summary>
+        /// Eyeshadow swaps Emission 0's global mask with the shared clips: on = 4R
+        /// (ncho_eyeshadow_glow_mask), off = 0 (no global mask).
+        /// </summary>
+        /// <param name="off">Replaces the off clip (ncho: see NchoAvatar.LedEyeshadowOn).</param>
+        /// <param name="on">Replaces the on clip.</param>
+        public static LayerSpec Eyeshadow(GeneratedMotion off = null, GeneratedMotion on = null) =>
             Toggle("eyeshadow", "eyeshadow", 0f,
-                   whenTrue: S("[ncho]_eyeshadow_on", Clips.Ncho("[ncho]_eyeshadow_on")),
-                   whenFalse: S("[ncho]_eyeshadow_off", Clips.Ncho("[ncho]_eyeshadow_off")),
+                   whenTrue: on != null
+                       ? S("[ncho]_eyeshadow_on", on)
+                       : S("[ncho]_eyeshadow_on", Clips.Ncho("[ncho]_eyeshadow_on")),
+                   whenFalse: off != null
+                       ? S("[ncho]_eyeshadow_off", off)
+                       : S("[ncho]_eyeshadow_off", Clips.Ncho("[ncho]_eyeshadow_off")),
                    trueFirst: false, startTrue: false);
 
         // ------------------------------------------------------------------ touch

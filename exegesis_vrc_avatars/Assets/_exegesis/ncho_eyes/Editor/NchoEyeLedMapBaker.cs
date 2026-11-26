@@ -12,14 +12,17 @@ namespace Exegesis.NchoEyes
     ///
     /// Sources (read as raw PNG bytes, so their import settings don't matter):
     ///   - ncho_eye_glow_mask.png  — which texels are LEDs (R &gt; 0.5). Equal to blink frame 0.
-    ///   - ncho_eye_blink_mask.png — the old spritesheet. Frame k (0 open .. 5 closed) is the
-    ///     LED region shifted up by 16k rows. White = lit.
+    ///   - ncho_eye_blink_steps.png — the authored blink. Frame k (0 open .. N-1 closed) is the
+    ///     LED region shifted DOWN by 16k rows; frame 0 equals the glow mask and the last frame
+    ///     is the first one with no LED lit. White = lit. (The old 6-frame ncho_eye_blink_mask.png
+    ///     is still ncho.mat's emission map, but no longer a bake source.)
+    /// (Eyeshadow is not baked: the shader draws it from the Eyeshadow Upper/Lower settings.)
     ///
     /// Encoding: each channel stores a small integer n as the byte n * 8 (decode with
     /// round(v * 255 / 8)). Non-LED texels are all zero; every LED texel is non-zero in all
     /// four channels, so no channel is ever a "transparent" zero that a paint tool might eat.
     ///   R = chevron id + 1: 1 tex-left rear, 2 tex-left front, 3 tex-right rear, 4 tex-right front
-    ///   G = off frame: first blink frame (1..5) where the LED is dark; 6 = never dark
+    ///   G = off frame: first blink frame (1..N-1) where the LED is dark; N = never dark
     ///   B = texel-column index from the chevron's texture-left end + 1
     ///   A = texel-column index from the chevron's texture-right end + 1
     /// Plus a blink-profile block in the top-left corner (see Encode), so gaze Y can shift the
@@ -31,15 +34,17 @@ namespace Exegesis.NchoEyes
     public static class NchoEyeLedMapBaker
     {
         public const string GlowMaskPath = "Assets/_exegesis/ncho/ncho_tex/ncho_eye_glow_mask.png";
-        public const string BlinkSheetPath = "Assets/_exegesis/ncho/ncho_tex/ncho_eye_blink_mask.png";
+        public const string BlinkSheetPath = "Assets/_exegesis/ncho/ncho_tex/ncho_eye_blink_steps.png";
         public const string LedMapPath = "Assets/_exegesis/ncho_eyes/ncho_eye_led_map.png";
         public const string ShaderName = "Exegesis/ncho LED Eyes (proto)";
 
         public const int FrameHeight = 16;
-        public const int FrameCount = 6; // 0 = open .. 5 = closed
+        public const int MaxFrames = 31; // n * 8 must fit a byte
         public const int ChannelStep = 8;
         public const int LedWidth = 2;   // each LED is 2 texels wide, even-aligned
         public const int ProfileWidth = 32; // blink-profile row length (texel columns per chevron, max)
+        public const int HeaderRow = 4;     // top-down row of the frame-count texel
+        public const int WindowRow = 5;     // top-down rows 5-8: lit-window extents per chevron per frame
 
         public enum Chevron { TexLeftRear = 0, TexLeftFront = 1, TexRightRear = 2, TexRightFront = 3 }
 
@@ -79,8 +84,40 @@ namespace Exegesis.NchoEyes
 
         public static bool IsLit(Color32 c) => c.a > 127 && c.r > 127;
 
+        /// <summary>
+        /// Number of frames in the authored sheet: frame k is the band 16k rows below the LED
+        /// region, and the last frame is the first band with no LED lit (fully closed).
+        /// </summary>
+        public static int CountFrames(Image glow, Image sheet)
+        {
+            var leds = new List<Vector2Int>();
+            for (int row = 0; row < glow.Height; row++)
+                for (int x = 0; x < glow.Width; x++)
+                    if (glow.Get(x, row).r > 127) leds.Add(new Vector2Int(x, row));
+
+            foreach (var p in leds)
+                if (!IsLit(sheet.Get(p.x, p.y)))
+                    throw new System.InvalidOperationException(
+                        $"{BlinkSheetPath}: frame 0 must equal the glow mask, but LED texel ({p.x},{p.y}) is dark.");
+
+            for (int k = 1; k < MaxFrames; k++)
+            {
+                bool any = false;
+                foreach (var p in leds)
+                {
+                    int r = p.y + FrameHeight * k;
+                    if (r >= sheet.Height)
+                        throw new System.InvalidOperationException($"{BlinkSheetPath}: ran off the image before a fully closed frame.");
+                    if (IsLit(sheet.Get(p.x, r))) { any = true; break; }
+                }
+                if (!any) return k + 1;
+            }
+            throw new System.InvalidOperationException($"{BlinkSheetPath}: no fully closed frame within {MaxFrames} frames.");
+        }
+
         public static List<LedTexel> Analyze(Image glow, Image sheet)
         {
+            int frames = CountFrames(glow, sheet);
             int w = glow.Width, h = glow.Height;
             var isLed = new bool[w, h];
             var leds = new List<Vector2Int>();
@@ -142,12 +179,16 @@ namespace Exegesis.NchoEyes
                 foreach (var p in comps[i]) { minCol = Mathf.Min(minCol, p.x); maxCol = Mathf.Max(maxCol, p.x); }
                 foreach (var p in comps[i])
                 {
-                    int off = FrameCount;
-                    for (int k = 1; k < FrameCount; k++)
+                    int off = frames;
+                    for (int k = 1; k < frames; k++)
                     {
-                        int r = p.y - FrameHeight * k;
-                        if (r < 0 || !IsLit(sheet.Get(p.x, r))) { off = k; break; }
+                        if (!IsLit(sheet.Get(p.x, p.y + FrameHeight * k))) { off = k; break; }
                     }
+                    // Once dark, an LED stays dark for the rest of the blink.
+                    for (int k = off + 1; k < frames; k++)
+                        if (IsLit(sheet.Get(p.x, p.y + FrameHeight * k)))
+                            throw new System.InvalidOperationException(
+                                $"{BlinkSheetPath}: LED texel ({p.x},{p.y}) goes dark at frame {off} but is lit again at frame {k}.");
                     int col = p.x;
                     result.Add(new LedTexel
                     {
@@ -182,12 +223,38 @@ namespace Exegesis.NchoEyes
         }
 
         /// <summary>
-        /// Encodes the analysis into bottom-up RGBA32 pixels (Unity order). Besides the LED
-        /// texels, the top-left corner holds the blink profiles: top-down row = chevron id,
-        /// x = column from texture-left, G = off frame, R = 0 (so it never reads as an LED),
-        /// B = A = 1 (marker).
+        /// The lit window of each chevron at each blink frame: the lowest and highest column
+        /// (from texture-left) still lit, or (-1, -1) when none is. Returns [chevron][frame].
+        /// Gaze Y uses it to keep a narrow window (a squint) on the strip.
         /// </summary>
-        public static Color32[] Encode(List<LedTexel> leds, int width, int height)
+        public static (int Lo, int Hi)[][] WindowExtents(int[][] blinkProfiles, int frames)
+        {
+            var ext = new (int, int)[4][];
+            for (int c = 0; c < 4; c++)
+            {
+                ext[c] = new (int, int)[frames];
+                for (int f = 0; f < frames; f++)
+                {
+                    int lo = -1, hi = -1;
+                    for (int col = 0; col < ProfileWidth; col++)
+                        if (blinkProfiles[c][col] > f) { if (lo < 0) lo = col; hi = col; }
+                    ext[c][f] = (lo, hi);
+                }
+            }
+            return ext;
+        }
+
+        /// <summary>
+        /// Encodes the analysis into bottom-up RGBA32 pixels (Unity order). Besides the LED
+        /// texels, the top-left corner holds the profile block (R = 0 throughout, so it never
+        /// reads as an LED):
+        ///   rows 0-3 (top-down) = chevron id, x = column from texture-left:
+        ///     G = off frame (n*8), B = A = 1 (marker)
+        ///   row 4, x = 0: G = frame count N (n*8), B = A = 1
+        ///   rows 5-8 = chevron id, x = blink frame: G = lowest lit column + 1, B = highest + 1
+        ///     (n*8; both 0 when nothing is lit), A = 1
+        /// </summary>
+        public static Color32[] Encode(List<LedTexel> leds, int frames, int width, int height)
         {
             var px = new Color32[width * height];
             foreach (var l in leds)
@@ -199,6 +266,11 @@ namespace Exegesis.NchoEyes
             for (int c = 0; c < 4; c++)
                 for (int col = 0; col < ProfileWidth; col++)
                     px[(height - 1 - c) * width + col] = new Color32(0, Enc(prof[c][col]), Enc(1), Enc(1));
+            px[(height - 1 - HeaderRow) * width] = new Color32(0, Enc(frames), Enc(1), Enc(1));
+            var ext = WindowExtents(prof, frames);
+            for (int c = 0; c < 4; c++)
+                for (int f = 0; f < frames; f++)
+                    px[(height - 1 - WindowRow - c) * width + f] = new Color32(0, Enc(ext[c][f].Lo + 1), Enc(ext[c][f].Hi + 1), Enc(1));
             return px;
         }
 
@@ -214,7 +286,7 @@ namespace Exegesis.NchoEyes
             var sheet = Image.Load(BlinkSheetPath);
             width = glow.Width; height = glow.Height;
             leds = Analyze(glow, sheet);
-            return Encode(leds, width, height);
+            return Encode(leds, CountFrames(glow, sheet), width, height);
         }
 
         [MenuItem("Tools/Exegesis/ncho Eyes/Bake LED Map", priority = 300)]

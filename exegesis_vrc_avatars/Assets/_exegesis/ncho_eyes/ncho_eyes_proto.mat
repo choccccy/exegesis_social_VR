@@ -37,35 +37,35 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
-    - _DbgLidL: 0.75
-    - _DbgLidR: 0.75
-    - _DbgLinkEyes: 1
-    - _DbgOverride: 0
-    - _DbgSquintL: 0
-    - _DbgSquintR: 0
-    - _DbgTrackingActive: 1
-    - _DbgX: -1
-    - _DbgY: 1
+    - _NchoEyeDbgLidL: 0.75
+    - _NchoEyeDbgLidR: 0.75
+    - _NchoEyeDbgLinkEyes: 1
+    - _NchoEyeDbgOverride: 0
+    - _NchoEyeDbgSquintL: 0
+    - _NchoEyeDbgSquintR: 0
+    - _NchoEyeDbgTrackingActive: 1
+    - _NchoEyeDbgX: -1
+    - _NchoEyeDbgY: 1
     - _DebugView: 0
     - _EmissionStrength: 1
-    - _EyeLidL: 1
-    - _EyeLidR: 1
-    - _EyeSquintL: 0
-    - _EyeSquintR: 0
-    - _EyeTrackingActive: 1
-    - _EyeX: 0
-    - _EyeY: 0
-    - _GazeXDeadzone: 0.25
-    - _GazeYMaxShift: 2
-    - _LidOpenAt: 0.5
-    - _LidStep: 0.1
-    - _SquintFull: 0.4
+    - _NchoEyeLidL: 1
+    - _NchoEyeLidR: 1
+    - _NchoEyeSquintL: 0
+    - _NchoEyeSquintR: 0
+    - _NchoEyeTrackingActive: 1
+    - _NchoEyeX: 0
+    - _NchoEyeY: 0
+    - _NchoEyeGazeXDeadzone: 0.55
+    - _NchoEyeGazeYMaxShift: 8
+    - _NchoEyeLidOpenAt: 0.5
+    - _NchoEyeLidStep: 0.1
+    - _NchoEyeSquintFull: 0.6
     - _SquintLidMax: 0.9
     - _SquintLidMin: 0.5
-    - _SquintOn: 0.3
-    - _SwapSides: 0
-    - _UpFlipTexL: 0
-    - _UpFlipTexR: 1
+    - _NchoEyeSquintOn: 0.35
+    - _NchoEyeSwapSides: 0
+    - _NchoEyeUpFlipTexL: 0
+    - _NchoEyeUpFlipTexR: 1
     m_Colors:
     - _Color: {r: 1, g: 1, b: 1, a: 1}
     - _EmissionColor: {r: 0.7187703, g: 0.57075465, b: 1, a: 1}

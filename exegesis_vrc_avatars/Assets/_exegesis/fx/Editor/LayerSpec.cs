@@ -65,6 +65,23 @@ namespace Exegesis.Fx
             return this;
         }
 
+        /// <summary>
+        /// A state playing a motion the builder generates (a constant material clip, or a 1D
+        /// blend tree of them) instead of a hand-authored .anim. See GeneratedMotion.
+        /// </summary>
+        public LayerSpec State(string name, GeneratedMotion motion)
+        {
+            States.Add(new StateSpec(name, motion));
+            return this;
+        }
+
+        /// <summary>Adds an already-built state as-is. The shapes use it.</summary>
+        internal LayerSpec State(StateSpec state)
+        {
+            States.Add(state);
+            return this;
+        }
+
         public LayerSpec Go(string from, string to, float duration, params Cond[] when)
         {
             Transitions.Add(new TransitionSpec(from, to, duration, when));
@@ -116,7 +133,7 @@ namespace Exegesis.Fx
         }
 
         /// <summary>Every clip path the layer plays, for validation before anything is built.</summary>
-        public IEnumerable<string> ClipPaths => States.Select(s => s.ClipPath);
+        public IEnumerable<string> ClipPaths => States.Where(s => s.ClipPath != null).Select(s => s.ClipPath);
 
         /// <summary>
         /// What is wrong with this spec, if anything. Checked for every layer before the build
@@ -130,7 +147,11 @@ namespace Exegesis.Fx
             foreach (var s in States)
             {
                 if (!names.Add(s.Name)) yield return $"{Name}: duplicate state '{s.Name}'.";
-                if (AssetDatabase.LoadAssetAtPath<AnimationClip>(s.ClipPath) == null)
+                if (s.Motion != null)
+                {
+                    foreach (var p in s.Motion.Problems()) yield return $"{Name}: state '{s.Name}': {p}";
+                }
+                else if (AssetDatabase.LoadAssetAtPath<AnimationClip>(s.ClipPath) == null)
                     yield return $"{Name}: state '{s.Name}' plays a missing clip, {s.ClipPath}.";
             }
 
@@ -156,6 +177,9 @@ namespace Exegesis.Fx
         public bool Mirror { get; }
         public string MotionTime { get; }
 
+        /// <summary>A generated motion, played instead of ClipPath (which is then null).</summary>
+        public GeneratedMotion Motion { get; }
+
         /// <summary>The state's parameter driver, if it has one.</summary>
         public DriverSpec Driver { get; set; }
 
@@ -167,6 +191,98 @@ namespace Exegesis.Fx
             Speed = speed;
             Mirror = mirror;
             MotionTime = motionTime;
+        }
+
+        public StateSpec(string name, GeneratedMotion motion)
+        {
+            Name = name;
+            Motion = motion;
+            Speed = 1f;
+        }
+    }
+
+    /// <summary>
+    /// One material property on one renderer, set to a constant. The renderer is a
+    /// SkinnedMeshRenderer at `RendererPath` under the avatar root (e.g. "Body").
+    /// </summary>
+    public readonly struct MaterialValue
+    {
+        public string RendererPath { get; }
+        public string Property { get; }
+        public float Value { get; }
+
+        public MaterialValue(string rendererPath, string property, float value)
+        {
+            RendererPath = rendererPath;
+            Property = property;
+            Value = value;
+        }
+    }
+
+    /// <summary>
+    /// A motion the builder makes itself, as a sub-asset of the controller, rather than an
+    /// .anim authored by hand. For the cases where an authored clip would only ever hold one
+    /// constant: copying a parameter onto a material property, or a two-value toggle.
+    ///
+    /// `Name` becomes the clip or tree's asset name, so it must be unique in the controller
+    /// and stable (the snapshots record it).
+    /// </summary>
+    public abstract class GeneratedMotion
+    {
+        public string Name { get; }
+        protected GeneratedMotion(string name) { Name = name; }
+        internal abstract IEnumerable<string> Problems();
+    }
+
+    /// <summary>A one-frame clip holding constant material values.</summary>
+    public sealed class ConstantClip : GeneratedMotion
+    {
+        public MaterialValue[] Values { get; }
+
+        public ConstantClip(string name, params MaterialValue[] values) : base(name)
+        {
+            Values = values;
+        }
+
+        internal override IEnumerable<string> Problems()
+        {
+            // An empty clip writes nothing, which with Write Defaults off looks exactly like a
+            // layer that does nothing. See docs/working-on-the-animators.md, Gotchas.
+            if (Values == null || Values.Length == 0) yield return $"generated clip '{Name}' animates nothing.";
+        }
+    }
+
+    /// <summary>
+    /// A 1D blend tree over a float parameter. With a constant clip at each end it copies the
+    /// parameter onto a material property, linearly, clamped to the end thresholds.
+    ///
+    /// A plain 1D tree, never a Direct tree: a Direct tree depends on a weight parameter
+    /// arriving with its default of 1, and the RCS publish layers were measured dead in game
+    /// because it did not (RcsAnimatorSetup.BuildPublishLayers).
+    /// </summary>
+    public sealed class Blend1D : GeneratedMotion
+    {
+        public string Param { get; }
+
+        public (float Threshold, ConstantClip Clip)[] Children { get; }
+
+        public Blend1D(string name, string param, params (float Threshold, ConstantClip Clip)[] children) : base(name)
+        {
+            Param = param;
+            Children = children;
+        }
+
+        internal override IEnumerable<string> Problems()
+        {
+            if (Children == null || Children.Length < 2) yield return $"blend tree '{Name}' needs at least two children.";
+            else
+            {
+                for (int i = 1; i < Children.Length; i++)
+                    if (Children[i].Threshold <= Children[i - 1].Threshold)
+                        yield return $"blend tree '{Name}' thresholds must increase.";
+                foreach (var c in Children)
+                    foreach (var p in c.Clip.Problems()) yield return p;
+            }
         }
     }
 
@@ -286,7 +402,9 @@ namespace Exegesis.Fx
             var spec = new LayerSpec(layer);
             var order = trueFirst ? new[] { whenTrue, whenFalse } : new[] { whenFalse, whenTrue };
             foreach (var s in order)
-                spec.State(s.Name, s.ClipPath, s.Speed, s.Mirror, s.MotionTime);
+                spec.State(s.Motion != null
+                    ? new StateSpec(s.Name, s.Motion)
+                    : new StateSpec(s.Name, s.ClipPath, s.Speed, s.Mirror, s.MotionTime));
 
             foreach (var s in order)
             {
@@ -307,5 +425,34 @@ namespace Exegesis.Fx
         public static StateSpec S(string name, string clipPath, float speed = 1f,
                                   bool mirror = false, string motionTime = null) =>
             new StateSpec(name, clipPath, speed, mirror, motionTime);
+
+        /// <summary>A state playing a generated motion.</summary>
+        public static StateSpec S(string name, GeneratedMotion motion) => new StateSpec(name, motion);
+
+        /// <summary>
+        /// Copies a float parameter onto a material property: one state, a 1D tree with the
+        /// property at `min` and `max` at the matching thresholds. Clip and tree names derive
+        /// from the layer name.
+        /// </summary>
+        public static LayerSpec FloatToMaterial(string layer, string param, string rendererPath, string property,
+                                                float min, float max)
+        {
+            var tree = new Blend1D(layer, param,
+                (min, new ConstantClip($"{layer}_min", new MaterialValue(rendererPath, property, min))),
+                (max, new ConstantClip($"{layer}_max", new MaterialValue(rendererPath, property, max))));
+            return new LayerSpec(layer).State(layer, tree).Default(layer);
+        }
+
+        /// <summary>
+        /// Copies a bool parameter onto a material property as 0 / 1. Bools cannot drive a
+        /// blend tree, so this is a toggle between two constant clips.
+        /// </summary>
+        public static LayerSpec BoolToMaterial(string layer, string param, string rendererPath, string property)
+        {
+            return Toggle(layer, param, 0f,
+                whenTrue: S($"{layer}_on", new ConstantClip($"{layer}_on", new MaterialValue(rendererPath, property, 1f))),
+                whenFalse: S($"{layer}_off", new ConstantClip($"{layer}_off", new MaterialValue(rendererPath, property, 0f))),
+                trueFirst: false, startTrue: false);
+        }
     }
 }

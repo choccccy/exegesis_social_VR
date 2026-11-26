@@ -44,10 +44,13 @@ namespace Exegesis.Fx
             if (spec.Weight != 1f) layer.WithWeight(spec.Weight);
 
             var states = new Dictionary<string, AacFlState>();
+            var built = new Dictionary<GeneratedMotion, Motion>();
             foreach (var s in spec.States)
             {
-                var clip = AssetDatabase.LoadAssetAtPath<AnimationClip>(s.ClipPath);
-                var state = layer.NewState(s.Name).WithAnimation(clip);
+                var motion = s.Motion != null
+                    ? BuildMotion(aac, layer, s.Motion, built)
+                    : AssetDatabase.LoadAssetAtPath<AnimationClip>(s.ClipPath);
+                var state = layer.NewState(s.Name).WithAnimation(motion);
 
                 if (s.Speed != 1f) state.WithSpeedSetTo(s.Speed);
                 if (s.MotionTime != null) state.WithMotionTime(layer.FloatParameter(s.MotionTime));
@@ -83,6 +86,56 @@ namespace Exegesis.Fx
 
             if (spec.DefaultState != null)
                 layer.StateMachine.WithDefaultState(states[spec.DefaultState]);
+        }
+
+        /// <summary>
+        /// Builds a generated motion as sub-assets of the controller, through the same
+        /// ExegesisAac helpers the RCS tool uses (stable names, normalised 1D trees).
+        /// </summary>
+        /// <param name="built">
+        /// Motions already built in this layer, so a motion used twice becomes one sub-asset,
+        /// not two with the same name.
+        /// </param>
+        private static Motion BuildMotion(AacFlBase aac, AacFlLayer layer, GeneratedMotion motion,
+                                          Dictionary<GeneratedMotion, Motion> built)
+        {
+            if (built.TryGetValue(motion, out var existing)) return existing;
+            Motion result;
+            switch (motion)
+            {
+                case ConstantClip c:
+                    result = BuildClip(aac, c);
+                    break;
+
+                case Blend1D b:
+                    var tree = ExegesisAac.Tree1D(aac, b.Name, layer.FloatParameter(b.Param));
+                    foreach (var (threshold, clip) in b.Children)
+                        tree.WithAnimation(BuildMotion(aac, layer, clip, built), threshold);
+                    ExegesisAac.FinishTree1D(tree);
+                    result = tree.BlendTree;
+                    break;
+
+                default:
+                    throw new System.InvalidOperationException($"Unknown generated motion {motion.GetType().Name}.");
+            }
+            built[motion] = result;
+            return result;
+        }
+
+        /// <summary>
+        /// WithOneFrame gives AnimationCurve.Constant(0, 1/60, value), the two-key shape the
+        /// RCS clips use.
+        /// </summary>
+        private static AnimationClip BuildClip(AacFlBase aac, ConstantClip spec)
+        {
+            var clip = ExegesisAac.Clip(aac, spec.Name);
+            clip.Animating(edit =>
+            {
+                foreach (var v in spec.Values)
+                    edit.Animates(v.RendererPath, typeof(SkinnedMeshRenderer), "material." + v.Property)
+                        .WithOneFrame(v.Value);
+            });
+            return clip.Clip;
         }
 
         /// <summary>

@@ -429,6 +429,10 @@ Material:
         m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
+    - _NchoEyeLedMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
     - _OutlineEmissionMap:
         m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
@@ -2737,6 +2741,66 @@ Material:
     - _ModelAngleMax: 90
     - _ModelAngleMin: 45
     - _MultilayerMathBlurMapUV: 0
+    - _NchoEyeDbgGazeXEnable: 1
+    - _NchoEyeDbgLidL: 0.75
+    - _NchoEyeDbgLidR: 0.75
+    - _NchoEyeDbgLinkEyes: 1
+    - _NchoEyeDbgOverride: 0
+    - _NchoEyeDbgShadow: 0
+    - _NchoEyeDbgSquintL: 0
+    - _NchoEyeDbgSquintR: 0
+    - _NchoEyeDbgTrackingActive: 1
+    - _NchoEyeDbgX: 0
+    - _NchoEyeDbgY: 0
+    - _NchoEyeGazeXDeadzone: 0.25
+    - _NchoEyeGazeXEnable: 1
+    - _NchoEyeGazeYDeadzoneDown: 0.4
+    - _NchoEyeGazeYDeadzoneUp: 0.25
+    - _NchoEyeGazeYFullAtDown: 0.75
+    - _NchoEyeGazeYFullAtUp: 0.375
+    - _NchoEyeGazeYKeepVisible: 4
+    - _NchoEyeGazeYMaxShift: 2
+    - _NchoEyeGlobalMask: 5
+    - _NchoEyeGlobalMaskBlendType: 0
+    - _NchoEyeHelpBlinkFrames: 0
+    - _NchoEyeHelpDbgLink: 0
+    - _NchoEyeHelpDbgOverride: 0
+    - _NchoEyeHelpGazeX: 0
+    - _NchoEyeHelpGazeYDeadzone: 0
+    - _NchoEyeHelpGazeYFull: 0
+    - _NchoEyeHelpGazeYKeep: 0
+    - _NchoEyeHelpGazeYShift: 0
+    - _NchoEyeHelpInputs: 0
+    - _NchoEyeHelpIntro: 0
+    - _NchoEyeHelpLidClosed: 0
+    - _NchoEyeHelpLidOpen: 0
+    - _NchoEyeHelpShadow: 0
+    - _NchoEyeHelpSquintFull: 0
+    - _NchoEyeHelpSquintMax: 0
+    - _NchoEyeHelpSquintOn: 0
+    - _NchoEyeHelpSwapSides: 0
+    - _NchoEyeHelpUpFlip: 0
+    - _NchoEyeLidClosedAt: 0.1
+    - _NchoEyeLidL: 1
+    - _NchoEyeLidOpenAt: 0.5
+    - _NchoEyeLidR: 1
+    - _NchoEyeLidStep: 0.1
+    - _NchoEyeShadow: 0
+    - _NchoEyeShadowLevel: 0.094
+    - _NchoEyeShadowLowerTexels: 2
+    - _NchoEyeShadowUpperTexels: 8
+    - _NchoEyeSquintFull: 0.4
+    - _NchoEyeSquintL: 0
+    - _NchoEyeSquintMax: 0.867
+    - _NchoEyeSquintOn: 0.3
+    - _NchoEyeSquintR: 0
+    - _NchoEyeSwapSides: 0
+    - _NchoEyeTrackingActive: 0
+    - _NchoEyeUpFlipTexL: 0
+    - _NchoEyeUpFlipTexR: 1
+    - _NchoEyeX: 0
+    - _NchoEyeY: 0
+    - _NchoEyesEnable: 0
     - _NeutralEmission: 0
     - _NeutralEmissionHDRRetention: 0
     - _NeutralEmissionHueCorrection: 0
@@ -3962,6 +4026,7 @@ Material:
     - m_end_internalparallax: 0
     - m_end_matcap: 0
     - m_end_mirrorOptions: 0
+    - m_end_nchoEyes: 0
     - m_end_neutralEmission: 0
     - m_end_normalCorrect: 0
     - m_end_outlineAlphaBlending: 0
@@ -4107,6 +4172,7 @@ Material:
     - m_start_internalparallax: 0
     - m_start_matcap: 0
     - m_start_mirrorOptions: 0
+    - m_start_nchoEyes: 0
     - m_start_neutralEmission: 0
     - m_start_normalCorrect: 0
     - m_start_outlineAlphaBlending: 0
@@ -4474,6 +4540,13 @@ Material:
     - s_end_matcap2ApplyToAlpha: 0
     - s_end_matcap3ApplyToAlpha: 0
     - s_end_matcapApplyToAlpha: 0
+    - s_end_nchoEyesBlink: 0
+    - s_end_nchoEyesCalibration: 0
+    - s_end_nchoEyesDebug: 0
+    - s_end_nchoEyesGaze: 0
+    - s_end_nchoEyesInputs: 0
+    - s_end_nchoEyesLayout: 0
+    - s_end_nchoEyesShadow: 0
     - s_end_parallaxAdvanced: 0
     - s_end_pointToPoint: 0
     - s_end_renderOptions: 0
@@ -4817,6 +4890,13 @@ Material:
     - s_start_matcap2ApplyToAlpha: 0
     - s_start_matcap3ApplyToAlpha: 0
     - s_start_matcapApplyToAlpha: 0
+    - s_start_nchoEyesBlink: 0
+    - s_start_nchoEyesCalibration: 0
+    - s_start_nchoEyesDebug: 0
+    - s_start_nchoEyesGaze: 0
+    - s_start_nchoEyesInputs: 1
+    - s_start_nchoEyesLayout: 0
+    - s_start_nchoEyesShadow: 0
     - s_start_parallaxAdvanced: 0
     - s_start_pointToPoint: 0
     - s_start_renderOptions: 1

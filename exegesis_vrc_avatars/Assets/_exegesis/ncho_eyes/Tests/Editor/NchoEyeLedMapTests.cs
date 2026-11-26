@@ -8,8 +8,8 @@ using Baker = Exegesis.NchoEyes.NchoEyeLedMapBaker;
 namespace Exegesis.NchoEyes.Tests
 {
     /// <summary>
-    /// Pins the LED map against its sources. The key property: the old spritesheet blink is
-    /// reproducible from the map alone, so the new eyes blink exactly like the old ones.
+    /// Pins the LED map against its sources. The key property: every frame of the authored
+    /// blink sheet is reproducible from the map alone, so the eyes blink exactly as drawn.
     /// </summary>
     public class NchoEyeLedMapTests
     {
@@ -58,28 +58,40 @@ namespace Exegesis.NchoEyes.Tests
         }
 
         /// <summary>
-        /// Rebuild every frame of the old spritesheet from the map (lit iff offFrame &gt; k) and
-        /// compare it to the sheet over its whole frame band. Pixel-exact.
+        /// Rebuild every frame of the authored blink sheet from the map (lit iff offFrame &gt; k)
+        /// and compare it to the sheet over its whole frame band. Pixel-exact, so a lit pixel
+        /// drawn anywhere but an LED fails too.
         /// </summary>
         [Test]
-        public void SpritesheetFrames_ReproducedExactly()
+        public void BlinkSheetFrames_ReproducedExactly()
         {
             var leds = Baker.Analyze(_glow, _sheet);
+            int frames = Baker.CountFrames(_glow, _sheet);
             var offAt = leds.ToDictionary(l => (l.X, l.Row), l => l.OffFrame);
             int ledTop = leds.Min(l => l.Row) - (leds.Min(l => l.Row) % Baker.FrameHeight);
 
-            for (int k = 0; k < Baker.FrameCount; k++)
+            for (int k = 0; k < frames; k++)
             {
-                int bandTop = ledTop - Baker.FrameHeight * k;
+                int bandTop = ledTop + Baker.FrameHeight * k;
                 for (int row = bandTop; row < bandTop + Baker.FrameHeight; row++)
                     for (int x = 0; x < _sheet.Width; x++)
                     {
                         bool expected = Baker.IsLit(_sheet.Get(x, row));
-                        bool actual = offAt.TryGetValue((x, row + Baker.FrameHeight * k), out int off) && off > k;
+                        bool actual = offAt.TryGetValue((x, row - Baker.FrameHeight * k), out int off) && off > k;
                         if (expected != actual)
                             Assert.Fail($"Frame {k}: texel ({x},{row}) sheet={expected} map={actual}");
                     }
             }
+        }
+
+        [Test]
+        public void BlinkSheet_StartsOpen_EndsClosed_FitsTheEncoding()
+        {
+            int frames = Baker.CountFrames(_glow, _sheet);
+            Assert.That(frames, Is.InRange(2, Baker.MaxFrames));
+            var leds = Baker.Analyze(_glow, _sheet);
+            Assert.That(leds.All(l => l.OffFrame >= 1 && l.OffFrame <= frames - 1),
+                "every LED must be lit in frame 0 and dark by the last frame");
         }
 
         /// <summary>
@@ -95,7 +107,8 @@ namespace Exegesis.NchoEyes.Tests
                 Assert.AreEqual(l.OffFrame, prof[(int)l.Chevron][l.IndexFromLeft],
                     $"LED ({l.X},{l.Row}) {l.Chevron} col {l.IndexFromLeft}");
 
-            var px = Baker.Encode(leds, _glow.Width, _glow.Height);
+            int frames = Baker.CountFrames(_glow, _sheet);
+            var px = Baker.Encode(leds, frames, _glow.Width, _glow.Height);
             var img = new Baker.Image(_glow.Width, _glow.Height, px);
             for (int c = 0; c < 4; c++)
                 for (int col = 0; col < Baker.ProfileWidth; col++)
@@ -104,6 +117,39 @@ namespace Exegesis.NchoEyes.Tests
                     Assert.AreEqual(0, t.r, "profile texel must not read as an LED");
                     Assert.AreEqual(prof[c][col], Baker.Dec(t.g));
                 }
+            var header = img.Get(0, Baker.HeaderRow);
+            Assert.AreEqual(0, header.r, "header texel must not read as an LED");
+            Assert.AreEqual(frames, Baker.Dec(header.g), "frame-count header");
+        }
+
+        /// <summary>
+        /// Gaze Y keeps a narrow window on the strip from the per-frame window extents, so they
+        /// must be exactly the lit columns of each frame (and frame 0 the whole chevron).
+        /// </summary>
+        [Test]
+        public void WindowExtents_MatchTheBlinkProfile()
+        {
+            var leds = Baker.Analyze(_glow, _sheet);
+            var prof = Baker.BlinkProfiles(leds);
+            int frames = Baker.CountFrames(_glow, _sheet);
+            var img = new Baker.Image(_glow.Width, _glow.Height, Baker.Encode(leds, frames, _glow.Width, _glow.Height));
+            for (int c = 0; c < 4; c++)
+            {
+                int width = 0;
+                foreach (var l in leds) if ((int)l.Chevron == c) width = System.Math.Max(width, l.IndexFromLeft + 1);
+                for (int f = 0; f < frames; f++)
+                {
+                    int lo = -1, hi = -1;
+                    for (int col = 0; col < width; col++)
+                        if (prof[c][col] > f) { if (lo < 0) lo = col; hi = col; }
+                    var t = img.Get(f, Baker.WindowRow + c);
+                    Assert.AreEqual(0, t.r, "window texel must not read as an LED");
+                    Assert.AreEqual(lo + 1, Baker.Dec(t.g), $"chevron {c} frame {f} lowest lit column");
+                    Assert.AreEqual(hi + 1, Baker.Dec(t.b), $"chevron {c} frame {f} highest lit column");
+                    if (f == 0) Assert.AreEqual((0, width - 1), (lo, hi), $"chevron {c}: frame 0 must light the whole strip");
+                    if (f == frames - 1) Assert.AreEqual(-1, lo, $"chevron {c}: the last frame must be dark");
+                }
+            }
         }
 
         /// <summary>The committed map is exactly what a fresh bake produces.</summary>

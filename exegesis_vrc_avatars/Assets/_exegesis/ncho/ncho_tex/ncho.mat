@@ -21,6 +21,7 @@ Material:
   - POI_EMISSION_3
   - POI_GLOBALMASK_TEXTURES
   - POI_LTCGI
+  - POI_NCHO_EYES
   - POI_PATHING
   - POI_PS1_MODULE
   - PROP_ALPHAMASK
@@ -44,11 +45,11 @@ Material:
   m_CustomRenderQueue: 2450
   stringTagMap:
     OriginalKeywords: DISTORT MOCHIE_PBR POI_ANISOTROPICS POI_AUDIOLINK POI_EMISSION_1
-      POI_EMISSION_2 POI_EMISSION_3 POI_GLOBALMASK_TEXTURES POI_LTCGI POI_PATHING
-      POI_PS1_MODULE PROP_ALPHAMASK PROP_EMISSIONMASK PROP_EMISSIONMASK1 PROP_EMISSIONMASK2
-      PROP_EMISSIONMASK3 PROP_GLOBALMASKTEXTURE3 PROP_MAINTEX VIGNETTE_MASKED _EMISSION
-      _LIGHTINGMODE_REALISTIC _RIM2STYLE_POIYOMI _RIMSTYLE_POIYOMI _STOCHASTICMODE_DELIOT_HEITZ
-      _STYLIZEDREFLECTIONMODE_UNITYCHAN
+      POI_EMISSION_2 POI_EMISSION_3 POI_GLOBALMASK_TEXTURES POI_LTCGI POI_NCHO_EYES
+      POI_PATHING POI_PS1_MODULE PROP_ALPHAMASK PROP_EMISSIONMASK PROP_EMISSIONMASK1
+      PROP_EMISSIONMASK2 PROP_EMISSIONMASK3 PROP_GLOBALMASKTEXTURE3 PROP_MAINTEX
+      VIGNETTE_MASKED _EMISSION _LIGHTINGMODE_REALISTIC _RIM2STYLE_POIYOMI _RIMSTYLE_POIYOMI
+      _STOCHASTICMODE_DELIOT_HEITZ _STYLIZEDREFLECTIONMODE_UNITYCHAN
     OriginalShader: .poiyomi/Poiyomi Pro
     OriginalShaderGUID: 57f087a000b2c1687ba083ae4f8854de
     RenderType: Opaque
@@ -107,6 +108,15 @@ Material:
     _MochieMetallicMaps_texPack_r_guid: 9397cb6f0a7a97745a47ea896c82110f
     _MochieMetallicMaps_texPack_r_inverted: False
     _MochieMetallicMaps_texPack_r_srcRange: (0.00, 1.00, 0.00, 1.00)
+    _NchoEyeGazeXEnableAnimated: 1
+    _NchoEyeLidLAnimated: 1
+    _NchoEyeLidRAnimated: 1
+    _NchoEyeShadowAnimated: 1
+    _NchoEyeSquintLAnimated: 1
+    _NchoEyeSquintRAnimated: 1
+    _NchoEyeTrackingActiveAnimated: 1
+    _NchoEyeXAnimated: 1
+    _NchoEyeYAnimated: 1
     _PS1VertexRoundingAnimated: 1
     _PathEmissionStrengthAnimated: 1
     _PathingMap_texPack_a_channel: 4
@@ -323,7 +333,7 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _DissolveMask:
-        m_Texture: {fileID: 0}
+        m_Texture: {fileID: 2800000, guid: 10474c37d7d72a24e9e0f26937f0980e, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _DissolveNoiseTexture:
@@ -556,6 +566,10 @@ Material:
         m_Offset: {x: 0, y: 0}
     - _MultilayerMathBlurMap:
         m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _NchoEyeLedMap:
+        m_Texture: {fileID: 2800000, guid: fc16d7a1cdc599c4d8ebec89ac5b41af, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _OutlineEmissionMap:
@@ -1843,7 +1857,7 @@ Material:
     - _EmissionMap2UV: 0
     - _EmissionMap3UV: 0
     - _EmissionMapUV: 0
-    - _EmissionMask0GlobalMask: 0
+    - _EmissionMask0GlobalMask: 5
     - _EmissionMask0GlobalMaskBlendType: 0
     - _EmissionMask1Channel: 0
     - _EmissionMask1GlobalMask: 0
@@ -2866,6 +2880,73 @@ Material:
     - _ModelAngleMax: 90
     - _ModelAngleMin: 45
     - _MultilayerMathBlurMapUV: 0
+    - _NchoEyeDbgGazeXEnable: 1
+    - _NchoEyeDbgLidL: 0.75
+    - _NchoEyeDbgLidR: 0.75
+    - _NchoEyeDbgLinkEyes: 1
+    - _NchoEyeDbgOverride: 0
+    - _NchoEyeDbgShadow: 0
+    - _NchoEyeDbgSquintL: 0
+    - _NchoEyeDbgSquintR: 0
+    - _NchoEyeDbgTrackingActive: 1
+    - _NchoEyeDbgX: 0
+    - _NchoEyeDbgY: 0
+    - _NchoEyeGazeXDeadzone: 0.5
+    - _NchoEyeGazeXEnable: 1
+    - _NchoEyeGazeYDeadzone: 0.25
+    - _NchoEyeGazeYDeadzoneDown: 0.4
+    - _NchoEyeGazeYDeadzoneUp: 0.25
+    - _NchoEyeGazeYFullAt: 0.45
+    - _NchoEyeGazeYFullAtDown: 0.75
+    - _NchoEyeGazeYFullAtUp: 0.375
+    - _NchoEyeGazeYKeepVisible: 4
+    - _NchoEyeGazeYMaxShift: 8
+    - _NchoEyeGlobalMask: 5
+    - _NchoEyeGlobalMaskBlendType: 0
+    - _NchoEyeHelpBlinkFrames: 0
+    - _NchoEyeHelpDbgLink: 0
+    - _NchoEyeHelpDbgOverride: 0
+    - _NchoEyeHelpGazeX: 0
+    - _NchoEyeHelpGazeYDeadzone: 0
+    - _NchoEyeHelpGazeYFull: 0
+    - _NchoEyeHelpGazeYKeep: 0
+    - _NchoEyeHelpGazeYShift: 0
+    - _NchoEyeHelpInputs: 0
+    - _NchoEyeHelpIntro: 0
+    - _NchoEyeHelpLidClosed: 0
+    - _NchoEyeHelpLidOpen: 0
+    - _NchoEyeHelpShadow: 0
+    - _NchoEyeHelpShadowLower: 0
+    - _NchoEyeHelpSquintFull: 0
+    - _NchoEyeHelpSquintMax: 0
+    - _NchoEyeHelpSquintOn: 0
+    - _NchoEyeHelpSwapSides: 0
+    - _NchoEyeHelpUpFlip: 0
+    - _NchoEyeLidClosedAt: 0.1
+    - _NchoEyeLidL: 1
+    - _NchoEyeLidOpenAt: 0.5
+    - _NchoEyeLidR: 1
+    - _NchoEyeLidStep: 0.1
+    - _NchoEyeShadow: 0
+    - _NchoEyeShadowLevel: 0.094
+    - _NchoEyeShadowLowerLevel: 0.094
+    - _NchoEyeShadowLowerTexels: 2
+    - _NchoEyeShadowStrength: 1
+    - _NchoEyeShadowUpperLevel: 0.094
+    - _NchoEyeShadowUpperTexels: 8
+    - _NchoEyeSquintFull: 0.6
+    - _NchoEyeSquintL: 0
+    - _NchoEyeSquintMax: 0.867
+    - _NchoEyeSquintMaxFrame: 4
+    - _NchoEyeSquintOn: 0.35
+    - _NchoEyeSquintR: 0
+    - _NchoEyeSwapSides: 0
+    - _NchoEyeTrackingActive: 1
+    - _NchoEyeUpFlipTexL: 0
+    - _NchoEyeUpFlipTexR: 1
+    - _NchoEyeX: 0
+    - _NchoEyeY: 0
+    - _NchoEyesEnable: 1
     - _NeutralEmission: 0
     - _NeutralEmissionHDRRetention: 0
     - _NeutralEmissionHueCorrection: 0
@@ -3836,7 +3917,7 @@ Material:
     - _UVTileDissolveAlpha_Row3_2_ncho: 0
     - _UVTileDissolveAlpha_Row3_3: 0
     - _UVTileDissolveAlpha_Row3_3_ncho: 0
-    - _UVTileDissolveDiscardAtMax: 1
+    - _UVTileDissolveDiscardAtMax: 0
     - _UVTileDissolveEnabled: 1
     - _UVTileDissolveUV: 1
     - _Unlit_Intensity: 1
@@ -4106,6 +4187,7 @@ Material:
     - m_end_internalparallax: 0
     - m_end_matcap: 0
     - m_end_mirrorOptions: 0
+    - m_end_nchoEyes: 0
     - m_end_neutralEmission: 0
     - m_end_normalCorrect: 0
     - m_end_outlineAlphaBlending: 0
@@ -4163,7 +4245,7 @@ Material:
     - m_start_DepthBulge: 0
     - m_start_DetailOptions: 0
     - m_start_DistortionAudioLink: 0
-    - m_start_EmissionSection: 1
+    - m_start_EmissionSection: 0
     - m_start_FXProximityColor: 0
     - m_start_FlipbookSection: 0
     - m_start_GlobalMask: 0
@@ -4239,11 +4321,11 @@ Material:
     - m_start_clearCoat: 0
     - m_start_depthFX: 0
     - m_start_depthRimLightOptions: 0
-    - m_start_dissolve: 0
+    - m_start_dissolve: 1
     - m_start_emission1Options: 0
     - m_start_emission2Options: 0
     - m_start_emission3Options: 0
-    - m_start_emissionOptions: 1
+    - m_start_emissionOptions: 0
     - m_start_flipBook: 0
     - m_start_flipBook1: 0
     - m_start_glitter: 0
@@ -4251,6 +4333,7 @@ Material:
     - m_start_internalparallax: 0
     - m_start_matcap: 0
     - m_start_mirrorOptions: 0
+    - m_start_nchoEyes: 0
     - m_start_neutralEmission: 0
     - m_start_normalCorrect: 0
     - m_start_outlineAlphaBlending: 0
@@ -4282,7 +4365,7 @@ Material:
     - m_start_vertexManipulation: 0
     - m_start_videoEffects: 0
     - m_start_voronoi: 0
-    - m_thirdpartyCategory: 0
+    - m_thirdpartyCategory: 1
     - m_vertexCategory: 0
     - s_end_ALAlpha: 0
     - s_end_ALDecalAudioModsOptions: 0
@@ -4618,6 +4701,13 @@ Material:
     - s_end_matcap2ApplyToAlpha: 0
     - s_end_matcap3ApplyToAlpha: 0
     - s_end_matcapApplyToAlpha: 0
+    - s_end_nchoEyesBlink: 0
+    - s_end_nchoEyesCalibration: 0
+    - s_end_nchoEyesDebug: 0
+    - s_end_nchoEyesGaze: 0
+    - s_end_nchoEyesInputs: 0
+    - s_end_nchoEyesLayout: 0
+    - s_end_nchoEyesShadow: 0
     - s_end_parallaxAdvanced: 0
     - s_end_pointToPoint: 0
     - s_end_renderOptions: 0
@@ -4726,7 +4816,7 @@ Material:
     - s_start_EmissionCenterOut1: 0
     - s_start_EmissionCenterOut2: 0
     - s_start_EmissionCenterOut3: 0
-    - s_start_EmissionHueShift0: 0
+    - s_start_EmissionHueShift0: 1
     - s_start_EmissionHueShift1: 0
     - s_start_EmissionHueShift2: 0
     - s_start_EmissionHueShift3: 0
@@ -4778,7 +4868,7 @@ Material:
     - s_start_MainHueShiftGlobalMask: 0
     - s_start_MainTint: 0
     - s_start_MainVertexColorHueShift: 0
-    - s_start_MaskingMenu: 0
+    - s_start_MaskingMenu: 1
     - s_start_Matcap0AudioLink: 0
     - s_start_Matcap0Blending: 0
     - s_start_Matcap0Masking: 0
@@ -4921,7 +5011,7 @@ Material:
     - s_start_TruchetAudioLink: 0
     - s_start_TruchetMasking: 0
     - s_start_TruchetPattern: 0
-    - s_start_UVTileDissolve: 0
+    - s_start_UVTileDissolve: 1
     - s_start_VertAL: 0
     - s_start_VertexBarrelMode: 0
     - s_start_VertexColors: 0
@@ -4961,6 +5051,13 @@ Material:
     - s_start_matcap2ApplyToAlpha: 0
     - s_start_matcap3ApplyToAlpha: 0
     - s_start_matcapApplyToAlpha: 0
+    - s_start_nchoEyesBlink: 1
+    - s_start_nchoEyesCalibration: 1
+    - s_start_nchoEyesDebug: 0
+    - s_start_nchoEyesGaze: 1
+    - s_start_nchoEyesInputs: 1
+    - s_start_nchoEyesLayout: 0
+    - s_start_nchoEyesShadow: 0
     - s_start_parallaxAdvanced: 0
     - s_start_pointToPoint: 0
     - s_start_renderOptions: 0
@@ -5149,9 +5246,9 @@ Material:
     - ss_start_TruchetALEmission: 0
     - ss_start_TruchetChronoPan: 0
     - ss_start_TruchetColorOverride: 0
-    - ss_start_UVTileDissolveRow0: 0
+    - ss_start_UVTileDissolveRow0: 1
     - ss_start_UVTileDissolveRow1: 0
-    - ss_start_UVTileDissolveRow2: 0
+    - ss_start_UVTileDissolveRow2: 1
     - ss_start_UVTileDissolveRow3: 0
     - ss_start_VertexScale: 0
     - ss_start_VoronoiHueShift: 0
@@ -5575,7 +5672,7 @@ Material:
     - _EmissionMaskMLBoundsMax: {r: 1, g: 1, b: 1, a: 1}
     - _EmissionMaskMLBoundsMin: {r: 0, g: 0, b: 0, a: 0}
     - _EmissionMaskMLInputMax: {r: 1, g: 1, b: 1, a: 1}
-    - _EmissionMaskMLInputMin: {r: 0, g: 0, b: 0, a: 0}
+    - _EmissionMaskMLInputMin: {r: 0.1375, g: 0.1375, b: 0.1375, a: 0.1375}
     - _EmissionMaskMLMidpoint: {r: 0.5, g: 0.5, b: 0.5, a: 0.5}
     - _EmissionMaskMLNormalize: {r: 0, g: 0, b: 0, a: 0}
     - _EmissionMaskMLOutputMax: {r: 1, g: 1, b: 1, a: 1}

@@ -1,5 +1,5 @@
 controller
-  parameters (80)
+  parameters (88)
     [0] "IsLocal" type=Bool default=False
     [1] "Voice" type=Float default=0.000000
     [2] "GestureLeft" type=Int default=0
@@ -65,22 +65,30 @@ controller
     [62] "wings_deployed" type=Bool default=False
     [63] "wing_sensor_lower" type=Bool default=False
     [64] "wing_sensor_upper" type=Bool default=False
-    [65] "back_slot" type=Int default=1
-    [66] "thigh_slot" type=Int default=1
-    [67] "loadout" type=Int default=0
-    [68] "RCS_One" type=Float default=1.000000
-    [69] "RCS_Lag" type=Float default=0.850000
-    [70] "RCS_LagInv" type=Float default=0.150000
-    [71] "VelocityX_smoothed" type=Float default=0.000000
-    [72] "VelocityY_smoothed" type=Float default=0.000000
-    [73] "VelocityZ_smoothed" type=Float default=0.000000
-    [74] "AngularY_smoothed" type=Float default=0.000000
-    [75] "rcs_imu_xp" type=Float default=0.000000
-    [76] "rcs_imu_xn" type=Float default=0.000000
-    [77] "rcs_imu_zp" type=Float default=0.000000
-    [78] "rcs_imu_zn" type=Float default=0.000000
-    [79] "rcs" type=Bool default=True
-  layers (66)
+    [65] "FT/v2/EyeLidLeft" type=Float default=1.000000
+    [66] "FT/v2/EyeLidRight" type=Float default=1.000000
+    [67] "FT/v2/EyeSquintLeft" type=Float default=0.000000
+    [68] "FT/v2/EyeSquintRight" type=Float default=0.000000
+    [69] "FT/v2/EyeX" type=Float default=0.000000
+    [70] "FT/v2/EyeY" type=Float default=0.000000
+    [71] "EyeTrackingActive" type=Bool default=True
+    [72] "eyes_gaze_x" type=Bool default=True
+    [73] "back_slot" type=Int default=1
+    [74] "thigh_slot" type=Int default=1
+    [75] "loadout" type=Int default=0
+    [76] "RCS_One" type=Float default=1.000000
+    [77] "RCS_Lag" type=Float default=0.850000
+    [78] "RCS_LagInv" type=Float default=0.150000
+    [79] "VelocityX_smoothed" type=Float default=0.000000
+    [80] "VelocityY_smoothed" type=Float default=0.000000
+    [81] "VelocityZ_smoothed" type=Float default=0.000000
+    [82] "AngularY_smoothed" type=Float default=0.000000
+    [83] "rcs_imu_xp" type=Float default=0.000000
+    [84] "rcs_imu_xn" type=Float default=0.000000
+    [85] "rcs_imu_zp" type=Float default=0.000000
+    [86] "rcs_imu_zn" type=Float default=0.000000
+    [87] "rcs" type=Bool default=True
+  layers (73)
     [0] "base"
       defaultWeight=0.000000 blendingMode=Override ikPass=False syncedLayerIndex=-1 syncedLayerAffectsTiming=False mask=none
       stateMachine "base"
@@ -90,36 +98,183 @@ controller
         anyStateTransitions (0)
         states (0)
         subStateMachines (0)
-    [1] "blink"
+    [1] "eyes_led_lidl"
       defaultWeight=1.000000 blendingMode=Override ikPass=False syncedLayerIndex=-1 syncedLayerAffectsTiming=False mask=none
-      stateMachine "blink"
-        defaultState="empty"
+      stateMachine "eyes_led_lidl"
+        defaultState="eyes_led_lidl"
         behaviours (0)
         entryTransitions (0)
         anyStateTransitions (0)
-        states (3)
-          state "[ncho]_blink"
+        states (1)
+          state "eyes_led_lidl"
             writeDefaultValues=False
             speed=1.000000 speedParameter="" speedParameterActive=False
             cycleOffset=0.000000 cycleOffsetParameter="" cycleOffsetParameterActive=False
-            timeParameter="FT/v2/EyeLid" timeParameterActive=True
+            timeParameter="" timeParameterActive=False
             mirror=False mirrorParameter="" mirrorParameterActive=False
             iKOnFeet=False tag=""
-            motion clip "[ncho]_blink"
-              frameRate=60.000000 wrapMode=Default legacy=False
-              floatCurves (4) objectCurves (0)
-              contentHash=ca5478e53c45a9e3110caac8538f2db6
+            motion blendTree
+              blendType=Simple1D blendParameter="FT/v2/EyeLidLeft" blendParameterY="Blend"
+              useAutomaticThresholds=False minThreshold=0.000000 maxThreshold=1.000000
+              normalizedBlendValues=False
+              children (2)
+                [0] threshold=0.000000 directBlendParameter="Blend" timeScale=1.000000 cycleOffset=0.000000 mirror=False position=(0.000000, 0.000000)
+                  motion clip "eyes_led_lidl_min"
+                    frameRate=60.000000 wrapMode=Default legacy=False
+                    floatCurves (1) objectCurves (0)
+                    contentHash=252ecd5a323bd0ece92fc8610cca7fb2
+                [1] threshold=1.000000 directBlendParameter="Blend" timeScale=1.000000 cycleOffset=0.000000 mirror=False position=(0.000000, 0.000000)
+                  motion clip "eyes_led_lidl_max"
+                    frameRate=60.000000 wrapMode=Default legacy=False
+                    floatCurves (1) objectCurves (0)
+                    contentHash=58ca0c65edfd1138206203bac5ef9366
             behaviours (0)
-            transitions (1)
-              [0] -> state "[ncho]_slutty_eyes"
+            transitions (0)
+        subStateMachines (0)
+    [2] "eyes_led_lidr"
+      defaultWeight=1.000000 blendingMode=Override ikPass=False syncedLayerIndex=-1 syncedLayerAffectsTiming=False mask=none
+      stateMachine "eyes_led_lidr"
+        defaultState="eyes_led_lidr"
+        behaviours (0)
+        entryTransitions (0)
+        anyStateTransitions (0)
+        states (1)
+          state "eyes_led_lidr"
+            writeDefaultValues=False
+            speed=1.000000 speedParameter="" speedParameterActive=False
+            cycleOffset=0.000000 cycleOffsetParameter="" cycleOffsetParameterActive=False
+            timeParameter="" timeParameterActive=False
+            mirror=False mirrorParameter="" mirrorParameterActive=False
+            iKOnFeet=False tag=""
+            motion blendTree
+              blendType=Simple1D blendParameter="FT/v2/EyeLidRight" blendParameterY="Blend"
+              useAutomaticThresholds=False minThreshold=0.000000 maxThreshold=1.000000
+              normalizedBlendValues=False
+              children (2)
+                [0] threshold=0.000000 directBlendParameter="Blend" timeScale=1.000000 cycleOffset=0.000000 mirror=False position=(0.000000, 0.000000)
+                  motion clip "eyes_led_lidr_min"
+                    frameRate=60.000000 wrapMode=Default legacy=False
+                    floatCurves (1) objectCurves (0)
+                    contentHash=e9f1bc9c8d1ad51909e1f0da9873ecc6
+                [1] threshold=1.000000 directBlendParameter="Blend" timeScale=1.000000 cycleOffset=0.000000 mirror=False position=(0.000000, 0.000000)
+                  motion clip "eyes_led_lidr_max"
+                    frameRate=60.000000 wrapMode=Default legacy=False
+                    floatCurves (1) objectCurves (0)
+                    contentHash=bd1814f20d032d077dd9645347315936
+            behaviours (0)
+            transitions (0)
+        subStateMachines (0)
+    [3] "eyes_led_squintl"
+      defaultWeight=1.000000 blendingMode=Override ikPass=False syncedLayerIndex=-1 syncedLayerAffectsTiming=False mask=none
+      stateMachine "eyes_led_squintl"
+        defaultState="eyes_led_squintl"
+        behaviours (0)
+        entryTransitions (0)
+        anyStateTransitions (0)
+        states (1)
+          state "eyes_led_squintl"
+            writeDefaultValues=False
+            speed=1.000000 speedParameter="" speedParameterActive=False
+            cycleOffset=0.000000 cycleOffsetParameter="" cycleOffsetParameterActive=False
+            timeParameter="" timeParameterActive=False
+            mirror=False mirrorParameter="" mirrorParameterActive=False
+            iKOnFeet=False tag=""
+            motion blendTree
+              blendType=Simple1D blendParameter="FT/v2/EyeSquintLeft" blendParameterY="Blend"
+              useAutomaticThresholds=False minThreshold=0.000000 maxThreshold=1.000000
+              normalizedBlendValues=False
+              children (2)
+                [0] threshold=0.000000 directBlendParameter="Blend" timeScale=1.000000 cycleOffset=0.000000 mirror=False position=(0.000000, 0.000000)
+                  motion clip "eyes_led_squintl_min"
+                    frameRate=60.000000 wrapMode=Default legacy=False
+                    floatCurves (1) objectCurves (0)
+                    contentHash=61c3fb1bbe31c2bb6152b6ee6c2d1626
+                [1] threshold=1.000000 directBlendParameter="Blend" timeScale=1.000000 cycleOffset=0.000000 mirror=False position=(0.000000, 0.000000)
+                  motion clip "eyes_led_squintl_max"
+                    frameRate=60.000000 wrapMode=Default legacy=False
+                    floatCurves (1) objectCurves (0)
+                    contentHash=c70ec472fd668aa14e7cea3c0dd73122
+            behaviours (0)
+            transitions (0)
+        subStateMachines (0)
+    [4] "eyes_led_squintr"
+      defaultWeight=1.000000 blendingMode=Override ikPass=False syncedLayerIndex=-1 syncedLayerAffectsTiming=False mask=none
+      stateMachine "eyes_led_squintr"
+        defaultState="eyes_led_squintr"
+        behaviours (0)
+        entryTransitions (0)
+        anyStateTransitions (0)
+        states (1)
+          state "eyes_led_squintr"
+            writeDefaultValues=False
+            speed=1.000000 speedParameter="" speedParameterActive=False
+            cycleOffset=0.000000 cycleOffsetParameter="" cycleOffsetParameterActive=False
+            timeParameter="" timeParameterActive=False
+            mirror=False mirrorParameter="" mirrorParameterActive=False
+            iKOnFeet=False tag=""
+            motion blendTree
+              blendType=Simple1D blendParameter="FT/v2/EyeSquintRight" blendParameterY="Blend"
+              useAutomaticThresholds=False minThreshold=0.000000 maxThreshold=1.000000
+              normalizedBlendValues=False
+              children (2)
+                [0] threshold=0.000000 directBlendParameter="Blend" timeScale=1.000000 cycleOffset=0.000000 mirror=False position=(0.000000, 0.000000)
+                  motion clip "eyes_led_squintr_min"
+                    frameRate=60.000000 wrapMode=Default legacy=False
+                    floatCurves (1) objectCurves (0)
+                    contentHash=940cf67e4b23cf08b0b02ccb63188831
+                [1] threshold=1.000000 directBlendParameter="Blend" timeScale=1.000000 cycleOffset=0.000000 mirror=False position=(0.000000, 0.000000)
+                  motion clip "eyes_led_squintr_max"
+                    frameRate=60.000000 wrapMode=Default legacy=False
+                    floatCurves (1) objectCurves (0)
+                    contentHash=b40a4d77f3b5cb78147e09fec0092c78
+            behaviours (0)
+            transitions (0)
+        subStateMachines (0)
+    [5] "eyes_led_x"
+      defaultWeight=1.000000 blendingMode=Override ikPass=False syncedLayerIndex=-1 syncedLayerAffectsTiming=False mask=none
+      stateMachine "eyes_led_x"
+        defaultState="eyes_led_x"
+        behaviours (0)
+        entryTransitions (0)
+        anyStateTransitions (0)
+        states (2)
+          state "eyes_led_x"
+            writeDefaultValues=False
+            speed=1.000000 speedParameter="" speedParameterActive=False
+            cycleOffset=0.000000 cycleOffsetParameter="" cycleOffsetParameterActive=False
+            timeParameter="" timeParameterActive=False
+            mirror=False mirrorParameter="" mirrorParameterActive=False
+            iKOnFeet=False tag=""
+            motion blendTree
+              blendType=Simple1D blendParameter="FT/v2/EyeX" blendParameterY="Blend"
+              useAutomaticThresholds=False minThreshold=0.000000 maxThreshold=1.000000
+              normalizedBlendValues=False
+              children (2)
+                [0] threshold=-1.000000 directBlendParameter="Blend" timeScale=1.000000 cycleOffset=0.000000 mirror=False position=(0.000000, 0.000000)
+                  motion clip "eyes_led_x_min"
+                    frameRate=60.000000 wrapMode=Default legacy=False
+                    floatCurves (1) objectCurves (0)
+                    contentHash=cf03d6cf854258236e290d8b60dc7b23
+                [1] threshold=1.000000 directBlendParameter="Blend" timeScale=1.000000 cycleOffset=0.000000 mirror=False position=(0.000000, 0.000000)
+                  motion clip "eyes_led_x_max"
+                    frameRate=60.000000 wrapMode=Default legacy=False
+                    floatCurves (1) objectCurves (0)
+                    contentHash=6813e764bf7e5a7aafc272472e1e5c8b
+            behaviours (0)
+            transitions (2)
+              [0] -> state "eyes_led_x_hold"
                 duration=0.000000 offset=0.000000 exitTime=0.000000 hasExitTime=False hasFixedDuration=True
                 interruptionSource=None orderedInterruption=True canTransitionToSelf=True
                 mute=False solo=False isExit=False
-                conditions (3)
-                  [0] "FT/v2/EyeLid" Greater 0.500000
-                  [1] "FT/v2/EyeLid" Less 0.900000
-                  [2] "FT/v2/EyeSquint" Greater 0.300000
-          state "empty"
+                conditions (1)
+                  [0] "FT/v2/EyeLidLeft" Less 0.500000
+              [1] -> state "eyes_led_x_hold"
+                duration=0.000000 offset=0.000000 exitTime=0.000000 hasExitTime=False hasFixedDuration=True
+                interruptionSource=None orderedInterruption=True canTransitionToSelf=True
+                mute=False solo=False isExit=False
+                conditions (1)
+                  [0] "FT/v2/EyeLidRight" Less 0.500000
+          state "eyes_led_x_hold"
             writeDefaultValues=False
             speed=1.000000 speedParameter="" speedParameterActive=False
             cycleOffset=0.000000 cycleOffsetParameter="" cycleOffsetParameterActive=False
@@ -132,39 +287,174 @@ controller
               contentHash=f46b8671f54d768b1430f8942938a1a3
             behaviours (0)
             transitions (1)
-              [0] -> state "[ncho]_blink"
-                duration=0.250000 offset=0.000000 exitTime=0.750000 hasExitTime=True hasFixedDuration=True
+              [0] -> state "eyes_led_x"
+                duration=0.000000 offset=0.000000 exitTime=0.000000 hasExitTime=False hasFixedDuration=True
                 interruptionSource=None orderedInterruption=True canTransitionToSelf=True
                 mute=False solo=False isExit=False
-                conditions (0)
-          state "[ncho]_slutty_eyes"
+                conditions (2)
+                  [0] "FT/v2/EyeLidLeft" Greater 0.500000
+                  [1] "FT/v2/EyeLidRight" Greater 0.500000
+        subStateMachines (0)
+    [6] "eyes_led_y"
+      defaultWeight=1.000000 blendingMode=Override ikPass=False syncedLayerIndex=-1 syncedLayerAffectsTiming=False mask=none
+      stateMachine "eyes_led_y"
+        defaultState="eyes_led_y"
+        behaviours (0)
+        entryTransitions (0)
+        anyStateTransitions (0)
+        states (2)
+          state "eyes_led_y"
             writeDefaultValues=False
             speed=1.000000 speedParameter="" speedParameterActive=False
             cycleOffset=0.000000 cycleOffsetParameter="" cycleOffsetParameterActive=False
-            timeParameter="FT/v2/EyeSquint" timeParameterActive=True
+            timeParameter="" timeParameterActive=False
             mirror=False mirrorParameter="" mirrorParameterActive=False
             iKOnFeet=False tag=""
-            motion clip "[ncho]_slutty_eyes"
-              frameRate=60.000000 wrapMode=Default legacy=False
-              floatCurves (4) objectCurves (0)
-              contentHash=852ae1eae4d545f30be0e82341e39bd3
+            motion blendTree
+              blendType=Simple1D blendParameter="FT/v2/EyeY" blendParameterY="Blend"
+              useAutomaticThresholds=False minThreshold=0.000000 maxThreshold=1.000000
+              normalizedBlendValues=False
+              children (2)
+                [0] threshold=-1.000000 directBlendParameter="Blend" timeScale=1.000000 cycleOffset=0.000000 mirror=False position=(0.000000, 0.000000)
+                  motion clip "eyes_led_y_min"
+                    frameRate=60.000000 wrapMode=Default legacy=False
+                    floatCurves (1) objectCurves (0)
+                    contentHash=516143b4a70b81ae996ce40236af9938
+                [1] threshold=1.000000 directBlendParameter="Blend" timeScale=1.000000 cycleOffset=0.000000 mirror=False position=(0.000000, 0.000000)
+                  motion clip "eyes_led_y_max"
+                    frameRate=60.000000 wrapMode=Default legacy=False
+                    floatCurves (1) objectCurves (0)
+                    contentHash=f9036988f91e072502173913c7c546d0
             behaviours (0)
             transitions (2)
-              [0] -> state "[ncho]_blink"
+              [0] -> state "eyes_led_y_hold"
                 duration=0.000000 offset=0.000000 exitTime=0.000000 hasExitTime=False hasFixedDuration=True
                 interruptionSource=None orderedInterruption=True canTransitionToSelf=True
                 mute=False solo=False isExit=False
                 conditions (1)
-                  [0] "FT/v2/EyeSquint" Less 0.300000
-              [1] -> state "[ncho]_blink"
-                duration=0.000000 offset=0.000000 exitTime=0.000000 hasExitTime=True hasFixedDuration=True
+                  [0] "FT/v2/EyeLidLeft" Less 0.500000
+              [1] -> state "eyes_led_y_hold"
+                duration=0.000000 offset=0.000000 exitTime=0.000000 hasExitTime=False hasFixedDuration=True
+                interruptionSource=None orderedInterruption=True canTransitionToSelf=True
+                mute=False solo=False isExit=False
+                conditions (1)
+                  [0] "FT/v2/EyeLidRight" Less 0.500000
+          state "eyes_led_y_hold"
+            writeDefaultValues=False
+            speed=1.000000 speedParameter="" speedParameterActive=False
+            cycleOffset=0.000000 cycleOffsetParameter="" cycleOffsetParameterActive=False
+            timeParameter="" timeParameterActive=False
+            mirror=False mirrorParameter="" mirrorParameterActive=False
+            iKOnFeet=False tag=""
+            motion clip "_Empty"
+              frameRate=60.000000 wrapMode=Default legacy=False
+              floatCurves (1) objectCurves (0)
+              contentHash=f46b8671f54d768b1430f8942938a1a3
+            behaviours (0)
+            transitions (1)
+              [0] -> state "eyes_led_y"
+                duration=0.000000 offset=0.000000 exitTime=0.000000 hasExitTime=False hasFixedDuration=True
                 interruptionSource=None orderedInterruption=True canTransitionToSelf=True
                 mute=False solo=False isExit=False
                 conditions (2)
-                  [0] "FT/v2/EyeLid" Less 0.500000
-                  [1] "FT/v2/EyeLid" Greater 0.900000
+                  [0] "FT/v2/EyeLidLeft" Greater 0.500000
+                  [1] "FT/v2/EyeLidRight" Greater 0.500000
         subStateMachines (0)
-    [2] "tool_holstering"
+    [7] "eyes_led_tracking"
+      defaultWeight=1.000000 blendingMode=Override ikPass=False syncedLayerIndex=-1 syncedLayerAffectsTiming=False mask=none
+      stateMachine "eyes_led_tracking"
+        defaultState="eyes_led_tracking_off"
+        behaviours (0)
+        entryTransitions (0)
+        anyStateTransitions (0)
+        states (2)
+          state "eyes_led_tracking_off"
+            writeDefaultValues=False
+            speed=1.000000 speedParameter="" speedParameterActive=False
+            cycleOffset=0.000000 cycleOffsetParameter="" cycleOffsetParameterActive=False
+            timeParameter="" timeParameterActive=False
+            mirror=False mirrorParameter="" mirrorParameterActive=False
+            iKOnFeet=False tag=""
+            motion clip "eyes_led_tracking_off"
+              frameRate=60.000000 wrapMode=Default legacy=False
+              floatCurves (1) objectCurves (0)
+              contentHash=5af7f33a5f64abfde8e6f93bf8e32b52
+            behaviours (0)
+            transitions (1)
+              [0] -> state "eyes_led_tracking_on"
+                duration=0.000000 offset=0.000000 exitTime=0.000000 hasExitTime=False hasFixedDuration=True
+                interruptionSource=None orderedInterruption=True canTransitionToSelf=True
+                mute=False solo=False isExit=False
+                conditions (1)
+                  [0] "EyeTrackingActive" If 0.000000
+          state "eyes_led_tracking_on"
+            writeDefaultValues=False
+            speed=1.000000 speedParameter="" speedParameterActive=False
+            cycleOffset=0.000000 cycleOffsetParameter="" cycleOffsetParameterActive=False
+            timeParameter="" timeParameterActive=False
+            mirror=False mirrorParameter="" mirrorParameterActive=False
+            iKOnFeet=False tag=""
+            motion clip "eyes_led_tracking_on"
+              frameRate=60.000000 wrapMode=Default legacy=False
+              floatCurves (1) objectCurves (0)
+              contentHash=7cac261ce6cd9d16f1c15ecc9d09a450
+            behaviours (0)
+            transitions (1)
+              [0] -> state "eyes_led_tracking_off"
+                duration=0.000000 offset=0.000000 exitTime=0.000000 hasExitTime=False hasFixedDuration=True
+                interruptionSource=None orderedInterruption=True canTransitionToSelf=True
+                mute=False solo=False isExit=False
+                conditions (1)
+                  [0] "EyeTrackingActive" IfNot 0.000000
+        subStateMachines (0)
+    [8] "eyes_led_gaze_x"
+      defaultWeight=1.000000 blendingMode=Override ikPass=False syncedLayerIndex=-1 syncedLayerAffectsTiming=False mask=none
+      stateMachine "eyes_led_gaze_x"
+        defaultState="eyes_led_gaze_x_off"
+        behaviours (0)
+        entryTransitions (0)
+        anyStateTransitions (0)
+        states (2)
+          state "eyes_led_gaze_x_off"
+            writeDefaultValues=False
+            speed=1.000000 speedParameter="" speedParameterActive=False
+            cycleOffset=0.000000 cycleOffsetParameter="" cycleOffsetParameterActive=False
+            timeParameter="" timeParameterActive=False
+            mirror=False mirrorParameter="" mirrorParameterActive=False
+            iKOnFeet=False tag=""
+            motion clip "eyes_led_gaze_x_off"
+              frameRate=60.000000 wrapMode=Default legacy=False
+              floatCurves (1) objectCurves (0)
+              contentHash=b0299e54a0473cb1510979ce3726bdb1
+            behaviours (0)
+            transitions (1)
+              [0] -> state "eyes_led_gaze_x_on"
+                duration=0.000000 offset=0.000000 exitTime=0.000000 hasExitTime=False hasFixedDuration=True
+                interruptionSource=None orderedInterruption=True canTransitionToSelf=True
+                mute=False solo=False isExit=False
+                conditions (1)
+                  [0] "eyes_gaze_x" If 0.000000
+          state "eyes_led_gaze_x_on"
+            writeDefaultValues=False
+            speed=1.000000 speedParameter="" speedParameterActive=False
+            cycleOffset=0.000000 cycleOffsetParameter="" cycleOffsetParameterActive=False
+            timeParameter="" timeParameterActive=False
+            mirror=False mirrorParameter="" mirrorParameterActive=False
+            iKOnFeet=False tag=""
+            motion clip "eyes_led_gaze_x_on"
+              frameRate=60.000000 wrapMode=Default legacy=False
+              floatCurves (1) objectCurves (0)
+              contentHash=ac1f47f092edc4c1d9e42038eb8a982b
+            behaviours (0)
+            transitions (1)
+              [0] -> state "eyes_led_gaze_x_off"
+                duration=0.000000 offset=0.000000 exitTime=0.000000 hasExitTime=False hasFixedDuration=True
+                interruptionSource=None orderedInterruption=True canTransitionToSelf=True
+                mute=False solo=False isExit=False
+                conditions (1)
+                  [0] "eyes_gaze_x" IfNot 0.000000
+        subStateMachines (0)
+    [9] "tool_holstering"
       defaultWeight=1.000000 blendingMode=Override ikPass=False syncedLayerIndex=-1 syncedLayerAffectsTiming=False mask=none
       stateMachine "tool_holstering"
         defaultState="empty"
@@ -286,7 +576,7 @@ controller
                 conditions (1)
                   [0] "screwdriver_holster" IfNot 0.000000
         subStateMachines (0)
-    [3] "glyphs_neutral"
+    [10] "glyphs_neutral"
       defaultWeight=1.000000 blendingMode=Override ikPass=False syncedLayerIndex=-1 syncedLayerAffectsTiming=False mask=none
       stateMachine "glyphs_neutral"
         defaultState="[ncho]_glyphs_neutral"
@@ -308,7 +598,7 @@ controller
             behaviours (0)
             transitions (0)
         subStateMachines (0)
-    [4] "blushie"
+    [11] "blushie"
       defaultWeight=1.000000 blendingMode=Override ikPass=False syncedLayerIndex=-1 syncedLayerAffectsTiming=False mask=none
       stateMachine "blushie"
         defaultState="BlushieOff"
@@ -411,7 +701,7 @@ controller
                   [7] "left_thigh_touch" IfNot 0.000000
                   [8] "right_thigh_touch" IfNot 0.000000
         subStateMachines (0)
-    [5] "vent_glow"
+    [12] "vent_glow"
       defaultWeight=1.000000 blendingMode=Override ikPass=False syncedLayerIndex=-1 syncedLayerAffectsTiming=False mask=none
       stateMachine "vent_glow"
         defaultState="vent_glow"
@@ -433,7 +723,7 @@ controller
             behaviours (0)
             transitions (0)
         subStateMachines (0)
-    [6] "heat_radiation"
+    [13] "heat_radiation"
       defaultWeight=1.000000 blendingMode=Override ikPass=False syncedLayerIndex=-1 syncedLayerAffectsTiming=False mask=none
       stateMachine "heat_radiation"
         defaultState="empty"
@@ -542,7 +832,7 @@ controller
                 mute=False solo=False isExit=False
                 conditions (0)
         subStateMachines (0)
-    [7] "talking_heat_add"
+    [14] "talking_heat_add"
       defaultWeight=1.000000 blendingMode=Override ikPass=False syncedLayerIndex=-1 syncedLayerAffectsTiming=False mask=none
       stateMachine "talking_heat_add"
         defaultState="empty"
@@ -608,7 +898,7 @@ controller
                 mute=False solo=False isExit=False
                 conditions (0)
         subStateMachines (0)
-    [8] "heat_integral"
+    [15] "heat_integral"
       defaultWeight=1.000000 blendingMode=Override ikPass=False syncedLayerIndex=-1 syncedLayerAffectsTiming=False mask=none
       stateMachine "heat_integral"
         defaultState="0_0 heat integral"
@@ -737,7 +1027,7 @@ controller
                 conditions (1)
                   [0] "heat" Less 0.800000
         subStateMachines (0)
-    [9] "prox_heat_add"
+    [16] "prox_heat_add"
       defaultWeight=1.000000 blendingMode=Override ikPass=False syncedLayerIndex=-1 syncedLayerAffectsTiming=False mask=none
       stateMachine "prox_heat_add"
         defaultState="empty"
@@ -944,7 +1234,7 @@ controller
                 mute=False solo=False isExit=False
                 conditions (0)
         subStateMachines (0)
-    [10] "evil_heat_add"
+    [17] "evil_heat_add"
       defaultWeight=1.000000 blendingMode=Override ikPass=False syncedLayerIndex=-1 syncedLayerAffectsTiming=False mask=none
       stateMachine "evil_heat_add"
         defaultState="empty"
@@ -1010,7 +1300,7 @@ controller
                 mute=False solo=False isExit=False
                 conditions (0)
         subStateMachines (0)
-    [11] "eyes_neutral"
+    [18] "eyes_neutral"
       defaultWeight=1.000000 blendingMode=Override ikPass=False syncedLayerIndex=-1 syncedLayerAffectsTiming=False mask=none
       stateMachine "eyes_neutral"
         defaultState="eyes_neutral"
@@ -1032,7 +1322,7 @@ controller
             behaviours (0)
             transitions (0)
         subStateMachines (0)
-    [12] "eyes"
+    [19] "eyes"
       defaultWeight=1.000000 blendingMode=Override ikPass=False syncedLayerIndex=-1 syncedLayerAffectsTiming=False mask=none
       stateMachine "eyes"
         defaultState="empty"
@@ -1167,7 +1457,7 @@ controller
                 conditions (1)
                   [0] "head_touch" If 0.000000
         subStateMachines (0)
-    [13] "overlay_open"
+    [20] "overlay_open"
       defaultWeight=1.000000 blendingMode=Override ikPass=False syncedLayerIndex=-1 syncedLayerAffectsTiming=False mask=none
       stateMachine "overlay_open"
         defaultState="empty"
@@ -1214,7 +1504,7 @@ controller
                 conditions (1)
                   [0] "isOverlayOpen" If 0.000000
         subStateMachines (0)
-    [14] "batt_control"
+    [21] "batt_control"
       defaultWeight=1.000000 blendingMode=Override ikPass=False syncedLayerIndex=-1 syncedLayerAffectsTiming=False mask=none
       stateMachine "batt_control"
         defaultState="idle"
@@ -1315,7 +1605,7 @@ controller
                 mute=False solo=False isExit=True
                 conditions (0)
         subStateMachines (0)
-    [15] "batt_indicator"
+    [22] "batt_indicator"
       defaultWeight=1.000000 blendingMode=Override ikPass=False syncedLayerIndex=-1 syncedLayerAffectsTiming=False mask=none
       stateMachine "batt_indicator"
         defaultState="empty"
@@ -1362,7 +1652,7 @@ controller
                 conditions (1)
                   [0] "batt_indicator" If 0.000000
         subStateMachines (0)
-    [16] "water_level"
+    [23] "water_level"
       defaultWeight=1.000000 blendingMode=Override ikPass=False syncedLayerIndex=-1 syncedLayerAffectsTiming=False mask=none
       stateMachine "water_level"
         defaultState="eyes_battery"
@@ -1384,7 +1674,7 @@ controller
             behaviours (0)
             transitions (0)
         subStateMachines (0)
-    [17] "ears"
+    [24] "ears"
       defaultWeight=1.000000 blendingMode=Override ikPass=False syncedLayerIndex=-1 syncedLayerAffectsTiming=False mask=none
       stateMachine "ears"
         defaultState="ears_neutral"
@@ -1438,7 +1728,7 @@ controller
                 conditions (1)
                   [0] "eyes_state" Equals 2.000000
         subStateMachines (0)
-    [18] "tail_state"
+    [25] "tail_state"
       defaultWeight=1.000000 blendingMode=Override ikPass=False syncedLayerIndex=-1 syncedLayerAffectsTiming=False mask=none
       stateMachine "tail_state"
         defaultState="tail_neutral"
@@ -1612,7 +1902,7 @@ controller
                 conditions (1)
                   [0] "tail_state" NotEqual 2.000000
         subStateMachines (0)
-    [19] "panels_neutral"
+    [26] "panels_neutral"
       defaultWeight=1.000000 blendingMode=Override ikPass=False syncedLayerIndex=-1 syncedLayerAffectsTiming=False mask=none
       stateMachine "panels_neutral"
         defaultState="[panels]_neutral"
@@ -1634,7 +1924,7 @@ controller
             behaviours (0)
             transitions (0)
         subStateMachines (0)
-    [20] "props_neutral"
+    [27] "props_neutral"
       defaultWeight=1.000000 blendingMode=Override ikPass=False syncedLayerIndex=-1 syncedLayerAffectsTiming=False mask=none
       stateMachine "props_neutral"
         defaultState="[props]_neutral"
@@ -1656,7 +1946,7 @@ controller
             behaviours (0)
             transitions (0)
         subStateMachines (0)
-    [21] "face_off"
+    [28] "face_off"
       defaultWeight=1.000000 blendingMode=Override ikPass=False syncedLayerIndex=-1 syncedLayerAffectsTiming=False mask=none
       stateMachine "face_off"
         defaultState="empty"
@@ -1703,7 +1993,7 @@ controller
                 conditions (1)
                   [0] "face_panels" If 0.000000
         subStateMachines (0)
-    [22] "chest_off"
+    [29] "chest_off"
       defaultWeight=1.000000 blendingMode=Override ikPass=False syncedLayerIndex=-1 syncedLayerAffectsTiming=False mask=none
       stateMachine "chest_off"
         defaultState="empty"
@@ -1750,7 +2040,7 @@ controller
                 conditions (1)
                   [0] "chest_panels" If 0.000000
         subStateMachines (0)
-    [23] "abdomen_off"
+    [30] "abdomen_off"
       defaultWeight=1.000000 blendingMode=Override ikPass=False syncedLayerIndex=-1 syncedLayerAffectsTiming=False mask=none
       stateMachine "abdomen_off"
         defaultState="empty"
@@ -1797,7 +2087,7 @@ controller
                 conditions (1)
                   [0] "abdomen_panels" If 0.000000
         subStateMachines (0)
-    [24] "groin_off"
+    [31] "groin_off"
       defaultWeight=1.000000 blendingMode=Override ikPass=False syncedLayerIndex=-1 syncedLayerAffectsTiming=False mask=none
       stateMachine "groin_off"
         defaultState="empty"
@@ -1844,7 +2134,7 @@ controller
                 conditions (1)
                   [0] "groin_panels" If 0.000000
         subStateMachines (0)
-    [25] "left_arm_off"
+    [32] "left_arm_off"
       defaultWeight=1.000000 blendingMode=Override ikPass=False syncedLayerIndex=-1 syncedLayerAffectsTiming=False mask=none
       stateMachine "left_arm_off"
         defaultState="[panels]_left_arm_off"
@@ -1891,7 +2181,7 @@ controller
                 conditions (1)
                   [0] "left_arm_panels" If 0.000000
         subStateMachines (0)
-    [26] "right_arm_off"
+    [33] "right_arm_off"
       defaultWeight=1.000000 blendingMode=Override ikPass=False syncedLayerIndex=-1 syncedLayerAffectsTiming=False mask=none
       stateMachine "right_arm_off"
         defaultState="empty"
@@ -1938,7 +2228,7 @@ controller
                 conditions (1)
                   [0] "right_arm_panels" If 0.000000
         subStateMachines (0)
-    [27] "left_thigh_off"
+    [34] "left_thigh_off"
       defaultWeight=1.000000 blendingMode=Override ikPass=False syncedLayerIndex=-1 syncedLayerAffectsTiming=False mask=none
       stateMachine "left_thigh_off"
         defaultState="empty"
@@ -1985,7 +2275,7 @@ controller
                 conditions (1)
                   [0] "left_thigh_panels" If 0.000000
         subStateMachines (0)
-    [28] "right_thigh_off"
+    [35] "right_thigh_off"
       defaultWeight=1.000000 blendingMode=Override ikPass=False syncedLayerIndex=-1 syncedLayerAffectsTiming=False mask=none
       stateMachine "right_thigh_off"
         defaultState="empty"
@@ -2032,7 +2322,7 @@ controller
                 conditions (1)
                   [0] "right_thigh_panels" If 0.000000
         subStateMachines (0)
-    [29] "pouches"
+    [36] "pouches"
       defaultWeight=1.000000 blendingMode=Override ikPass=False syncedLayerIndex=-1 syncedLayerAffectsTiming=False mask=none
       stateMachine "pouches"
         defaultState="empty"
@@ -2079,7 +2369,7 @@ controller
                 conditions (1)
                   [0] "pouches" If 0.000000
         subStateMachines (0)
-    [30] "hard-case_mounts"
+    [37] "hard-case_mounts"
       defaultWeight=1.000000 blendingMode=Override ikPass=False syncedLayerIndex=-1 syncedLayerAffectsTiming=False mask=none
       stateMachine "hard-case_mounts"
         defaultState="[props]_hard-case_mounts_on"
@@ -2126,7 +2416,7 @@ controller
                 conditions (1)
                   [0] "hard-case_mounts" If 0.000000
         subStateMachines (0)
-    [31] "arm_hard-cases"
+    [38] "arm_hard-cases"
       defaultWeight=1.000000 blendingMode=Override ikPass=False syncedLayerIndex=-1 syncedLayerAffectsTiming=False mask=none
       stateMachine "arm_hard-cases"
         defaultState="empty"
@@ -2180,7 +2470,7 @@ controller
                   [0] "arm_hard-cases" If 0.000000
                   [1] "hard-case_mounts" If 0.000000
         subStateMachines (0)
-    [32] "wing_deploy"
+    [39] "wing_deploy"
       defaultWeight=1.000000 blendingMode=Override ikPass=False syncedLayerIndex=-1 syncedLayerAffectsTiming=False mask=none
       stateMachine "wing_deploy"
         defaultState="wings_down"
@@ -2276,7 +2566,7 @@ controller
                 conditions (1)
                   [0] "wing_sensor_lower" IfNot 0.000000
         subStateMachines (0)
-    [33] "panel_tool_control"
+    [40] "panel_tool_control"
       defaultWeight=1.000000 blendingMode=Override ikPass=False syncedLayerIndex=-1 syncedLayerAffectsTiming=False mask=none
       stateMachine "panel_tool_control"
         defaultState="empty"
@@ -2826,7 +3116,7 @@ controller
                 mute=False solo=False isExit=True
                 conditions (0)
         subStateMachines (0)
-    [34] "vertex_rounding"
+    [41] "vertex_rounding"
       defaultWeight=1.000000 blendingMode=Override ikPass=False syncedLayerIndex=-1 syncedLayerAffectsTiming=False mask=none
       stateMachine "vertex_rounding"
         defaultState="vertex_rounding_on"
@@ -2873,7 +3163,7 @@ controller
                 conditions (1)
                   [0] "vertex_rounding" If 0.000000
         subStateMachines (0)
-    [35] "audiolink"
+    [42] "audiolink"
       defaultWeight=1.000000 blendingMode=Override ikPass=False syncedLayerIndex=-1 syncedLayerAffectsTiming=False mask=none
       stateMachine "audiolink"
         defaultState="[ncho]_audiolink_on"
@@ -2920,7 +3210,7 @@ controller
                 conditions (1)
                   [0] "audiolink" If 0.000000
         subStateMachines (0)
-    [36] "floor_collider"
+    [43] "floor_collider"
       defaultWeight=1.000000 blendingMode=Override ikPass=False syncedLayerIndex=-1 syncedLayerAffectsTiming=False mask=none
       stateMachine "floor_collider"
         defaultState="[Choccy] FloorColliderOn"
@@ -2967,7 +3257,7 @@ controller
                 conditions (1)
                   [0] "floor" IfNot 0.000000
         subStateMachines (0)
-    [37] "HUD"
+    [44] "HUD"
       defaultWeight=1.000000 blendingMode=Override ikPass=False syncedLayerIndex=-1 syncedLayerAffectsTiming=False mask=none
       stateMachine "HUD"
         defaultState="HUD_off"
@@ -3021,7 +3311,7 @@ controller
                 conditions (1)
                   [0] "hud" IfNot 0.000000
         subStateMachines (0)
-    [38] "transponder"
+    [45] "transponder"
       defaultWeight=1.000000 blendingMode=Override ikPass=False syncedLayerIndex=-1 syncedLayerAffectsTiming=False mask=none
       stateMachine "transponder"
         defaultState="transponder_off"
@@ -3069,7 +3359,7 @@ controller
                 conditions (1)
                   [0] "transponder" IfNot 0.000000
         subStateMachines (0)
-    [39] "touch_neutral"
+    [46] "touch_neutral"
       defaultWeight=1.000000 blendingMode=Override ikPass=False syncedLayerIndex=-1 syncedLayerAffectsTiming=False mask=none
       stateMachine "touch_neutral"
         defaultState="touch_neutral"
@@ -3091,7 +3381,7 @@ controller
             behaviours (0)
             transitions (0)
         subStateMachines (0)
-    [40] "head_touch"
+    [47] "head_touch"
       defaultWeight=1.000000 blendingMode=Override ikPass=False syncedLayerIndex=-1 syncedLayerAffectsTiming=False mask=none
       stateMachine "head_touch"
         defaultState="empty"
@@ -3138,7 +3428,7 @@ controller
                 conditions (1)
                   [0] "head_touch" IfNot 0.000000
         subStateMachines (0)
-    [41] "chest_touch"
+    [48] "chest_touch"
       defaultWeight=1.000000 blendingMode=Override ikPass=False syncedLayerIndex=-1 syncedLayerAffectsTiming=False mask=none
       stateMachine "chest_touch"
         defaultState="empty"
@@ -3185,7 +3475,7 @@ controller
                 conditions (1)
                   [0] "chest_touch" If 0.000000
         subStateMachines (0)
-    [42] "abdomen_touch"
+    [49] "abdomen_touch"
       defaultWeight=1.000000 blendingMode=Override ikPass=False syncedLayerIndex=-1 syncedLayerAffectsTiming=False mask=none
       stateMachine "abdomen_touch"
         defaultState="empty"
@@ -3232,7 +3522,7 @@ controller
                 conditions (1)
                   [0] "abdomen_touch" IfNot 0.000000
         subStateMachines (0)
-    [43] "hips_touch"
+    [50] "hips_touch"
       defaultWeight=1.000000 blendingMode=Override ikPass=False syncedLayerIndex=-1 syncedLayerAffectsTiming=False mask=none
       stateMachine "hips_touch"
         defaultState="empty"
@@ -3279,7 +3569,7 @@ controller
                 conditions (1)
                   [0] "hips_touch" IfNot 0.000000
         subStateMachines (0)
-    [44] "left_arm_touch"
+    [51] "left_arm_touch"
       defaultWeight=1.000000 blendingMode=Override ikPass=False syncedLayerIndex=-1 syncedLayerAffectsTiming=False mask=none
       stateMachine "left_arm_touch"
         defaultState="empty"
@@ -3326,7 +3616,7 @@ controller
                 conditions (1)
                   [0] "left_hand_touch" IfNot 0.000000
         subStateMachines (0)
-    [45] "right_arm_touch"
+    [52] "right_arm_touch"
       defaultWeight=1.000000 blendingMode=Override ikPass=False syncedLayerIndex=-1 syncedLayerAffectsTiming=False mask=none
       stateMachine "right_arm_touch"
         defaultState="empty"
@@ -3373,7 +3663,7 @@ controller
                 conditions (1)
                   [0] "right_hand_touch" IfNot 0.000000
         subStateMachines (0)
-    [46] "left_leg_touch"
+    [53] "left_leg_touch"
       defaultWeight=1.000000 blendingMode=Override ikPass=False syncedLayerIndex=-1 syncedLayerAffectsTiming=False mask=none
       stateMachine "left_leg_touch"
         defaultState="empty"
@@ -3420,7 +3710,7 @@ controller
                 conditions (1)
                   [0] "left_thigh_touch" IfNot 0.000000
         subStateMachines (0)
-    [47] "right_leg_touch"
+    [54] "right_leg_touch"
       defaultWeight=1.000000 blendingMode=Override ikPass=False syncedLayerIndex=-1 syncedLayerAffectsTiming=False mask=none
       stateMachine "right_leg_touch"
         defaultState="empty"
@@ -3467,7 +3757,7 @@ controller
                 conditions (1)
                   [0] "right_thigh_touch" IfNot 0.000000
         subStateMachines (0)
-    [48] "eyeshadow"
+    [55] "eyeshadow"
       defaultWeight=1.000000 blendingMode=Override ikPass=False syncedLayerIndex=-1 syncedLayerAffectsTiming=False mask=none
       stateMachine "eyeshadow"
         defaultState="[ncho]_eyeshadow_off"
@@ -3482,10 +3772,10 @@ controller
             timeParameter="" timeParameterActive=False
             mirror=False mirrorParameter="" mirrorParameterActive=False
             iKOnFeet=False tag=""
-            motion clip "[ncho]_eyeshadow_off"
+            motion clip "eyeshadow_off_led_eyes"
               frameRate=60.000000 wrapMode=Default legacy=False
-              floatCurves (1) objectCurves (0)
-              contentHash=c1fb8085ff36ea75ddc0123cacbc23c3
+              floatCurves (2) objectCurves (0)
+              contentHash=163792f7cca275378bf307f3d609f760
             behaviours (0)
             transitions (1)
               [0] -> state "[ncho]_eyeshadow_on"
@@ -3501,10 +3791,10 @@ controller
             timeParameter="" timeParameterActive=False
             mirror=False mirrorParameter="" mirrorParameterActive=False
             iKOnFeet=False tag=""
-            motion clip "[ncho]_eyeshadow_on"
+            motion clip "eyeshadow_on_led_eyes"
               frameRate=60.000000 wrapMode=Default legacy=False
-              floatCurves (1) objectCurves (0)
-              contentHash=581aebbc23b5a3205ff4b1e27045ddc3
+              floatCurves (2) objectCurves (0)
+              contentHash=3a3a6c7f27ad00ed3e533dba3904b819
             behaviours (0)
             transitions (1)
               [0] -> state "[ncho]_eyeshadow_off"
@@ -3514,7 +3804,7 @@ controller
                 conditions (1)
                   [0] "eyeshadow" IfNot 0.000000
         subStateMachines (0)
-    [49] "slot_back"
+    [56] "slot_back"
       defaultWeight=1.000000 blendingMode=Override ikPass=False syncedLayerIndex=-1 syncedLayerAffectsTiming=False mask=none
       stateMachine "slot_back"
         defaultState="idle"
@@ -3586,7 +3876,7 @@ controller
                 conditions (1)
                   [0] "back_slot" NotEqual 2.000000
         subStateMachines (0)
-    [50] "slot_thigh"
+    [57] "slot_thigh"
       defaultWeight=1.000000 blendingMode=Override ikPass=False syncedLayerIndex=-1 syncedLayerAffectsTiming=False mask=none
       stateMachine "slot_thigh"
         defaultState="idle"
@@ -3658,7 +3948,7 @@ controller
                 conditions (1)
                   [0] "thigh_slot" NotEqual 2.000000
         subStateMachines (0)
-    [51] "slot_loadout"
+    [58] "slot_loadout"
       defaultWeight=1.000000 blendingMode=Override ikPass=False syncedLayerIndex=-1 syncedLayerAffectsTiming=False mask=none
       stateMachine "slot_loadout"
         defaultState="idle"
@@ -3981,7 +4271,7 @@ controller
                 conditions (1)
                   [0] "loadout" NotEqual 3.000000
         subStateMachines (0)
-    [52] "rcs_smooth"
+    [59] "rcs_smooth"
       defaultWeight=1.000000 blendingMode=Override ikPass=False syncedLayerIndex=-1 syncedLayerAffectsTiming=False mask=none
       stateMachine "rcs_smooth"
         defaultState="smooth"
@@ -4132,7 +4422,7 @@ controller
             behaviours (0)
             transitions (0)
         subStateMachines (0)
-    [53] "rcs_pub_Velx"
+    [60] "rcs_pub_Velx"
       defaultWeight=1.000000 blendingMode=Override ikPass=False syncedLayerIndex=-1 syncedLayerAffectsTiming=False mask=none
       stateMachine "rcs_pub_Velx"
         defaultState="publish"
@@ -4165,7 +4455,7 @@ controller
             behaviours (0)
             transitions (0)
         subStateMachines (0)
-    [54] "rcs_pub_VelSmoothedx"
+    [61] "rcs_pub_VelSmoothedx"
       defaultWeight=1.000000 blendingMode=Override ikPass=False syncedLayerIndex=-1 syncedLayerAffectsTiming=False mask=none
       stateMachine "rcs_pub_VelSmoothedx"
         defaultState="publish"
@@ -4198,7 +4488,7 @@ controller
             behaviours (0)
             transitions (0)
         subStateMachines (0)
-    [55] "rcs_pub_Vely"
+    [62] "rcs_pub_Vely"
       defaultWeight=1.000000 blendingMode=Override ikPass=False syncedLayerIndex=-1 syncedLayerAffectsTiming=False mask=none
       stateMachine "rcs_pub_Vely"
         defaultState="publish"
@@ -4231,7 +4521,7 @@ controller
             behaviours (0)
             transitions (0)
         subStateMachines (0)
-    [56] "rcs_pub_VelSmoothedy"
+    [63] "rcs_pub_VelSmoothedy"
       defaultWeight=1.000000 blendingMode=Override ikPass=False syncedLayerIndex=-1 syncedLayerAffectsTiming=False mask=none
       stateMachine "rcs_pub_VelSmoothedy"
         defaultState="publish"
@@ -4264,7 +4554,7 @@ controller
             behaviours (0)
             transitions (0)
         subStateMachines (0)
-    [57] "rcs_pub_Velz"
+    [64] "rcs_pub_Velz"
       defaultWeight=1.000000 blendingMode=Override ikPass=False syncedLayerIndex=-1 syncedLayerAffectsTiming=False mask=none
       stateMachine "rcs_pub_Velz"
         defaultState="publish"
@@ -4297,7 +4587,7 @@ controller
             behaviours (0)
             transitions (0)
         subStateMachines (0)
-    [58] "rcs_pub_VelSmoothedz"
+    [65] "rcs_pub_VelSmoothedz"
       defaultWeight=1.000000 blendingMode=Override ikPass=False syncedLayerIndex=-1 syncedLayerAffectsTiming=False mask=none
       stateMachine "rcs_pub_VelSmoothedz"
         defaultState="publish"
@@ -4330,7 +4620,7 @@ controller
             behaviours (0)
             transitions (0)
         subStateMachines (0)
-    [59] "rcs_pub_AngVely"
+    [66] "rcs_pub_AngVely"
       defaultWeight=1.000000 blendingMode=Override ikPass=False syncedLayerIndex=-1 syncedLayerAffectsTiming=False mask=none
       stateMachine "rcs_pub_AngVely"
         defaultState="publish"
@@ -4363,7 +4653,7 @@ controller
             behaviours (0)
             transitions (0)
         subStateMachines (0)
-    [60] "rcs_pub_AngVelSmoothedy"
+    [67] "rcs_pub_AngVelSmoothedy"
       defaultWeight=1.000000 blendingMode=Override ikPass=False syncedLayerIndex=-1 syncedLayerAffectsTiming=False mask=none
       stateMachine "rcs_pub_AngVelSmoothedy"
         defaultState="publish"
@@ -4396,7 +4686,7 @@ controller
             behaviours (0)
             transitions (0)
         subStateMachines (0)
-    [61] "rcs_imu"
+    [68] "rcs_imu"
       defaultWeight=1.000000 blendingMode=Override ikPass=False syncedLayerIndex=-1 syncedLayerAffectsTiming=False mask=none
       stateMachine "rcs_imu"
         defaultState="imu"
@@ -4444,7 +4734,7 @@ controller
             behaviours (0)
             transitions (0)
         subStateMachines (0)
-    [62] "rcs_master"
+    [69] "rcs_master"
       defaultWeight=1.000000 blendingMode=Override ikPass=False syncedLayerIndex=-1 syncedLayerAffectsTiming=False mask=none
       stateMachine "rcs_master"
         defaultState="rcs_on"
@@ -4491,7 +4781,7 @@ controller
                 conditions (1)
                   [0] "rcs" IfNot 0.000000
         subStateMachines (0)
-    [63] "rcs_group_packs"
+    [70] "rcs_group_packs"
       defaultWeight=1.000000 blendingMode=Override ikPass=False syncedLayerIndex=-1 syncedLayerAffectsTiming=False mask=none
       stateMachine "rcs_group_packs"
         defaultState="packs_stowed"
@@ -4538,7 +4828,7 @@ controller
                 conditions (1)
                   [0] "back_slot" Equals 0.000000
         subStateMachines (0)
-    [64] "rcs_group_wings"
+    [71] "rcs_group_wings"
       defaultWeight=1.000000 blendingMode=Override ikPass=False syncedLayerIndex=-1 syncedLayerAffectsTiming=False mask=none
       stateMachine "rcs_group_wings"
         defaultState="wings_stowed"
@@ -4585,7 +4875,7 @@ controller
                 conditions (1)
                   [0] "wings_deployed" IfNot 0.000000
         subStateMachines (0)
-    [65] "rcs_group_thighs"
+    [72] "rcs_group_thighs"
       defaultWeight=1.000000 blendingMode=Override ikPass=False syncedLayerIndex=-1 syncedLayerAffectsTiming=False mask=none
       stateMachine "rcs_group_thighs"
         defaultState="thighs_stowed"

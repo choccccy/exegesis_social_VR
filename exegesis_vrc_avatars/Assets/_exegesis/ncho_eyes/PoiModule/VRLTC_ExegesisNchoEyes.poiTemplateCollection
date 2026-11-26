@@ -1,0 +1,224 @@
+#T#NchoEyesProperties
+//ifex _NchoEyesEnable==0
+[HideInInspector] m_start_nchoEyes (" Nchọ LED Eyes v0.11.0--{reference_property:_NchoEyesEnable}", Float) = 0
+[HideInInspector][ThryToggle(POI_NCHO_EYES)] _NchoEyesEnable ("Enable", Float) = 0
+[Helpbox(1)] _NchoEyeHelpIntro ("Drives ncho's LED-chevron eyes from VRCFT face tracking. Writes a per-pixel emission mask into a global mask; set Emission 0's Global Mask to the same channel with Replace blending. Full write-up: docs/ncho-eyes.md.", Int) = 0
+[NoScaleOffset] _NchoEyeLedMap ("LED Map--{tooltip:''ncho_eye_led_map.png, baked by Tools > Exegesis > ncho Eyes > Bake LED Map. Point filtered, uncompressed, linear. Read on UV0.''}", 2D) = "black" { }
+[ThryWideEnum(Off, 0, 1R, 1, 1G, 2, 1B, 3, 1A, 4, 2R, 5, 2G, 6, 2B, 7, 2A, 8, 3R, 9, 3G, 10, 3B, 11, 3A, 12, 4R, 13, 4G, 14, 4B, 15, 4A, 16)] _NchoEyeGlobalMask ("Write To Global Mask--{reference_property:_NchoEyeGlobalMaskBlendType, tooltip:''Channel that receives the eye mask. Emission 0 must read the same channel.''}", Int) = 5
+[HideInInspector][ThryWideEnum(Add, 7, Subtract, 1, Multiply, 2, Divide, 3, Min, 4, Max, 5, Average, 6, Replace, 0)] _NchoEyeGlobalMaskBlendType ("Blending", Int) = 0
+
+[HideInInspector] s_start_nchoEyesInputs ("Inputs (driven by FX)--{persistent_expand:true,default_expand:false}", Float) = 0
+[Helpbox(1)] _NchoEyeHelpInputs ("These are set by ncho's FX layers (eyes_led_*) from the VRCFT parameters, and must be marked Animated (when locked). Values typed here are overwritten in game; use Debug Inputs to test instead.", Int) = 0
+_NchoEyeLidL ("Eye Lid Left--{tooltip:''FT/v2/EyeLidLeft. 0 closed, 0.75 relaxed, 1 wide.''}", Range(0, 1)) = 1
+_NchoEyeLidR ("Eye Lid Right--{tooltip:''FT/v2/EyeLidRight.''}", Range(0, 1)) = 1
+_NchoEyeSquintL ("Eye Squint Left--{tooltip:''FT/v2/EyeSquintLeft.''}", Range(0, 1)) = 0
+_NchoEyeSquintR ("Eye Squint Right--{tooltip:''FT/v2/EyeSquintRight.''}", Range(0, 1)) = 0
+_NchoEyeX ("Gaze X--{tooltip:''FT/v2/EyeX. Negative = looking toward the left of ncho.''}", Range(-1, 1)) = 0
+_NchoEyeY ("Gaze Y--{tooltip:''FT/v2/EyeY. Positive = looking up.''}", Range(-1, 1)) = 0
+[ToggleUI] _NchoEyeTrackingActive ("Eye Tracking Active--{tooltip:''VRCFT EyeTrackingActive. Off = neutral static eyes.''}", Float) = 1
+[ToggleUI] _NchoEyeGazeXEnable ("Gaze X Enabled--{tooltip:''The Gaze X toggle in the ncho Config menu. Off = both chevrons always lit (as at neutral).''}", Float) = 1
+[ToggleUI] _NchoEyeShadow ("Eyeshadow--{tooltip:''The Eyeshadow menu toggle. On dims the top and bottom of each chevron (see Calibration: Eyeshadow).''}", Float) = 0
+[HideInInspector] s_end_nchoEyesInputs ("", Float) = 0
+
+[HideInInspector] s_start_nchoEyesDebug ("Debug Inputs--{persistent_expand:true,default_expand:false}", Float) = 0
+[Helpbox(1)] _NchoEyeHelpDbgOverride ("Use Debug Inputs replaces every input above with the sliders below, so any lid, squint and gaze combination can be checked without the headset. It works in game too, so turn it off before uploading.", Int) = 0
+[ToggleUI] _NchoEyeDbgOverride ("Use Debug Inputs", Float) = 0
+[Helpbox(1)] _NchoEyeHelpDbgLink ("Link Eyes: the right eye copies the left lid and squint sliders, so one pair of sliders blinks both.", Int) = 0
+[ToggleUI] _NchoEyeDbgLinkEyes ("Link Eyes (Right follows Left)", Float) = 1
+_NchoEyeDbgLidL ("Lid Left", Range(0, 1)) = 0.75
+_NchoEyeDbgSquintL ("Squint Left", Range(0, 1)) = 0
+_NchoEyeDbgLidR ("Lid Right", Range(0, 1)) = 0.75
+_NchoEyeDbgSquintR ("Squint Right", Range(0, 1)) = 0
+_NchoEyeDbgX ("Gaze X", Range(-1, 1)) = 0
+_NchoEyeDbgY ("Gaze Y", Range(-1, 1)) = 0
+[ToggleUI] _NchoEyeDbgTrackingActive ("Tracking Active", Float) = 1
+[ToggleUI] _NchoEyeDbgGazeXEnable ("Gaze X Enabled", Float) = 1
+[ToggleUI] _NchoEyeDbgShadow ("Eyeshadow", Float) = 0
+[HideInInspector] s_end_nchoEyesDebug ("", Float) = 0
+
+[HideInInspector] s_start_nchoEyesLayout ("Calibration: Layout--{persistent_expand:true,default_expand:false}", Float) = 0
+[Helpbox(1)] _NchoEyeHelpSwapSides ("Swap Sides: which texture half is ncho's left. Off (correct for ncho) = the texture-left half is ncho's RIGHT. Check with the prototype shader's Chevron debug view: red must be on ncho's left.", Int) = 0
+[ToggleUI] _NchoEyeSwapSides ("Swap Sides", Float) = 0
+[Helpbox(1)] _NchoEyeHelpUpFlip ("Flip Up Direction: which end of each chevron is the top of the face, per texture half. Wrong = gaze Y moves that side the wrong way and the blink closes upward. ncho: left half off, right half on.", Int) = 0
+[ToggleUI] _NchoEyeUpFlipTexL ("Flip Up Direction: Texture-Left Half (ncho right)", Float) = 0
+[ToggleUI] _NchoEyeUpFlipTexR ("Flip Up Direction: Texture-Right Half (ncho left)", Float) = 1
+[HideInInspector] s_end_nchoEyesLayout ("", Float) = 0
+
+[HideInInspector] s_start_nchoEyesGaze ("Calibration: Gaze--{persistent_expand:true,default_expand:false}", Float) = 0
+[Helpbox(1)] _NchoEyeHelpGazeX ("Gaze X Deadzone: within this much of centre both chevrons on each side are lit. Past it, the side you look toward shows only its rear chevron and the other side only its front. Higher = wider neutral (more looking needed). Range 0 to 1 of VRCFT's full look.", Int) = 0
+_NchoEyeGazeXDeadzone ("Gaze X Deadzone", Range(0, 1)) = 0.55
+[Helpbox(1)] _NchoEyeHelpGazeYShift ("Gaze Y Max Shift: how many texel columns the lit window (and eyeshadow) slides up or down at a full look up or down. 0 disables gaze Y.", Int) = 0
+_NchoEyeGazeYMaxShift ("Gaze Y Max Shift (texels)", Range(0, 16)) = 8
+[Helpbox(1)] _NchoEyeHelpGazeYFull ("Gaze Y Range (Up / Down): how far you have to look up, or down, to reach the Max Shift. Set separately because trackers rarely report the two directions the same. Lower = more sensitive. If looking down moves the eyes too much, raise Down.", Int) = 0
+_NchoEyeGazeYFullAtUp ("Gaze Y Range: Up", Range(0.05, 1)) = 0.375
+_NchoEyeGazeYFullAtDown ("Gaze Y Range: Down", Range(0.05, 1)) = 0.75
+[Helpbox(1)] _NchoEyeHelpGazeYDeadzone ("Gaze Y Deadzone (Up / Down): gaze Y within this much of centre, looking up or looking down, does not shift the window at all. Set separately because trackers rarely report the two directions the same. The shift then ramps from here up to the Range values. Higher = steadier eyes when looking roughly straight ahead.", Int) = 0
+_NchoEyeGazeYDeadzoneUp ("Gaze Y Deadzone: Up", Range(0, 0.5)) = 0.25
+_NchoEyeGazeYDeadzoneDown ("Gaze Y Deadzone: Down", Range(0, 0.5)) = 0.4
+[Helpbox(1)] _NchoEyeHelpGazeYKeep ("Gaze Y Keep Visible: gaze Y never pushes the lit window so far that fewer than this many of its texel columns stay on the chevron (or the whole window if it is narrower). Keeps a squint visible when looking down or up. The open eye can still slide well off.", Int) = 0
+_NchoEyeGazeYKeepVisible ("Gaze Y Keep Visible (texels)", Range(1, 16)) = 4
+[HideInInspector] s_end_nchoEyesGaze ("", Float) = 0
+
+[HideInInspector] s_start_nchoEyesBlink ("Calibration: Blink & Squint--{persistent_expand:true,default_expand:false}", Float) = 0
+[Helpbox(1)] _NchoEyeHelpBlinkFrames ("The blink steps come from ncho_eye_blink_steps.png (one frame per 16 rows, edited in Aseprite and re-baked into the LED map). These settings only choose which frame each lid and squint value shows.", Int) = 0
+[Helpbox(1)] _NchoEyeHelpLidOpen ("Lid Open At: the lid value at and above which the eye is fully open. Raise it if the eye starts closing too late.", Int) = 0
+_NchoEyeLidOpenAt ("Lid Open At", Range(0, 1)) = 0.5
+[Helpbox(1)] _NchoEyeHelpLidClosed ("Lid Closed At: below this lid value the eye is fully shut. The frames in between are spread evenly from Open At down to here.", Int) = 0
+_NchoEyeLidClosedAt ("Lid Closed At", Range(0, 1)) = 0.1
+[Helpbox(1)] _NchoEyeHelpSquintOn ("Squint On: squint below this does nothing. Just above it the eye closes by one frame.", Int) = 0
+_NchoEyeSquintOn ("Squint On", Range(0, 1)) = 0.35
+[Helpbox(1)] _NchoEyeHelpSquintFull ("Squint Full: the squint value that reaches Squint Max. Lower it if your tracker's squint never gets this high.", Int) = 0
+_NchoEyeSquintFull ("Squint Full", Range(0, 1)) = 0.6
+[Helpbox(1)] _NchoEyeHelpSquintMax ("Squint Max: how far a full squint closes the eye, as a fraction of the way to fully shut. 0.867 is the old four-pixels-on frame.", Int) = 0
+_NchoEyeSquintMax ("Squint Max", Range(0, 1)) = 0.867
+[HideInInspector] s_end_nchoEyesBlink ("", Float) = 0
+
+[HideInInspector] s_start_nchoEyesShadow ("Calibration: Eyeshadow--{persistent_expand:true,default_expand:false}", Float) = 0
+[Helpbox(1)] _NchoEyeHelpShadow ("Eyeshadow: with Eyeshadow on, the top Upper Height and bottom Lower Height texels (counted vertically on the face) of each chevron dim to Level. Both bands move with gaze Y. Height 0 turns a band off. Level 1 = no dimming. The defaults (upper 8 at 0.094 = 24/255) match the old eyeshadow mask.", Int) = 0
+_NchoEyeShadowLevel ("Eyeshadow Level", Range(0, 1)) = 0.094
+_NchoEyeShadowUpperTexels ("Eyeshadow Upper Height (texels)", Range(0, 16)) = 8
+_NchoEyeShadowLowerTexels ("Eyeshadow Lower Height (texels)", Range(0, 8)) = 2
+[HideInInspector] s_end_nchoEyesShadow ("", Float) = 0
+
+[HideInInspector] m_end_nchoEyes ("", Float) = 0
+//endex
+
+#T#NchoEyesKeywords
+//ifex _NchoEyesEnable==0
+#pragma shader_feature_local POI_NCHO_EYES
+//endex
+
+#T#NchoEyesVariablesExposed
+//ifex _NchoEyesEnable==0
+#ifdef POI_NCHO_EYES
+	// One declaration per line: the locker rewrites non-animated properties line by line into
+	// constants, and a comma-separated list becomes "float 0.0, 1.0;" (a compile error).
+	float _NchoEyeGlobalMask;
+	float _NchoEyeGlobalMaskBlendType;
+	float _NchoEyeLidL;
+	float _NchoEyeLidR;
+	float _NchoEyeSquintL;
+	float _NchoEyeSquintR;
+	float _NchoEyeX;
+	float _NchoEyeY;
+	float _NchoEyeTrackingActive;
+	float _NchoEyeGazeXEnable;
+	float _NchoEyeShadow;
+	float _NchoEyeDbgOverride;
+	float _NchoEyeDbgLinkEyes;
+	float _NchoEyeDbgLidL;
+	float _NchoEyeDbgSquintL;
+	float _NchoEyeDbgLidR;
+	float _NchoEyeDbgSquintR;
+	float _NchoEyeDbgX;
+	float _NchoEyeDbgY;
+	float _NchoEyeDbgTrackingActive;
+	float _NchoEyeDbgGazeXEnable;
+	float _NchoEyeDbgShadow;
+	float _NchoEyeSwapSides;
+	float _NchoEyeUpFlipTexL;
+	float _NchoEyeUpFlipTexR;
+	float _NchoEyeGazeXDeadzone;
+	float _NchoEyeGazeYMaxShift;
+	float _NchoEyeGazeYFullAtUp;
+	float _NchoEyeGazeYFullAtDown;
+	float _NchoEyeGazeYDeadzoneUp;
+	float _NchoEyeGazeYDeadzoneDown;
+	float _NchoEyeGazeYKeepVisible;
+	float _NchoEyeLidOpenAt;
+	float _NchoEyeLidClosedAt;
+	float _NchoEyeSquintOn;
+	float _NchoEyeSquintFull;
+	float _NchoEyeSquintMax;
+	float _NchoEyeShadowUpperTexels;
+	float _NchoEyeShadowLowerTexels;
+	float _NchoEyeShadowLevel;
+#endif
+//endex
+
+#T#NchoEyesVariables
+//ifex _NchoEyesEnable==0
+#ifdef POI_NCHO_EYES
+	#if defined(PROP_NCHOEYELEDMAP) || !defined(OPTIMIZER_ENABLED)
+		Texture2D _NchoEyeLedMap;
+	#endif
+#endif
+//endex
+
+#T#NchoEyesFunctions
+//ifex _NchoEyesEnable==0
+#ifdef POI_NCHO_EYES
+#if defined(PROP_NCHOEYELEDMAP) || !defined(OPTIMIZER_ENABLED)
+// The behaviour lives in ncho_eyes_core.cginc, shared with the prototype shader. The locker
+// inlines it, so locked shaders are self-contained. See docs/ncho-eyes.md.
+#include "Assets/_exegesis/ncho_eyes/ncho_eyes_core.cginc"
+
+// Writes each texel's emission level into the chosen global mask: 1 on lit LEDs (darkened
+// toward the eyeshadow profile while eyeshadow is on), 0 everywhere else, including every
+// non-LED pixel. ncho.mat's Emission 0 takes that channel as its mask (Replace).
+void ApplyNchoEyes(in PoiMesh poiMesh, inout PoiMods poiMods)
+{
+	if (_NchoEyeGlobalMask < 0.5) return;
+
+	NchoEyeSettings s;
+	s.swapSides = _NchoEyeSwapSides;
+	s.upFlipTexL = _NchoEyeUpFlipTexL;
+	s.upFlipTexR = _NchoEyeUpFlipTexR;
+	s.gazeXDeadzone = _NchoEyeGazeXDeadzone;
+	s.gazeYMaxShift = _NchoEyeGazeYMaxShift;
+	s.gazeYFullAtUp = _NchoEyeGazeYFullAtUp;
+	s.gazeYFullAtDown = _NchoEyeGazeYFullAtDown;
+	s.gazeYDeadzoneUp = _NchoEyeGazeYDeadzoneUp;
+	s.gazeYDeadzoneDown = _NchoEyeGazeYDeadzoneDown;
+	s.gazeYKeepVisible = _NchoEyeGazeYKeepVisible;
+	s.lidOpenAt = _NchoEyeLidOpenAt;
+	s.lidClosedAt = _NchoEyeLidClosedAt;
+	s.squintOn = _NchoEyeSquintOn;
+	s.squintFull = _NchoEyeSquintFull;
+	s.squintMax = _NchoEyeSquintMax;
+	s.shadowUpperTexels = _NchoEyeShadowUpperTexels;
+	s.shadowLowerTexels = _NchoEyeShadowLowerTexels;
+	s.shadowLevel = _NchoEyeShadowLevel;
+
+	NchoEyeInputs i;
+	i.lidL = _NchoEyeLidL;       i.lidR = _NchoEyeLidR;
+	i.squintL = _NchoEyeSquintL; i.squintR = _NchoEyeSquintR;
+	i.gazeX = _NchoEyeX;         i.gazeY = _NchoEyeY;
+	i.trackingActive = _NchoEyeTrackingActive;
+	i.gazeXEnable = _NchoEyeGazeXEnable;
+	i.shadow = _NchoEyeShadow;
+	//ifex _NchoEyeDbgOverride==0
+	if (_NchoEyeDbgOverride > 0.5)
+	{
+		bool link = _NchoEyeDbgLinkEyes > 0.5;
+		i.lidL = _NchoEyeDbgLidL;     i.squintL = _NchoEyeDbgSquintL;
+		i.lidR = link ? _NchoEyeDbgLidL : _NchoEyeDbgLidR;
+		i.squintR = link ? _NchoEyeDbgSquintL : _NchoEyeDbgSquintR;
+		i.gazeX = _NchoEyeDbgX;       i.gazeY = _NchoEyeDbgY;
+		i.trackingActive = _NchoEyeDbgTrackingActive;
+		i.gazeXEnable = _NchoEyeDbgGazeXEnable;
+		i.shadow = _NchoEyeDbgShadow;
+	}
+	//endex
+
+	// Exact texel: the LED grid must never filter or mip.
+	uint w, h;
+	_NchoEyeLedMap.GetDimensions(w, h);
+	int2 size = int2(w, h);
+	int2 texel = clamp((int2)floor(frac(poiMesh.uv[0]) * (float2)size), 0, size - 1);
+	NchoEyeLed led = NchoEyeDecodeTexel(_NchoEyeLedMap.Load(int3(texel, 0)), s);
+
+	applyToGlobalMask(poiMods, (int)_NchoEyeGlobalMask - 1, (int)_NchoEyeGlobalMaskBlendType, NchoEyeLevel(led, i, s, _NchoEyeLedMap));
+}
+#endif
+#endif
+//endex
+
+#T#NchoEyesFunctionCall
+//ifex _NchoEyesEnable==0
+#ifdef POI_NCHO_EYES
+	#if defined(PROP_NCHOEYELEDMAP) || !defined(OPTIMIZER_ENABLED)
+		ApplyNchoEyes(poiMesh, poiMods);
+	#endif
+#endif
+//endex

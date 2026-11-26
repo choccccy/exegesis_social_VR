@@ -7,7 +7,7 @@ invocation:
 |---|---|---|
 | HUD shader | `Exegesis.HudShader.Tests.Editor` | the HUD shader — compile, material state, golden images |
 | RCS thruster | `Exegesis.RcsThruster.Tests.Editor` | the RCS shader, **and the generated animator layers** |
-| Callouts | `Exegesis.Callout.Tests.Editor` | the status-callout shader, rendered on the real `ncho.fbx`: screen-space size, the look-at billboard (faces the camera position, matches roll), depth push vs. walls, Centered vs. Callout layout, pixel-art sampling, mirrors (simulated planar mirror, `_VRChatMirrorMode`), two-eye stereo (default Card mode: against the projected shared card; Match HUD mode: same view direction in both eyes), the stereo-instanced compile, and the `ncho_callouts` mesh contract. See [callouts.md](callouts.md) |
+| Callouts | `Exegesis.Callout.Tests.Editor` | the status-callout shader, rendered on the real `ncho.fbx`: size (one art texel = one HUD texel, angular, synced to `ncho_HUD.mat`), the look-at billboard (faces the camera position, matches roll), depth push vs. walls, Centered vs. Callout layout, pixel-art sampling (Hard default vs Soft), mirrors (simulated planar mirror, `_VRChatMirrorMode`), two-eye stereo (default Card mode: against the projected shared card; Match HUD mode: same view direction in both eyes), the stereo-instanced compile, and the `ncho_callouts` mesh contract. See [callouts.md](callouts.md) |
 | — | — | see [Animator generation tests](#animator-generation-tests) below |
 
 Most of this page is about the HUD suite, which came first. The animator tests are the

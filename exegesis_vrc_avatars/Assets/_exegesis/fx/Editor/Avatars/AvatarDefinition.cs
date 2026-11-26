@@ -30,13 +30,22 @@ namespace Exegesis.Fx
         /// <summary>Expression parameters and menus (VRChat's side of the avatar).</summary>
         public ExpressionsSpec Expressions { get; }
 
+        /// <summary>
+        /// Layers removed on purpose. The builder refuses to build a controller holding a layer
+        /// nobody declares, because building would delete it; these it may delete. The layer
+        /// counterpart of CommonParameters.Retired, per avatar because a layer name can be
+        /// retired on one avatar and live on another (ncho's `blink`).
+        /// </summary>
+        public IReadOnlyList<string> RetiredLayers { get; }
+
         public AvatarDefinition(FxController fx, IEnumerable<LayerSpec> layers, IEnumerable<ParamSpec> parameters,
-                                ExpressionsSpec expressions)
+                                ExpressionsSpec expressions, IEnumerable<string> retiredLayers = null)
         {
             Fx = fx;
             Layers = layers.ToList();
             Parameters = parameters.ToList();
             Expressions = expressions;
+            RetiredLayers = (retiredLayers ?? Enumerable.Empty<string>()).ToList();
         }
 
         /// <summary>
@@ -57,6 +66,8 @@ namespace Exegesis.Fx
                 yield return $"layer '{g.Key}' is defined {g.Count()} times.";
             foreach (var l in Layers.Where(l => l.Name.StartsWith("slot_") || l.Name.StartsWith("rcs_")))
                 yield return $"layer '{l.Name}' uses a prefix the slot / RCS tools own.";
+            foreach (var l in Layers.Where(l => RetiredLayers.Contains(l.Name)))
+                yield return $"layer '{l.Name}' is declared, but {Fx.Name}'s RetiredLayers says it was removed.";
 
             foreach (var g in Parameters.GroupBy(p => p.Name).Where(g => g.Count() > 1))
                 yield return $"parameter '{g.Key}' is declared {g.Count()} times.";
@@ -83,6 +94,9 @@ namespace Exegesis.Fx
             {
                 if (s.MotionTime != null)
                     yield return (s.MotionTime, UnityEngine.AnimatorControllerParameterType.Float, $"state '{s.Name}' motion time");
+                if (s.Motion != null)
+                    foreach (var r in MotionReferences(s.Motion, $"state '{s.Name}'"))
+                        yield return r;
                 if (s.Driver != null)
                     foreach (var d in s.Driver.Drives)
                         yield return (d.Param, null, $"state '{s.Name}' driver");
@@ -91,6 +105,21 @@ namespace Exegesis.Fx
             foreach (var t in layer.Transitions)
                 foreach (var c in t.Conditions)
                     yield return (c.Param, ToUnity(c.Kind), $"transition {t.From} -> {t.To ?? "Exit"}");
+        }
+
+        /// <summary>Every float a generated motion reads or writes, at any depth.</summary>
+        private static IEnumerable<(string Param, UnityEngine.AnimatorControllerParameterType? Type, string Use)>
+            MotionReferences(GeneratedMotion motion, string where)
+        {
+            const UnityEngine.AnimatorControllerParameterType f = UnityEngine.AnimatorControllerParameterType.Float;
+            switch (motion)
+            {
+                case Blend1D b:
+                    yield return (b.Param, f, $"{where} blend tree '{b.Name}'");
+                    foreach (var c in b.Children)
+                        foreach (var r in MotionReferences(c.Clip, where)) yield return r;
+                    break;
+            }
         }
 
         private static UnityEngine.AnimatorControllerParameterType ToUnity(ParamKind kind) =>

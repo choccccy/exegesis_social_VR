@@ -153,6 +153,7 @@ put a method in `CommonLayers` and call it from each avatar file.
 | `new LayerSpec(name)` | A layer. Names must be unique and must not start `slot_` or `rcs_` (those prefixes belong to the two tools). |
 | `.WithWeight(w)` | Layer weight. Default 1. |
 | `.State(name, clip, speed: 1, mirror: false, motionTime: null)` | A state playing `clip` (a path; use `Clips.*`). `motionTime: "param"` makes a float parameter drive the clip's normalized time, turning the clip into a lookup table. States are created in this order. |
+| `.State(name, generatedMotion)` | A state playing a motion the builder makes as a controller sub-asset, with no `.anim` on disk: a `ConstantClip` (constant material values) or a `Blend1D` (a 1D blend tree over a float parameter, one `ConstantClip` per threshold). Use it when an authored clip would only ever hold one constant. Names must be unique in the controller. |
 | `.Drives(localOnly, Drive.Set(p, v), Drive.Add(p, v))` | Gives the **last added state** a VRChat parameter driver, which runs once on entering the state. `localOnly` runs it for the wearer only. |
 | `.Go(from, to, seconds, conditions…)` | A transition. All conditions must hold (AND). Several `Go`s from one state are checked **in the order written**; the first that passes wins. |
 | `.Exit(from, seconds, conditions…)` | A transition to Exit, which re-enters at the default state. |
@@ -171,6 +172,13 @@ Shapes (`Exegesis.Fx.Shapes`):
   two states on one bool, one transition each way. `S(name, clip, speed:, mirror:, motionTime:)`
   describes a state. `trueFirst` and `startTrue` only fix state order and the default state; the
   existing layers aren't consistent about either.
+- **`FloatToMaterial(layer, param, rendererPath, property, min, max)`:** copies a float parameter
+  onto a material property, linearly and clamped, with one state holding a generated 1D tree.
+  ncho's `eyes_led_*` layers use it. It is one layer per parameter on purpose: one Direct tree
+  for all of them would depend on a weight parameter arriving as 1, which is how the RCS publish
+  layers were once dead in game (`RcsAnimatorSetup.BuildPublishLayers`).
+- **`BoolToMaterial(layer, param, rendererPath, property)`:** the same for a bool, as 0 / 1. Bools
+  can't drive a blend tree, so it's a `Toggle` between two generated constant clips.
 
 There is **no Write Defaults option**; every state is Write Defaults off. See the gotchas below.
 
@@ -259,10 +267,14 @@ Don't branch on the avatar's name inside `CommonLayers`.
 ### Move or remove a layer
 
 - **To move a layer,** move its `yield return` line.
-- **To remove a layer,** delete its line.
+- **To remove a layer,** delete its line **and** add its name to the avatar's `RetiredLayers`
+  (the last argument of its `AvatarDefinition`; see `NchoAvatar`, which retired `blink`).
+  Without that, the build refuses: an undeclared layer in the controller looks exactly like one
+  added in the Animator window, and building would delete it. It's the layer counterpart of
+  `CommonParameters.Retired`, kept per avatar because a name can be retired on one avatar and
+  live on another.
 
-Either way, run the loop. The builder deletes a layer that's no longer declared without
-complaint, because it's rebuilding from empty and nothing declares it.
+Either way, run the loop.
 
 ### Remove a parameter
 
@@ -332,7 +344,8 @@ problem; the menu dialog lists which avatars weren't built.
 
 | Message contains | Meaning | Fix |
 |---|---|---|
-| `layer 'X' is in the controller but no code declares it` | Someone added a layer in the Animator window, or a layer was renamed in code. | Write it as a `LayerSpec` (port it), or discard it with `git checkout` on the controller. |
+| `layer 'X' is in the controller but no code declares it` | Someone added a layer in the Animator window, a layer was renamed in code, or one was removed from code without retiring it. | Write it as a `LayerSpec` (port it), discard it with `git checkout` on the controller, or add it to the avatar's `RetiredLayers` if removing it was the point. |
+| `layer 'X' is declared, but …'s RetiredLayers says it was removed` | A retired layer name came back. | Pick a new name, or remove it from `RetiredLayers` deliberately. |
 | `parameter 'X' is in the controller but no code declares it` | Same, for a parameter. | Declare it, or add it to `CommonParameters.Retired` to delete it. |
 | `uses 'X', which the avatar does not declare` | A layer references a parameter missing from `Parameters()`. Often a typo. | Fix the name, or declare it. |
 | `uses 'X' as Int, but it is declared Bool` (or similar) | Wrong condition helper, or wrong declaration. | `If`/`IfNot` are for bools, `IntEq`… for ints, `Gt`/`Lt` for floats. |
