@@ -20,6 +20,8 @@ Project documentation for the exegesis ncho VRChat avatar (Unity 6000.0.67f1, Bi
   the Poiyomi tile census, the preset layer, and how the RCS visibility gates read it.
 - **[ncho-eyes.md](ncho-eyes.md)** — ncho's LED-chevron eyes: the rotated UV layout, the
   baked LED map, the prototype shader and its debug/calibration controls.
+- **[ps1-color.md](ps1-color.md)**: the *PS1 Color Depth* Poiyomi module: 15-bit color
+  with the PS1's 4×4 ordered dither, the hook it uses, and how emission/HDR keeps its brightness.
 - **[animator-generation.md](animator-generation.md)** — the two generator tools, the animator
   invariants they encode, and what a migration to Animator As Code would have to preserve.
 - **[blender-addons.md](blender-addons.md)**: the Blender add-ons used on the `.blend`

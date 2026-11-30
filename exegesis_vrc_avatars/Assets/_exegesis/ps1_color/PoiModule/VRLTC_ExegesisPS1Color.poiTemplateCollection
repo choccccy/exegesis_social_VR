@@ -1,0 +1,186 @@
+#T#PS1ColorProperties
+//ifex _PS1ColorEnable==0
+[HideInInspector] m_start_ps1Color (" PS1 Color Depth v0.4.7--{reference_property:_PS1ColorEnable}", Float) = 0
+[HideInInspector][ThryToggle(POI_EXEGESIS_PS1_COLOR)] _PS1ColorEnable ("Enable", Float) = 0
+[Helpbox(1)] _PS1ColorHelpIntro ("Reduces the final color to a PS1-style limited color depth with the PS1's 4x4 ordered dither. The default 63 levels per channel is 6-bit (64 values); 31 is the PS1's exact 5-bit (15-bit color). Fewer color steps, not darker: the average brightness is unchanged, and emission brighter than 1 keeps its brightness. Base pass only, so realtime pixel lights add on top unreduced. Full write-up: docs/ps1-color.md.", Int) = 0
+_PS1ColorLevels ("Levels Per Channel--{tooltip:''63 (default) = 6-bit (64 values per channel). 31 = PS1 5-bit (32 values per channel). Lower = harsher banding.''}", Range(1, 255)) = 63
+_PS1ColorDither ("Dither Strength--{tooltip:''1 = the PS1 dither amplitude. 0 = plain banding.''}", Range(0, 1)) = 1
+[Helpbox(1)] _PS1ColorHelpDitherAnchor ("Dither Anchor: Surface locks the dither pattern to the main texture's texels, so it stays put on the avatar when your head turns and both VR eyes see it in the same place. It fades out where texels get smaller than about two screen pixels, so it doesn't shimmer at a distance. Screen is the PS1's own screen-space pattern, which slides over the avatar as the camera moves.", Int) = 0
+[ThryWideEnum(Screen, 0, Surface, 1)] _PS1ColorDitherAnchor ("Dither Anchor", Int) = 1
+_PS1ColorDitherCellsPerTexel ("Dither Cells Per Texel--{condition_showS:(_PS1ColorDitherAnchor==1),tooltip:''Dither cells across one main-texture texel (UV and tiling as the main texture). 1 = one cell per texel; 2 = finer, so each texel gets a 2x2 patch of the pattern.''}", Range(0.25, 8)) = 1
+[Helpbox(1)] _PS1ColorHelpDitherSize ("Dither Size (Screen anchor only): View Angle keeps each dither cell the same apparent size on every screen and headset (resolution and field of view are both accounted for). Screen Pixels is a fixed pixel count, which looks smaller the higher the resolution.", Int) = 0
+[ThryWideEnum(Screen Pixels, 0, View Angle, 1)] _PS1ColorDitherSizeMode ("Dither Size Mode--{condition_showS:(_PS1ColorDitherAnchor==0)}", Int) = 1
+_PS1ColorDitherAngle ("Dither Size (arcminutes)--{condition_showS:(_PS1ColorDitherAnchor==0 && _PS1ColorDitherSizeMode==1),tooltip:''Apparent size of one dither cell, in 1/60ths of a degree. A PS1 pixel on a TV across the room was about 3; 6 to 12 reads clearly in VR; the default is 20.''}", Range(1, 30)) = 20
+[IntRange] _PS1ColorDitherScale ("Dither Size (pixels)--{condition_showS:(_PS1ColorDitherAnchor==0 && _PS1ColorDitherSizeMode==0),tooltip:''Screen pixels per dither cell. Depends on the display: the same value looks smaller at higher resolution.''}", Range(1, 12)) = 4
+[Helpbox(1)] _PS1ColorHelpSnapLighting ("Snap Lighting To Cells: lights each dither cell as one block (position, normals and the main light's shadow are taken at the cell's center), so shading and shadow edges step with the cells instead of cutting through them. Base pass only.", Int) = 0
+[ToggleUI] _PS1ColorSnapLighting ("Snap Lighting To Cells--{tooltip:''On: shading and casted shadows step with the dither cells. Off: lighting is smooth per pixel and only the final color is reduced.''}", Float) = 1
+[ToggleUI] _PS1ColorIncludeEmission ("Include Emission--{tooltip:''On: emission (LED eyes, glow) is reduced together with the lit surface. Off: emission is added afterwards, smooth.''}", Float) = 1
+[HideInInspector] m_end_ps1Color ("", Float) = 0
+//endex
+
+#T#PS1ColorKeywords
+//ifex _PS1ColorEnable==0
+#pragma shader_feature_local POI_EXEGESIS_PS1_COLOR
+//endex
+
+#T#PS1ColorVariablesExposed
+//ifex _PS1ColorEnable==0
+#ifdef POI_EXEGESIS_PS1_COLOR
+	// One declaration per line: the locker rewrites non-animated properties line by line.
+	float _PS1ColorLevels;
+	float _PS1ColorDither;
+	float _PS1ColorDitherScale;
+	float _PS1ColorDitherSizeMode;
+	float _PS1ColorDitherAngle;
+	float _PS1ColorDitherAnchor;
+	float _PS1ColorDitherCellsPerTexel;
+	float _PS1ColorIncludeEmission;
+	float _PS1ColorSnapLighting;
+#endif
+//endex
+
+#T#PS1ColorFunctions
+//ifex _PS1ColorEnable==0
+#ifdef POI_EXEGESIS_PS1_COLOR
+#include "Assets/_exegesis/ps1_color/ps1_color_core.cginc"
+#endif
+//endex
+
+#T#PS1ColorComposite
+//ifex _PS1ColorEnable==0
+#ifdef POI_EXEGESIS_PS1_COLOR
+	{
+		// Runs after lighting, post-processing and alpha clip, just before Poi adds emission and
+		// fog. Folding the emission in here (and zeroing it) reduces both together.
+		uint2 ps1Px;
+		float ps1Dither = _PS1ColorDither;
+		// Surface: cells locked to the main texture's texels (same UV channel and tiling), so the
+		// pattern moves with the avatar and matches in both eyes. The fade takes derivatives, so
+		// it is computed outside the branch; a locked material drops whichever side it doesn't use.
+		float2 ps1TexSize = _MainTex_TexelSize.z > 1 ? _MainTex_TexelSize.zw : float2(256, 256);
+		float2 ps1Coord = poiUV(poiMesh.uv[_MainTexUV], _MainTex_ST) * ps1TexSize * _PS1ColorDitherCellsPerTexel;
+		float ps1Fade = PS1SurfaceDitherFade(ps1Coord);
+		if (_PS1ColorDitherAnchor >= 0.5)
+		{
+			ps1Px = PS1SurfaceDitherCell(ps1Coord);
+			ps1Dither *= ps1Fade;
+		}
+		else
+		{
+			// Screen: cell size in pixels (View Angle or fixed; see PS1ScreenCellPixels).
+			float ps1Cell = PS1ScreenCellPixels(_PS1ColorDitherSizeMode, _PS1ColorDitherScale, _PS1ColorDitherAngle);
+			ps1Px = (uint2)floor(poiCam.posScreenPixels / ps1Cell);
+		}
+		if (_PS1ColorIncludeEmission >= 0.5)
+		{
+			poiFragData.finalColor = PS1Quantize(poiFragData.finalColor + poiSurfaceEmission, ps1Px, _PS1ColorLevels, ps1Dither);
+			poiSurfaceEmission = 0;
+		}
+		else
+		{
+			poiFragData.finalColor = PS1Quantize(poiFragData.finalColor, ps1Px, _PS1ColorLevels, ps1Dither);
+		}
+	}
+#endif
+//endex
+
+#T#PS1ColorSnap
+//ifex _PS1ColorEnable==0
+#ifdef POI_EXEGESIS_PS1_COLOR
+//ifex _PS1ColorSnapLighting==0 && isNotAnimated(_PS1ColorSnapLighting)
+	{
+		// FRAGMENT_BASE_INIT, Queue 10: after Poi's fragment data (Queue 0) has filled poiMesh and
+		// poiCam, before its light data (Queue 20) reads them. Moves each pixel's lighting inputs
+		// to the center of its dither cell, so the whole cell is lit (and shadowed) as one.
+		// Derivatives are taken unconditionally (uniform control flow); the toggle scales the offset.
+		float2 ps1SnapTexSize = _MainTex_TexelSize.z > 1 ? _MainTex_TexelSize.zw : float2(256, 256);
+		float2 ps1SnapCoord = poiUV(poiMesh.uv[_MainTexUV], _MainTex_ST) * ps1SnapTexSize * _PS1ColorDitherCellsPerTexel;
+		float2 ps1DsSurface = PS1SnapOffsetSurface(ps1SnapCoord) * PS1SurfaceDitherFade(ps1SnapCoord);
+		float2 ps1DsScreen = PS1SnapOffsetScreen(poiCam.posScreenPixels, PS1ScreenCellPixels(_PS1ColorDitherSizeMode, _PS1ColorDitherScale, _PS1ColorDitherAngle));
+		float2 ps1Ds = (_PS1ColorDitherAnchor >= 0.5 ? ps1DsSurface : ps1DsScreen) * (_PS1ColorSnapLighting >= 0.5 ? 1.0 : 0.0);
+
+		// Derivatives up front (uniform control flow); everything below just scales them by ds.
+		float3 ps1PosDx = ddx(i.worldPos.xyz);
+		float3 ps1PosDy = ddy(i.worldPos.xyz);
+		float3 ps1NDx = ddx(poiMesh.normals[0]);
+		float3 ps1NDy = ddy(poiMesh.normals[0]);
+		#if defined(SHADOWS_SCREEN)
+			float4 ps1ScDx = ddx(i._ShadowCoord);
+			float4 ps1ScDy = ddy(i._ShadowCoord);
+			float ps1WSlope = abs(ps1ScDx.w) + abs(ps1ScDy.w);
+		#endif
+
+		// Is the cell center still on this surface? Near a silhouette it can be past the edge, where
+		// the extrapolated position and normal describe nothing real (the normal tilts away from the
+		// camera, so shading and specular go wrong at the edge). Such a pixel doesn't snap at all and
+		// keeps its own lighting.
+		// - Facing: the extrapolated normal must face the camera the same way this pixel's does.
+		// - Depth (when the depth texture exists, i.e. with screen-space shadows): the depth texture
+		//   at the cell center must be this surface (w = eye depth; tolerance in PS1DepthMatches,
+		//   tight enough to tell apart separate meshes a few millimeters apart).
+		{
+			float3 ps1CPos = i.worldPos.xyz + ps1PosDx * ps1Ds.x + ps1PosDy * ps1Ds.y;
+			float3 ps1CN = poiMesh.normals[0] + ps1NDx * ps1Ds.x + ps1NDy * ps1Ds.y;
+			float3 ps1CView = IsOrthographicCamera() ? poiCam.viewDir : getCameraPosition() - ps1CPos;
+			bool ps1OnSurface = dot(ps1CN, ps1CView) * dot(poiMesh.normals[0], poiCam.viewDir) > 0;
+			#if defined(SHADOWS_SCREEN) && !defined(UNITY_NO_SCREENSPACE_SHADOWS)
+				#define PS1_SCENE_EYE_DEPTH(sc) LinearEyeDepth(_CameraDepthTexture.SampleLevel(sampler_point_clamp, STEREO_UV((sc).xy / max((sc).w, 1e-5)), 0))
+				float4 ps1CSc = PS1SnapToTexelCenter(i._ShadowCoord + ps1ScDx * ps1Ds.x + ps1ScDy * ps1Ds.y, _ScreenParams.xy);
+				if (!IsOrthographicCamera() && dot(ps1Ds, ps1Ds) > 0 && !PS1DepthMatches(PS1_SCENE_EYE_DEPTH(ps1CSc), ps1CSc.w, ps1WSlope, length(ps1Ds)))
+					ps1OnSurface = false;
+			#endif
+			if (!ps1OnSurface)
+				ps1Ds = 0;
+		}
+
+		float3 ps1Pos = i.worldPos.xyz + ps1PosDx * ps1Ds.x + ps1PosDy * ps1Ds.y;
+		float3 ps1N0 = normalize(poiMesh.normals[0] + ps1NDx * ps1Ds.x + ps1NDy * ps1Ds.y);
+		#if defined(SHADOWS_SCREEN)
+			float4 ps1ShadowCoord = i._ShadowCoord + ps1ScDx * ps1Ds.x + ps1ScDy * ps1Ds.y;
+			#if !defined(UNITY_NO_SCREENSPACE_SHADOWS)
+				// A moved lookup reads exactly the texel the depth check tested (see PS1SnapToTexelCenter).
+				if (dot(ps1Ds, ps1Ds) > 0)
+					ps1ShadowCoord = PS1SnapToTexelCenter(ps1ShadowCoord, _ScreenParams.xy);
+			#endif
+			#if !defined(UNITY_NO_SCREENSPACE_SHADOWS)
+				// MSAA: an edge pixel that this surface only partly covers is still shaded once, at the
+				// pixel center, which can belong to the surface behind or in front. The screen-space
+				// shadow there is that surface's, so the edge samples would get its shadow (a dotted
+				// lit or dark line along silhouettes). If this pixel's own lookup fails the depth
+				// check, the first neighbor pixel that passes is used instead. (A snapped lookup has
+				// already passed it above.) Orthographic depth isn't eye depth, so it is left alone.
+				if (!IsOrthographicCamera() && dot(ps1Ds, ps1Ds) == 0 && !PS1DepthMatches(PS1_SCENE_EYE_DEPTH(ps1ShadowCoord), ps1ShadowCoord.w, ps1WSlope, 0))
+				{
+					bool ps1Found = false;
+					[unroll] for (int ps1K = 0; ps1K < 8; ps1K++)
+					{
+						float4 ps1Sc = PS1SnapToTexelCenter(i._ShadowCoord + ps1ScDx * PS1_NEIGHBORS[ps1K].x + ps1ScDy * PS1_NEIGHBORS[ps1K].y, _ScreenParams.xy);
+						if (!ps1Found && PS1DepthMatches(PS1_SCENE_EYE_DEPTH(ps1Sc), ps1Sc.w, ps1WSlope, length(PS1_NEIGHBORS[ps1K])))
+						{
+							ps1ShadowCoord = ps1Sc;
+							ps1Found = true;
+						}
+					}
+				}
+				#undef PS1_SCENE_EYE_DEPTH
+			#endif
+		#endif
+		// The normal-mapped normal is not smooth across texels, so it is not extrapolated: it is
+		// carried along with the geometric normal's change instead.
+		poiMesh.normals[1] = normalize(poiMesh.normals[1] + (ps1N0 - poiMesh.normals[0]));
+		poiMesh.normals[0] = ps1N0;
+		poiMesh.worldPos = ps1Pos;
+		i.worldPos.xyz = ps1Pos;
+		#if defined(SHADOWS_SCREEN)
+			i._ShadowCoord = ps1ShadowCoord;
+		#endif
+		// View directions follow the moved position (Poi's own formulas).
+		if (!IsOrthographicCamera())
+		{
+			poiCam.eyeViewDir = normalize(getCameraPosition(false) - ps1Pos);
+			poiCam.viewDir = normalize(getCameraPosition() - ps1Pos);
+		}
+	}
+//endex
+#endif
+//endex

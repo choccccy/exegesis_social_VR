@@ -104,6 +104,25 @@ namespace Exegesis.HudShader.Tests
                     { "_ScanRange", 1f }, { "_ScanContours", 1f }, // no sweep (time-based, non-deterministic)
                 },
             },
+
+            // Text log states draw GoldenImage/hud_text_test.tiny5 (HudRenderHarness.AssignTestText).
+            // Blob 1 pre-rolls blob 0; half way it is mid-line, with the cursor showing.
+            new State
+            {
+                Name = "text_half",
+                Overrides = new Dictionary<string, float>
+                {
+                    { "_TextEnabled", 1f }, { "_TextBlob", 1f }, { "_TextReveal", 0.5f },
+                },
+            },
+            new State
+            {
+                Name = "text_full",
+                Overrides = new Dictionary<string, float>
+                {
+                    { "_TextEnabled", 1f }, { "_TextBlob", 1f }, { "_TextReveal", 1f },
+                },
+            },
         };
     }
 }

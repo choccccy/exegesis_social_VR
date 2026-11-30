@@ -21,5 +21,7 @@
             "matchType": 0,
             "versionOverride": ""
         }
-    ]
+    ],
+    "installRoot": "Assets/_PoiyomiShaders",
+    "shaderFolder": "11.0"
 }

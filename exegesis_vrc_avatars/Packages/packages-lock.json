@@ -486,15 +486,6 @@
       "source": "embedded",
       "dependencies": {}
     },
-    "net.bluwizard.source": {
-      "version": "file:net.bluwizard.source",
-      "depth": 0,
-      "source": "embedded",
-      "dependencies": {
-        "com.unity.postprocessing": "3.4.0",
-        "com.unity.textmeshpro": "3.0.9"
-      }
-    },
     "net.bluwizard.utilities": {
       "version": "file:net.bluwizard.utilities",
       "depth": 0,

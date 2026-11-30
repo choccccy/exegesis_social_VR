@@ -3,7 +3,8 @@
     "rootNamespace": "Exegesis.Callout.Tests",
     "references": [
         "UnityEngine.TestRunner",
-        "UnityEditor.TestRunner"
+        "UnityEditor.TestRunner",
+        "Exegesis.Text.Editor"
     ],
     "includePlatforms": [
         "Editor"

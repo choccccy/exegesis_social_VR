@@ -2951,6 +2951,8 @@ Material:
     - _NchoEyeDbgY: 0
     - _NchoEyeGazeXDeadzone: 0.25
     - _NchoEyeGazeXEnable: 1
+    - _NchoEyeGazeXMaxPeel: 2
+    - _NchoEyeGazeXRange: 0.8
     - _NchoEyeGazeYDeadzoneDown: 0.4
     - _NchoEyeGazeYDeadzoneUp: 0.25
     - _NchoEyeGazeYFullAtDown: 0.75
@@ -2963,6 +2965,8 @@ Material:
     - _NchoEyeHelpDbgLink: 0
     - _NchoEyeHelpDbgOverride: 0
     - _NchoEyeHelpGazeX: 0
+    - _NchoEyeHelpGazeXPeel: 0
+    - _NchoEyeHelpGazeXRange: 0
     - _NchoEyeHelpGazeYDeadzone: 0
     - _NchoEyeHelpGazeYFull: 0
     - _NchoEyeHelpGazeYKeep: 0
@@ -2971,7 +2975,9 @@ Material:
     - _NchoEyeHelpIntro: 0
     - _NchoEyeHelpLidClosed: 0
     - _NchoEyeHelpLidOpen: 0
+    - _NchoEyeHelpLidWiden: 0
     - _NchoEyeHelpShadow: 0
+    - _NchoEyeHelpShadowWiden: 0
     - _NchoEyeHelpSquintFull: 0
     - _NchoEyeHelpSquintMax: 0
     - _NchoEyeHelpSquintOn: 0
@@ -2982,10 +2988,14 @@ Material:
     - _NchoEyeLidOpenAt: 0.5
     - _NchoEyeLidR: 1
     - _NchoEyeLidStep: 0.1
+    - _NchoEyeLidWidenFull: 1
+    - _NchoEyeLidWidenStart: 0.75
     - _NchoEyeShadow: 0
     - _NchoEyeShadowLevel: 0.094
     - _NchoEyeShadowLowerTexels: 2
+    - _NchoEyeShadowLowerWiden: 2
     - _NchoEyeShadowUpperTexels: 8
+    - _NchoEyeShadowUpperWiden: 4
     - _NchoEyeSquintFull: 0.4
     - _NchoEyeSquintL: 0
     - _NchoEyeSquintMax: 0.867
@@ -3154,6 +3164,20 @@ Material:
     - _PPPosterization: 0
     - _PPPosterizationAmount: 4
     - _PPSaturation: 1
+    - _PS1ColorDither: 1
+    - _PS1ColorDitherAnchor: 1
+    - _PS1ColorDitherAngle: 20
+    - _PS1ColorDitherCellsPerTexel: 1
+    - _PS1ColorDitherScale: 4
+    - _PS1ColorDitherSizeMode: 1
+    - _PS1ColorEnable: 0
+    - _PS1ColorHelpDitherAnchor: 0
+    - _PS1ColorHelpDitherSize: 0
+    - _PS1ColorHelpIntro: 0
+    - _PS1ColorHelpSnapLighting: 0
+    - _PS1ColorIncludeEmission: 1
+    - _PS1ColorLevels: 63
+    - _PS1ColorSnapLighting: 1
     - _PS1PerspectiveCorrectionFactor: 1
     - _PS1VertexRounding: 0.005
     - _PS1VertexRoundingSpace: 0
@@ -4314,6 +4338,7 @@ Material:
     - m_end_poiContactShadows: 0
     - m_end_poiSSAO: 0
     - m_end_postprocess: 0
+    - m_end_ps1Color: 0
     - m_end_ps1Module: 0
     - m_end_reflectionRim: 0
     - m_end_rim1LightOptions: 0
@@ -4462,6 +4487,7 @@ Material:
     - m_start_poiContactShadows: 0
     - m_start_poiSSAO: 0
     - m_start_postprocess: 0
+    - m_start_ps1Color: 0
     - m_start_ps1Module: 0
     - m_start_reflectionRim: 0
     - m_start_rim2LightOptions: 0

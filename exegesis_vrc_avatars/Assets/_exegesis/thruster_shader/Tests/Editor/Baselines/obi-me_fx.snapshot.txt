@@ -60,7 +60,7 @@ controller
     [57] "tail_wagging" type=Bool default=True
     [58] "screwdriver_holster" type=Bool default=False
     [59] "tail_state" type=Int default=0
-    [60] "eyeshadow" type=Bool default=False
+    [60] "eyeshadow" type=Bool default=True
     [61] "ab_wire_Stretch" type=Float default=0.000000
     [62] "hard-case_mounts" type=Bool default=True
     [63] "arm_hard-cases" type=Bool default=False
@@ -70,7 +70,7 @@ controller
     [67] "lower_body" type=Bool default=False
     [68] "cage" type=Bool default=False
     [69] "bells" type=Bool default=False
-    [70] "back_slot" type=Int default=1
+    [70] "back_slot" type=Int default=0
     [71] "thigh_slot" type=Int default=1
     [72] "loadout" type=Int default=0
     [73] "RCS_One" type=Float default=1.000000

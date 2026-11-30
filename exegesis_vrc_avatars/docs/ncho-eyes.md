@@ -20,11 +20,11 @@ the base pass fragment.
 
 | Input | Effect |
 |---|---|
-| `v2/EyeX` (combined) | Within ±*Gaze X Deadzone* (0.55) of centre, **both** chevrons on each side are lit. Looking past it to ncho's **own left** (X < −deadzone) leaves the left side only its **rear** chevron and the right side only its **front**. Looking right mirrors this. The sign follows VRCFT (−X = looking left) and was confirmed in game. |
+| `v2/EyeX` (combined) | Each side has 4 **depth rows** (every chevron is 2 texels thick): rear chevron back/front half, front chevron back/front half. Within ±*Gaze X Deadzone* (0.55) all 4 are lit. Past it, looking to ncho's **own left** peels the left side from the **front** and the right side from the **rear**, one row per step, up to *Gaze X Max Peel* (2, i.e. one whole chevron) at *Gaze X Range* (0.8). Looking right mirrors this. The sign follows VRCFT (−X = looking left) and was confirmed in game.<br>Max Peel 2, looking toward a side: `####` → `###.` → `##..` (rear → front). |
 | Config ▸ **Gaze X** (menu) | Off: gaze X is ignored and **both** chevrons on each side stay lit, as the old eyes were. Everything else still works. Saved and synced; defaults on. |
 | `v2/EyeY` (combined) | Slides the lit window, eyeshadow included, along the strip **one texel column at a time**, up to *Gaze Y Max Shift* (8). Nothing moves within *Gaze Y Deadzone: Up / Down* (0.25 / 0.4); from there the shift ramps up to the full shift at *Gaze Y Range: Up* (0.375) looking up and *Down* (0.75) looking down, since trackers rarely report the two directions symmetrically. Columns slid in from past the end are dark, but the shift never pushes the lit window so far that fewer than *Gaze Y Keep Visible* (4) of its columns stay on the strip, so a squint stays visible. |
-| `v2/EyeLidLeft/Right`, `v2/EyeSquintLeft/Right` | Per-eye blink through the authored frames; see below. |
-| `EyeTrackingActive` | An explicit false gives **neutral static**: open, no shift, gaze centred. Defaults true; see [FX and parameters](#fx-and-parameters). |
+| `v2/EyeLidLeft/Right`, `v2/EyeSquintLeft/Right` | Per-eye blink through the authored frames; see below. Above 0.75 VRCFT reports **widen**: from *Lid Widen Start* (0.75) to *Full* (1.0) the eyeshadow winds back, a texel at a time, the top band by *Upper Widen Retract* (4: 8 → 4 texels) and the bottom by *Lower Widen Retract* (2: 2 → 0), each toward its own end. |
+| `EyeTrackingActive` | An explicit false gives **neutral static**: relaxed open (lid 0.75, not widened), no shift, gaze centred. Defaults true; see [FX and parameters](#fx-and-parameters). |
 | Eyeshadow (menu) | On/off. On dims the **top** *Eyeshadow Upper Height* (8) and **bottom** *Lower Height* (2) texels of every chevron to *Eyeshadow Level* (0.094 = 24/255, the old eyeshadow mask exactly). Both move with gaze Y (but not with *Keep Visible*'s clamp, so they don't jump while a squint opens), and the blink closes over them. They are shader settings, not a texture: `ncho_eyeshadow_glow_mask.png` is now only used by lemaitre and obi-me. |
 
 **No smoothing.** The Beyond 2e + Baballonia + VRCFT data is jittery, and neither app offers
@@ -56,8 +56,10 @@ decides which frame to show:
   blink while squinting. The one piece of state the eyes do need, holding the gaze through a
   blink, lives in the FX (see [Layers](#fx-and-parameters)).
 
-> Neutral lights all four chevrons, like the old open frame; only a look past the deadzone turns
-> two off. (Before 0.6.0 neutral lit only the front two.) The module still defaults off
+> Neutral lights all four chevrons, like the old open frame; only a look past the deadzone starts
+> peeling rows. (Before 0.6.0 neutral lit only the front two.) The neutral lid is **0.75**, VRCFT's
+> relaxed open, everywhere: the not-tracking fallback, the input defaults and the FX parameter
+> defaults. At 1.0 the eyes would read as widened, with the eyeshadow wound back. The module still defaults off
 > (rcs-thrusters.md ▸ Footguns ▸ 1).
 
 ## Calibration
@@ -70,18 +72,22 @@ change, re-lock; no FX rebuild is needed.
 |---|---|---|---|
 | **Swap Sides** | off | Which texture half is ncho's left. Off = the texture-left half is ncho's **right** (correct for ncho). | Only if the prototype's *Chevron* debug view shows red on ncho's right. |
 | **Flip Up Direction** (per texture half) | left half off, right half on | Which end of each chevron is the top of the face. | If gaze Y moves that side the wrong way, or its blink closes upward. |
-| **Gaze X Deadzone** | 0.55 | Half-width of the neutral band (0–1 of VRCFT's full look). Inside it both chevrons are lit; past it the side looked toward keeps only its rear chevron and the other side only its front. | **Up** if the eyes leave neutral too easily; **down** if they never do. |
+| **Gaze X Deadzone** | 0.55 | Half-width of the neutral band (0–1 of VRCFT's full look). Inside it all 4 rows of each side are lit; just past it the first row peels. | **Up** if the eyes leave neutral too easily; **down** if they never do. |
+| **Gaze X Range** | 0.8 | The gaze X at which the last row peels; the steps between are spread evenly from the deadzone. | **Down** for more sensitivity. |
+| **Gaze X Max Peel** | 2 | Rows a side loses at the extreme: 1 = only the outermost row, 2 = one whole chevron (the pre-0.12 extreme), 3 = down to a single row. | To taste. |
 | **Gaze Y Max Shift** | 8 | Texel columns the window and eyeshadow slide at a full look up or down. 0 disables gaze Y. | **Down** if gaze Y is too dramatic. |
 | **Gaze Y Range: Up / Down** | 0.375 / 0.75 | How far you have to look up, or down, to reach the full shift. | **Down** for more sensitivity in that direction, **up** for less (e.g. raise *Down* if looking down moves the eyes too much). |
 | **Gaze Y Deadzone: Up / Down** | 0.25 / 0.4 | Gaze Y within this much of centre, looking up or looking down, doesn't shift at all; the shift ramps from here to the *Range* values. Separate because trackers rarely report the two directions the same (one Beyond 2e setup reads about −0.7 to +0.4). | **Up** if the eyes twitch when looking roughly straight ahead in that direction. |
 | **Gaze Y Keep Visible** | 4 | Gaze Y never leaves fewer than this many of the lit window's columns on the strip (or the whole window, if it's narrower). Keeps a squint visible; the open eye can still slide well off. | **Up** to keep more of the eye on the strip at the extremes. |
 | **Lid Open At** | 0.5 | At and above this lid value the eye is fully open. | **Up** if blinks start too late. |
 | **Lid Closed At** | 0.1 | Below this the eye is fully shut; frames between it and *Open At* are spread evenly. | **Up** if the eye never fully shuts. |
+| **Lid Widen Start / Full** | 0.75 / 1.0 | The lid range VRCFT reports as widen. The eyeshadow winds back across it. | Lower *Full* if your tracker never reaches 1. |
 | **Squint On** | 0.35 | Squint below this does nothing. | **Up** if the eye half-closes when you're not squinting. |
 | **Squint Full** | 0.6 | The squint value that reaches *Squint Max*. | **Down** if your tracker's squint never gets this high (check it in VRChat's OSC debug). |
 | **Squint Max** | 0.867 | How far a full squint closes the eye, as a fraction of the way to shut, rounded to the nearest frame. 0.867 is the old four-pixels-on frame. | To taste. |
 | **Eyeshadow Level** | 0.094 | How bright the eyeshadow bands are (0.094 = 24/255, the old eyeshadow mask). 1 = no dimming. | To taste. |
 | **Eyeshadow Upper / Lower Height** | 8 / 2 | With Eyeshadow on, how many texels (counted vertically on the face) at the top and bottom of each chevron dim to *Level*. The upper default matches the old mask. 0 turns a band off. | To taste. |
+| **Eyeshadow Upper / Lower Widen Retract** | 4 / 2 | Texels each band winds back by at full widen, one at a time, each toward its own end. Lower 2 = the bottom band vanishes. | To taste. |
 | **Write To Global Mask** | 2R, Replace | The global mask channel the module writes. Emission 0 must read the same one. | Only if 2R is ever needed for something else. |
 
 The prototype shader has the same settings and defaults.
@@ -101,6 +107,9 @@ vertically:
   per **texture half**, not per ncho side, so toggling *Swap Sides* never flips gaze Y.
 - Each LED is **2 texels wide × 1 tall**, even-aligned. There are 144 LED texels, 36 per chevron,
   in 18 texel columns per chevron. The eyes animate per **texel** column, not per LED.
+- **Every chevron is 2 texels thick:** each texel column holds exactly 2 vertically adjacent
+  texels. The lower one in the texture is the face-forward **half**. Gaze X peels these halves,
+  so each side has 4 depth rows. The baker refuses a column that isn't exactly 2 adjacent texels.
 - **The blink is a 1-D profile along the strip.** A texel's off frame depends only on its
   texel column within its chevron, never its row. Gaze Y relies on this, and the baker refuses
   to bake if it ever stops being true. (The eyeshadow bands are counted in the same columns.)
@@ -140,7 +149,7 @@ every LED texel is non-zero in all channels.
 
 | Ch | Value |
 |---|---|
-| R | chevron + 1: 1 texture-left rear, 2 texture-left front, 3 texture-right rear, 4 texture-right front |
+| R | chevron × 2 + half + 1 (1–8). Chevron: 0 texture-left rear, 1 texture-left front, 2 texture-right rear, 3 texture-right front. Half: 1 = the lower (face-forward) texel of its column. |
 | G | off frame: first blink frame (1 … N−1) at which the LED is dark |
 | B | texel-column index from the chevron's texture-left end, + 1 |
 | A | texel-column index from the chevron's texture-right end, + 1 |
@@ -172,7 +181,8 @@ Material sections:
 - **Debug inputs**: *Use Debug Inputs* overrides all of the above with inspector sliders. Use it
   to test any combination without the HMD.
 - **Debug View** (prototype only):
-  - **Chevron**: red = ncho-left, blue = ncho-right, bright = front.
+  - **Chevron**: red = ncho-left, blue = ncho-right, four brightness steps from the rear
+    chevron's back half (dimmest) to the front chevron's front half (brightest).
   - **Blink Off Frame**.
   - **Face Vertical**: green = up.
   - **Emission Level**.
@@ -191,7 +201,7 @@ ncho's left, front. Then use *Face Vertical*: green should be at the top on both
 - `VRLM_ExegesisNchoEyes.asset`: the module (Id `Exegesis_NchoEyes`), which maps each section
   to its hook. Unity wrote it; don't hand-edit its `fileID`s.
 
-Current version: **0.11.0** (history below).
+Current version: **0.12.0** (history below).
 
 | Section | Hook |
 |---|---|
@@ -237,7 +247,7 @@ How it works:
 - **One declaration per line.** The locker rewrites a non-animated property's declaration into
   its constant line by line, and `float _A, _B;` became `float 0.0, 1.0;`, which is a compile
   error.
-- **Verified in the headless clone (0.11.0):**
+- **Verified in the headless clone (0.12.0, Unity 6000.0.67f1):**
   - module installed into Poiyomi Pro;
   - a copy of `ncho.mat` locked with its real settings, with 0 shader errors;
   - all 9 inputs stayed uniforms.
@@ -296,6 +306,7 @@ Installing rebuilds Poiyomi's shaders. Do it in the Editor, like PS1 was.
 | 0.9.0 | One *Eyeshadow Level* (0.094) for both bands, replacing *Upper/Lower Level*. It reuses the 0.2.0 property name `_NchoEyeShadowLevel`, which `ncho.mat` still had saved at 0.094. |
 | 0.10.0 | *Gaze Y Deadzone* split into *Up* and *Down* (0.1 each); `ncho.mat` seeded with its tuned 0.25 for both. |
 | 0.11.0 | Defaults from in-game tuning on a Bigscreen Beyond 2e + Baballonia + VRCFT setup (gaze Y reads about −0.7 to +0.4): *Gaze X Deadzone* 0.55; *Gaze Y Range* 0.375 up / 0.75 down; *Gaze Y Deadzone* 0.25 up / 0.4 down; *Squint On* 0.35. |
+| 0.12.0 | Gaze X peels **half-chevrons**: each side has 4 depth rows, peeled one per step from the deadzone to the new *Gaze X Range* (0.8), up to *Gaze X Max Peel* (2). The LED map's R now also encodes the half (re-baked). **Widen** (lid 0.75 → 1, new *Lid Widen Start / Full*) winds the eyeshadow back by the new *Upper / Lower Widen Retract* (4 / 2). Neutral lid 0.75 everywhere (shader fallback, input defaults, FX parameter defaults). |
 
 ## FX and parameters
 
@@ -343,6 +354,7 @@ Installing rebuilds Poiyomi's shaders. Do it in the Editor, like PS1 was.
       did, so a default of false left the eyes in neutral for good.
     - True costs nothing: at the other inputs' defaults the shader draws exactly the neutral
       eyes anyway.
+  - The lids default to **0.75** (VRCFT's relaxed open), not 1, which would read as widened.
     - An explicit false from VRCFT still switches to neutral.
   - `eyes_gaze_x`, above.
 - **Face tracking is synced.** The six floats and `EyeTrackingActive` are synced, not saved

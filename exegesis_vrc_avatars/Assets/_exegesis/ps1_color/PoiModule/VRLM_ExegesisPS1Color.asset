@@ -1,0 +1,72 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1039f25740a92fc4292bb1d94d07ad19, type: 3}
+  m_Name: VRLM_ExegesisPS1Color
+  m_EditorClassIdentifier: 
+  Id: Exegesis_PS1Color
+  Name: PS1 Color Depth
+  Version: 0.4.7
+  Author: Exegesis
+  Description: PS1 15-bit color with the PS1 4x4 ordered dither, applied to the final
+    color (and emission). See docs/ps1-color.md.
+  Icon: {fileID: 0}
+  AllowDuplicates: 0
+  ForceDuplicateLogic: 0
+  EnableProperties: []
+  Properties: []
+  ModuleDependencies: []
+  IncompatibleWith: []
+  Templates:
+  - Template: {fileID: -1640104146226618517, guid: a4ac8ca333574e869fb6c19c44c36f1b, type: 3}
+    Keywords:
+    - SPECIALFX_PROPERTIES
+    NeedsVariant: 0
+    Queue: 100
+    QueueOffsetPerInstance: 0
+    PreserveIdentifiers: 0
+  - Template: {fileID: 1836122856014462258, guid: a4ac8ca333574e869fb6c19c44c36f1b, type: 3}
+    Keywords:
+    - BASE_PASS_KEYWORDS
+    NeedsVariant: 0
+    Queue: 100
+    QueueOffsetPerInstance: 0
+    PreserveIdentifiers: 0
+  - Template: {fileID: -1606515780440106493, guid: a4ac8ca333574e869fb6c19c44c36f1b, type: 3}
+    Keywords:
+    - BASE_PROPERTY_VARIABLES_EXPOSED
+    NeedsVariant: 0
+    Queue: 100
+    QueueOffsetPerInstance: 0
+    PreserveIdentifiers: 0
+  - Template: {fileID: -818216667829441148, guid: a4ac8ca333574e869fb6c19c44c36f1b, type: 3}
+    Keywords:
+    - FRAGMENT_BASE_FUNCTIONS
+    NeedsVariant: 0
+    Queue: 100
+    QueueOffsetPerInstance: 0
+    PreserveIdentifiers: 0
+  - Template: {fileID: 2408841723037773335, guid: a4ac8ca333574e869fb6c19c44c36f1b, type: 3}
+    Keywords:
+    - FRAGMENT_BASE_EMISSION_COMPOSITION
+    NeedsVariant: 0
+    Queue: 1000
+    QueueOffsetPerInstance: 0
+    PreserveIdentifiers: 0
+  - Template: {fileID: -9149846886212289033, guid: a4ac8ca333574e869fb6c19c44c36f1b, type: 3}
+    Keywords:
+    - FRAGMENT_BASE_INIT
+    NeedsVariant: 0
+    Queue: 10
+    QueueOffsetPerInstance: 0
+    PreserveIdentifiers: 0
+  Functions: []
+  AdditionalSerializedData: 

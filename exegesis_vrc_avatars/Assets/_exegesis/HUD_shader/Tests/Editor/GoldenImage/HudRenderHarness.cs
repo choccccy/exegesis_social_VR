@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.IO;
+using UnityEditor;
 using UnityEngine;
 
 namespace Exegesis.HudShader.Tests
@@ -209,11 +210,34 @@ namespace Exegesis.HudShader.Tests
             if (overrides != null && overrides.ContainsKey("_ScanEnabled"))
                 ResetScanToShaderDefaults(mat);
 
+            if (overrides != null && overrides.ContainsKey("_TextEnabled"))
+                AssignTestText(mat);
+
             if (overrides != null)
                 foreach (var kv in overrides)
                     SetIfPresent(mat, kv.Key, kv.Value);
 
             return mat;
+        }
+
+        /// <summary>
+        /// Text states draw GoldenImage/hud_text_test.tiny5, with the window in the middle of
+        /// the test camera's view and the cursor solid (the blink runs on the clock).
+        /// </summary>
+        public const string TestTextPath = "Assets/_exegesis/HUD_shader/Tests/Editor/GoldenImage/hud_text_test.tiny5";
+
+        private static void AssignTestText(Material mat)
+        {
+            var all = AssetDatabase.LoadAllAssetsAtPath(TestTextPath);
+            mat.SetTexture("_TextPixels", AssetDatabase.LoadMainAssetAtPath(TestTextPath) as Texture2D);
+            foreach (var t in all)
+                if (t is Texture2D tex && (tex.name == "order" || tex.name == "table"))
+                    mat.SetTexture(tex.name == "order" ? "_TextOrder" : "_TextTable", tex);
+            mat.SetVector("_TextOrigin", new Vector4(128, 244, 0, 0));
+            mat.SetColor("_TextTint", Color.white);
+            mat.SetColor("_TextBackground", new Color(0, 0, 0, 0));
+            mat.SetFloat("_TextBlink", 0f);
+            mat.SetFloat("_TextHUDTexels", 512f);
         }
 
         private static void ResetScanToShaderDefaults(Material mat)

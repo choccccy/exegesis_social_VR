@@ -19,6 +19,7 @@ Material:
   - POI_EMISSION_1
   - POI_EMISSION_2
   - POI_EMISSION_3
+  - POI_EXEGESIS_PS1_COLOR
   - POI_GLOBALMASK_TEXTURES
   - POI_LTCGI
   - POI_NCHO_EYES
@@ -45,11 +46,11 @@ Material:
   m_CustomRenderQueue: 2450
   stringTagMap:
     OriginalKeywords: DISTORT MOCHIE_PBR POI_ANISOTROPICS POI_AUDIOLINK POI_EMISSION_1
-      POI_EMISSION_2 POI_EMISSION_3 POI_GLOBALMASK_TEXTURES POI_LTCGI POI_NCHO_EYES
-      POI_PATHING POI_PS1_MODULE PROP_ALPHAMASK PROP_EMISSIONMASK PROP_EMISSIONMASK1
-      PROP_EMISSIONMASK2 PROP_EMISSIONMASK3 PROP_GLOBALMASKTEXTURE3 PROP_MAINTEX
-      VIGNETTE_MASKED _EMISSION _LIGHTINGMODE_REALISTIC _RIM2STYLE_POIYOMI _RIMSTYLE_POIYOMI
-      _STOCHASTICMODE_DELIOT_HEITZ _STYLIZEDREFLECTIONMODE_UNITYCHAN
+      POI_EMISSION_2 POI_EMISSION_3 POI_EXEGESIS_PS1_COLOR POI_GLOBALMASK_TEXTURES
+      POI_LTCGI POI_NCHO_EYES POI_PATHING POI_PS1_MODULE PROP_ALPHAMASK PROP_EMISSIONMASK
+      PROP_EMISSIONMASK1 PROP_EMISSIONMASK2 PROP_EMISSIONMASK3 PROP_GLOBALMASKTEXTURE3
+      PROP_MAINTEX VIGNETTE_MASKED _EMISSION _LIGHTINGMODE_REALISTIC _RIM2STYLE_POIYOMI
+      _RIMSTYLE_POIYOMI _STOCHASTICMODE_DELIOT_HEITZ _STYLIZEDREFLECTIONMODE_UNITYCHAN
     OriginalShader: .poiyomi/Poiyomi Pro
     OriginalShaderGUID: 57f087a000b2c1687ba083ae4f8854de
     RenderType: Opaque
@@ -3071,8 +3072,10 @@ Material:
     - _NchoEyeDbgTrackingActive: 1
     - _NchoEyeDbgX: 0
     - _NchoEyeDbgY: 0
-    - _NchoEyeGazeXDeadzone: 0.5
+    - _NchoEyeGazeXDeadzone: 0.45
     - _NchoEyeGazeXEnable: 1
+    - _NchoEyeGazeXMaxPeel: 2
+    - _NchoEyeGazeXRange: 0.55
     - _NchoEyeGazeYDeadzone: 0.25
     - _NchoEyeGazeYDeadzoneDown: 0.4
     - _NchoEyeGazeYDeadzoneUp: 0.25
@@ -3087,6 +3090,8 @@ Material:
     - _NchoEyeHelpDbgLink: 0
     - _NchoEyeHelpDbgOverride: 0
     - _NchoEyeHelpGazeX: 0
+    - _NchoEyeHelpGazeXPeel: 0
+    - _NchoEyeHelpGazeXRange: 0
     - _NchoEyeHelpGazeYDeadzone: 0
     - _NchoEyeHelpGazeYFull: 0
     - _NchoEyeHelpGazeYKeep: 0
@@ -3095,25 +3100,31 @@ Material:
     - _NchoEyeHelpIntro: 0
     - _NchoEyeHelpLidClosed: 0
     - _NchoEyeHelpLidOpen: 0
+    - _NchoEyeHelpLidWiden: 0
     - _NchoEyeHelpShadow: 0
     - _NchoEyeHelpShadowLower: 0
+    - _NchoEyeHelpShadowWiden: 0
     - _NchoEyeHelpSquintFull: 0
     - _NchoEyeHelpSquintMax: 0
     - _NchoEyeHelpSquintOn: 0
     - _NchoEyeHelpSwapSides: 0
     - _NchoEyeHelpUpFlip: 0
     - _NchoEyeLidClosedAt: 0.1
-    - _NchoEyeLidL: 1
+    - _NchoEyeLidL: 0.75
     - _NchoEyeLidOpenAt: 0.5
-    - _NchoEyeLidR: 1
+    - _NchoEyeLidR: 0.75
     - _NchoEyeLidStep: 0.1
-    - _NchoEyeShadow: 0
+    - _NchoEyeLidWidenFull: 1
+    - _NchoEyeLidWidenStart: 0.75
+    - _NchoEyeShadow: 1
     - _NchoEyeShadowLevel: 0.094
     - _NchoEyeShadowLowerLevel: 0.094
     - _NchoEyeShadowLowerTexels: 2
+    - _NchoEyeShadowLowerWiden: 2
     - _NchoEyeShadowStrength: 1
     - _NchoEyeShadowUpperLevel: 0.094
     - _NchoEyeShadowUpperTexels: 8
+    - _NchoEyeShadowUpperWiden: 4
     - _NchoEyeSquintFull: 0.6
     - _NchoEyeSquintL: 0
     - _NchoEyeSquintMax: 0.867
@@ -3283,6 +3294,20 @@ Material:
     - _PPPosterization: 0
     - _PPPosterizationAmount: 4
     - _PPSaturation: 1
+    - _PS1ColorDither: 1
+    - _PS1ColorDitherAnchor: 0
+    - _PS1ColorDitherAngle: 20
+    - _PS1ColorDitherCellsPerTexel: 1
+    - _PS1ColorDitherScale: 4
+    - _PS1ColorDitherSizeMode: 1
+    - _PS1ColorEnable: 1
+    - _PS1ColorHelpDitherAnchor: 0
+    - _PS1ColorHelpDitherSize: 0
+    - _PS1ColorHelpIntro: 0
+    - _PS1ColorHelpSnapLighting: 0
+    - _PS1ColorIncludeEmission: 1
+    - _PS1ColorLevels: 31
+    - _PS1ColorSnapLighting: 1
     - _PS1PerspectiveCorrectionFactor: 1
     - _PS1VertexRounding: 0.0035
     - _PS1VertexRoundingSpace: 1
@@ -4458,6 +4483,7 @@ Material:
     - m_end_poiContactShadows: 0
     - m_end_poiSSAO: 0
     - m_end_postprocess: 0
+    - m_end_ps1Color: 0
     - m_end_ps1Module: 0
     - m_end_reflectionRim: 0
     - m_end_rim1LightOptions: 0
@@ -4606,6 +4632,7 @@ Material:
     - m_start_poiContactShadows: 0
     - m_start_poiSSAO: 0
     - m_start_postprocess: 0
+    - m_start_ps1Color: 1
     - m_start_ps1Module: 1
     - m_start_reflectionRim: 0
     - m_start_rim2LightOptions: 0
@@ -4628,7 +4655,7 @@ Material:
     - m_start_videoEffects: 0
     - m_start_voronoi: 0
     - m_thirdpartyCategory: 1
-    - m_vertexCategory: 0
+    - m_vertexCategory: 1
     - s_end_ALAlpha: 0
     - s_end_ALDecalAudioModsOptions: 0
     - s_end_ALDecalClippingOptions: 0

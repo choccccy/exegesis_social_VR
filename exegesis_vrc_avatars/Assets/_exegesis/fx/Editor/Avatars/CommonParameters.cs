@@ -114,7 +114,7 @@ namespace Exegesis.Fx
             yield return Bool("tail_wagging", true);
             yield return Bool("screwdriver_holster");
             yield return Int("tail_state");
-            yield return Bool("eyeshadow");
+            yield return Bool("eyeshadow", true);
             yield return Float("ab_wire_Stretch");
             yield return Bool("hard-case_mounts", true);
             yield return Bool("arm_hard-cases");

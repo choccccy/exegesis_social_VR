@@ -377,6 +377,27 @@ public class HUD_inspector : ShaderGUI {
             }
         }));
 
+        // Appended last: the expansion state is a bitmask by position, so new categories go at the end.
+        categories.Add(new CSCategory("Text Log", headerStyle, me => {
+            CSProperty textOn = FindProperty("_TextEnabled", props);
+            DisplayRegularProperty(me, textOn);
+            if (textOn.prop.floatValue <= 0.5f) return;
+            EditorGUI.indentLevel++;
+            CSProperty pixels = FindProperty("_TextPixels", props);
+            me.TexturePropertySingleLine(new GUIContent("Text (.tiny5)", "Drag a .tiny5 file here; its order and table fill in."), pixels.prop);
+            Exegesis.Text.Tiny5MaterialSlots.Sync(me, pixels.prop, FindProperty("_TextOrder", props), FindProperty("_TextTable", props));
+            DisplayRegularProperty(me, FindProperty("_TextOrigin", props));
+            DisplayRegularProperty(me, FindProperty("_TextHUDTexels", props));
+            DisplayRegularProperty(me, FindProperty("_TextTint", props));
+            DisplayRegularProperty(me, FindProperty("_TextBackground", props));
+            DisplayRegularProperty(me, FindProperty("_TextBlink", props));
+            EditorGUILayout.Space();
+            EditorGUILayout.LabelField("Animated (generated FX drives these)", EditorStyles.miniBoldLabel);
+            DisplayRegularProperty(me, FindProperty("_TextBlob", props));
+            DisplayRegularProperty(me, FindProperty("_TextReveal", props));
+            EditorGUI.indentLevel--;
+        }));
+
         EditorGUIUtility.labelWidth = 0f;
 
         sliderMode = EditorGUILayout.ToggleLeft(Styles.sliderModeCheckboxText, sliderMode);

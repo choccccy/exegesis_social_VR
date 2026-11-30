@@ -58,14 +58,14 @@ controller
     [55] "tail_wagging" type=Bool default=True
     [56] "screwdriver_holster" type=Bool default=False
     [57] "tail_state" type=Int default=0
-    [58] "eyeshadow" type=Bool default=False
+    [58] "eyeshadow" type=Bool default=True
     [59] "ab_wire_Stretch" type=Float default=0.000000
     [60] "hard-case_mounts" type=Bool default=True
     [61] "arm_hard-cases" type=Bool default=False
     [62] "wings_deployed" type=Bool default=False
     [63] "TEU_core" type=Bool default=False
     [64] "TEU_reset" type=Bool default=False
-    [65] "back_slot" type=Int default=1
+    [65] "back_slot" type=Int default=0
     [66] "thigh_slot" type=Int default=1
     [67] "loadout" type=Int default=0
     [68] "RCS_One" type=Float default=1.000000

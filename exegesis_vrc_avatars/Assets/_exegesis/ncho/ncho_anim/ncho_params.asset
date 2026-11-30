@@ -260,7 +260,7 @@ MonoBehaviour:
   - name: right_thigh_panels
     valueType: 2
     saved: 1
-    defaultValue: 1
+    defaultValue: 0
     networkSynced: 1
     bitWidth: 8
     useCustomLerpDuration: 0
@@ -323,7 +323,7 @@ MonoBehaviour:
   - name: eyeshadow
     valueType: 2
     saved: 1
-    defaultValue: 0
+    defaultValue: 1
     networkSynced: 1
     bitWidth: 8
     useCustomLerpDuration: 0
@@ -368,7 +368,7 @@ MonoBehaviour:
   - name: back_slot
     valueType: 0
     saved: 1
-    defaultValue: 1
+    defaultValue: 0
     networkSynced: 1
     bitWidth: 8
     useCustomLerpDuration: 0
@@ -404,7 +404,7 @@ MonoBehaviour:
   - name: FT/v2/EyeLidLeft
     valueType: 1
     saved: 0
-    defaultValue: 1
+    defaultValue: 0.75
     networkSynced: 1
     bitWidth: 8
     useCustomLerpDuration: 0
@@ -413,7 +413,7 @@ MonoBehaviour:
   - name: FT/v2/EyeLidRight
     valueType: 1
     saved: 0
-    defaultValue: 1
+    defaultValue: 0.75
     networkSynced: 1
     bitWidth: 8
     useCustomLerpDuration: 0
@@ -468,6 +468,24 @@ MonoBehaviour:
     valueType: 2
     saved: 1
     defaultValue: 1
+    networkSynced: 1
+    bitWidth: 8
+    useCustomLerpDuration: 0
+    customLerpDuration: 0
+    flippedRepresentation: 0
+  - name: leg_reset_digi
+    valueType: 2
+    saved: 0
+    defaultValue: 0
+    networkSynced: 1
+    bitWidth: 8
+    useCustomLerpDuration: 0
+    customLerpDuration: 0
+    flippedRepresentation: 0
+  - name: leg_reset_ik
+    valueType: 2
+    saved: 0
+    defaultValue: 0
     networkSynced: 1
     bitWidth: 8
     useCustomLerpDuration: 0

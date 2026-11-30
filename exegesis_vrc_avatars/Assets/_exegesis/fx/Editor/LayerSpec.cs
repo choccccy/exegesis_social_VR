@@ -160,6 +160,12 @@ namespace Exegesis.Fx
                 if (!names.Contains(t.From)) yield return $"{Name}: transition from unknown state '{t.From}'.";
                 if (t.To != null && !names.Contains(t.To))
                     yield return $"{Name}: transition to unknown state '{t.To}'.";
+                // Selectors (text blob, callout content) pick content by number: blending into
+                // one passes through every value in between and flickers through other content.
+                var into = t.To == null ? null : States.FirstOrDefault(s => s.Name == t.To);
+                if (into?.Motion is SelectorClip && t.Duration > 0f)
+                    yield return $"{Name}: the transition into '{t.To}' must be instant (duration 0): " +
+                                 "it sets selector properties, and blending a selector flickers through other content.";
             }
 
             if (States.Count > 0 && DefaultState == null)
@@ -202,20 +208,24 @@ namespace Exegesis.Fx
     }
 
     /// <summary>
-    /// One material property on one renderer, set to a constant. The renderer is a
-    /// SkinnedMeshRenderer at `RendererPath` under the avatar root (e.g. "Body").
+    /// One material property on one renderer, set to a constant. The renderer is at
+    /// `RendererPath` under the avatar root (e.g. "Body"): a SkinnedMeshRenderer unless
+    /// `rendererType` says otherwise (the HUD is a MeshRenderer).
     /// </summary>
     public readonly struct MaterialValue
     {
         public string RendererPath { get; }
         public string Property { get; }
         public float Value { get; }
+        private readonly System.Type _rendererType;
+        public System.Type RendererType => _rendererType ?? typeof(SkinnedMeshRenderer);
 
-        public MaterialValue(string rendererPath, string property, float value)
+        public MaterialValue(string rendererPath, string property, float value, System.Type rendererType = null)
         {
             RendererPath = rendererPath;
             Property = property;
             Value = value;
+            _rendererType = rendererType;
         }
     }
 

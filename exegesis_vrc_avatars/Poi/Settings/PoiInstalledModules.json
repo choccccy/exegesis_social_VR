@@ -1,12 +1,14 @@
 {
     "enabledGuids": [
         "6d3727a2d7b196646939c62c71b6d0f8",
-        "22d87a0b135d45d4e8f66c01f07e1ea9"
+        "22d87a0b135d45d4e8f66c01f07e1ea9",
+        "23fb9d5aea63a084e9df2676061a3013"
     ],
     "seenGuids": [
         "6d3727a2d7b196646939c62c71b6d0f8",
         "22d87a0b135d45d4e8f66c01f07e1ea9",
-        "a91ad61d74db3d4469cade1646abcad6"
+        "a91ad61d74db3d4469cade1646abcad6",
+        "23fb9d5aea63a084e9df2676061a3013"
     ],
     "pendingRebuildGuids": [
         "1bc209f1574045541ba798e0a33ff495",
@@ -33,18 +35,24 @@
         "f841c185deb19e6498f652367c9c35ce",
         "97f4649dd94ef1a4eb22542b28eaf850",
         "80fd35231e1df2a40954f516c991ad60",
-        "e822087889265d441af2a870de50b99c"
+        "e822087889265d441af2a870de50b99c",
+        "b3c20a702f933ad479a4a4d0fef9df83"
     ],
     "builtModules": [
         {
             "guid": "22d87a0b135d45d4e8f66c01f07e1ea9",
-            "hash": "c386ece46064fa259c698ed4e25b5d85",
-            "version": "0.11.0"
+            "hash": "874a6846284f92dbb55b8a10dc2d77d7",
+            "version": "0.12.0"
         },
         {
             "guid": "6d3727a2d7b196646939c62c71b6d0f8",
             "hash": "30e3d4dee1a65068aa163b4eb6d3e3f8",
             "version": ""
+        },
+        {
+            "guid": "23fb9d5aea63a084e9df2676061a3013",
+            "hash": "7a3e1445d69ace0c048cc4a820f0ff82",
+            "version": "0.4.7"
         }
     ]
 }

@@ -290,9 +290,11 @@ namespace Exegesis.Callout.Tests
         [Test]
         public void Material_HasAnimatedProperties()
         {
-            // These names are bound by the [panels]_*.anim clips. Renaming any breaks the toggles silently.
-            foreach (var p in new[] { "_CalloutOnA", "_CalloutOnB", "_CalloutOnC", "_CalloutOnD" })
-                Assert.IsTrue(_mat.HasProperty(p), "callouts.mat is missing animated property " + p);
+            // _CalloutOnA..D are bound by the [panels]_*.anim clips; On/Show A..P are the 64-slot
+            // contract the FX text helpers drive. Renaming any breaks them silently.
+            foreach (var letter in "ABCDEFGHIJKLMNOP")
+                foreach (var p in new[] { "_CalloutOn" + letter, "_CalloutShow" + letter })
+                    Assert.IsTrue(_mat.HasProperty(p), "callouts.mat is missing animated property " + p);
         }
 
         // ---------------------------------------------------------------- mesh contract
@@ -990,6 +992,146 @@ namespace Exegesis.Callout.Tests
                 var s = Capture(false);
                 Assert.Greater(s.Label, 0, (left ? "left" : "right") + " eye: label hidden as if in a mirror");
                 Assert.Less(s.MeanWhiteX, s.MeanYellowX, (left ? "left" : "right") + " eye: text flipped as if in a mirror");
+            }
+        }
+
+        // ---------------------------------------------------------------- slots, content, text
+
+        const string TextTestPath = "Assets/_exegesis/callout_shader/Tests/Editor/callout_text_test.tiny5";
+
+        /// <summary>A 4x4 atlas of 256x64 cells: cell 0 white, cell 5 yellow, the rest clear.</summary>
+        void UseTwoCellAtlas()
+        {
+            var tex = new Texture2D(1024, 256, TextureFormat.RGBA32, false) { hideFlags = HideFlags.HideAndDontSave };
+            var px = new Color32[1024 * 256];
+            for (int y = 0; y < 256; y++)
+                for (int x = 0; x < 1024; x++)
+                {
+                    int id = (3 - y / 64) * 4 + x / 256;   // row-major from the top left
+                    px[y * 1024 + x] = id == 0 ? new Color32(255, 255, 255, 255)
+                                     : id == 5 ? new Color32(255, 255, 0, 255) : new Color32(0, 0, 0, 0);
+                }
+            tex.SetPixels32(px);
+            tex.Apply();
+            _trash.Add(tex);
+            _mat.SetTexture("_MainTex", tex);
+        }
+
+        void UseTestText()
+        {
+            AssetDatabase.ImportAsset(TextTestPath, ImportAssetOptions.ForceUpdate);
+            var main = AssetDatabase.LoadMainAssetAtPath(TextTestPath) as Texture2D;
+            Assert.IsNotNull(main, TextTestPath + " did not import");
+            _mat.SetTexture("_TextPixels", main);
+            foreach (var t in AssetDatabase.LoadAllAssetsAtPath(TextTestPath).OfType<Texture2D>())
+            {
+                if (t.name == "order") _mat.SetTexture("_TextOrder", t);
+                if (t.name == "table") _mat.SetTexture("_TextTable", t);
+            }
+            _mat.SetFloat("_TextBlink", 0f);
+        }
+
+        /// <summary>_TexelScale so that `texels` HUD texels span `fraction` of the screen height.</summary>
+        void SetTexelsScreenHeight(float texels, float fraction)
+        {
+            float tangent = fraction * 2f * Mathf.Tan(0.5f * TestFov * Mathf.Deg2Rad);
+            _mat.SetFloat("_TexelScale", tangent / (HudTexelTangent * texels));
+        }
+
+        [Test]
+        public void Content_ShowSwapsTheSpriteASlotDraws()
+        {
+            UseTwoCellAtlas();
+            var cam = FrontCam(2f);
+            var own = Render(cam, _chestAnchor);
+            Assert.Greater(own.white, 0, "Show 0: the chest slot draws its own cell (white)");
+            Assert.AreEqual(0, own.yellow);
+
+            _mat.SetVector("_CalloutShowA", new Vector4(6, 0, 0, 0));   // cell 5, + 1
+            var swapped = Render(cam, _chestAnchor);
+            Assert.Greater(swapped.yellow, 0, "Show 6: the chest slot draws atlas cell 5 (yellow)");
+            Assert.AreEqual(0, swapped.white, "and no longer its own cell");
+            Assert.AreEqual(own.Height, swapped.Height, 1f, "same cell size, same card");
+        }
+
+        [Test]
+        public void Text_CardIsTheBlobWindow_OneHudTexelPerPixel()
+        {
+            UseTestText();
+            const float fraction = 0.38f;                 // the 19-texel window spans this much of the screen
+            SetTexelsScreenHeight(19f, fraction);
+            _mat.SetVector("_CalloutShowA", new Vector4(1000, 0, 0, 0));   // blob 0
+            var s = Render(FrontCam(2f), _chestAnchor);
+            float texelPx = fraction * H / 19f;
+            // "███" fills 14 x 9 texels at the top-left of the 16 x 19 window.
+            Assert.AreEqual(9f * texelPx, s.Height, 2f + 0.02f * 9f * texelPx, "text height");
+            Assert.AreEqual(14f * texelPx, s.maxX - s.minX + 1, 2f + 0.02f * 14f * texelPx, "text width");
+            float cardTop = H * 0.5f + 19f * texelPx * 0.5f;   // card centred on the anchor (screen centre)
+            Assert.AreEqual(cardTop, s.maxY + 1, 3f, "the text sits at the top of the card");
+        }
+
+        [Test]
+        public void Text_RevealTypesItOutCharacterByCharacter()
+        {
+            UseTestText();
+            SetTexelsScreenHeight(19f, 0.38f);
+            _mat.SetVector("_CalloutShowA", new Vector4(1000, 0, 0, 0));
+            var layout = new Exegesis.Text.Tiny5Layout(Exegesis.Text.Tiny5Font.Load(),
+                Exegesis.Text.Tiny5Script.Parse(System.IO.File.ReadAllText(TextTestPath)), 0);
+            int steps = layout.Steps.Count;
+            int[] whites = new int[4];
+            for (int shown = 0; shown <= 3; shown++)
+            {
+                int step = layout.Steps.FindIndex(st => st.Shown == shown);
+                Assert.GreaterOrEqual(step, 0, "a step shows " + shown + " characters");
+                SetOn(chest: (step + 0.5f) / steps);
+                whites[shown] = Render(FrontCam(2f), _chestAnchor).white;
+            }
+            Assert.AreEqual(0, whites[0], "nothing typed yet");
+            Assert.AreEqual(whites[3] / 3f, whites[1], whites[3] * 0.05f, "one of three blocks");
+            Assert.AreEqual(whites[3] * 2f / 3f, whites[2], whites[3] * 0.05f, "two of three blocks");
+        }
+
+        /// <summary>A lone 1 mm quad on a plain MeshRenderer, its UV0 on `slot` of an 8x8 slot grid.</summary>
+        GameObject SlotQuad(int slot, Vector3 at)
+        {
+            int col = slot % 8, rowFromBottom = 7 - slot / 8;
+            var uv1 = new[] { new Vector2(0, 0), new Vector2(1, 0), new Vector2(1, 1), new Vector2(0, 1) };
+            var mesh = new Mesh { hideFlags = HideFlags.HideAndDontSave };
+            mesh.vertices = uv1.Select(u => new Vector3(u.x, u.y, 0) * 0.001f).ToArray();
+            mesh.SetUVs(0, uv1.Select(u => new Vector2((col + u.x) / 8f, (rowFromBottom + u.y) / 8f)).ToList());
+            mesh.SetUVs(1, uv1.ToList());
+            mesh.triangles = new[] { 0, 2, 1, 0, 3, 2 };
+            mesh.bounds = new Bounds(Vector3.zero, Vector3.one * 10f);
+            _trash.Add(mesh);
+            var go = new GameObject("slot_" + slot) { hideFlags = HideFlags.HideAndDontSave };
+            go.transform.position = at;
+            go.AddComponent<MeshFilter>().sharedMesh = mesh;
+            go.AddComponent<MeshRenderer>().sharedMaterial = _mat;
+            _trash.Add(go);
+            return go;
+        }
+
+        [Test]
+        public void Slots_Beyond16_ReadTheirOwnOnAndShow()
+        {
+            _callouts.enabled = false;               // only the synthetic quads below
+            _mat.SetVector("_SlotGrid", new Vector4(8, 8, 0, 0));
+            SetOn();
+            foreach (int slot in new[] { 40, 63 })
+            {
+                var quad = SlotQuad(slot, _chestAnchor);
+                var cam = FrontCam(2f);
+                string on = "_CalloutOn" + "ABCDEFGHIJKLMNOP"[slot / 4];
+                string show = "_CalloutShow" + "ABCDEFGHIJKLMNOP"[slot / 4];
+                var v = Vector4.zero; v[slot % 4] = 1f;
+                _mat.SetVector(show, v);               // atlas cell 0: the 4x4 atlas has no cell 40
+                Assert.AreEqual(0, Render(cam, _chestAnchor).Label, "slot " + slot + " off draws nothing");
+                _mat.SetVector(on, v);
+                Assert.Greater(Render(cam, _chestAnchor).Label, 0, "slot " + slot + " reads " + on);
+                _mat.SetVector(on, Vector4.zero);
+                _mat.SetVector(show, Vector4.zero);
+                Object.DestroyImmediate(quad);
             }
         }
     }

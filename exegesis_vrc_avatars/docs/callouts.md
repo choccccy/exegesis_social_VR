@@ -114,7 +114,12 @@ delete `ncho_callouts`: Quest only allows VRChat's mobile shaders.
 
 ## Tooltip slots
 
-The ID comes from the tooltip's atlas cell, counted row-major from the **top left** of a 4×4 grid.
+Each quad is a **slot**. Its ID comes from its UV0 cell in `_SlotGrid`, counted row-major from
+the **top left**. The grid is 4×4 today, so slots 0–15 exist. The shader supports **64 slots**:
+model the extra quads on an 8×8 UV layout and set `_SlotGrid` to (8, 8).
+
+What a slot **shows** is a separate, animatable choice (see Content below). By default a slot
+shows the atlas cell with its own number, which is what the table below lists.
 
 | ID | Panel | On property | Atlas cell | Anchor bone |
 |---|---|---|---|---|
@@ -128,6 +133,25 @@ The ID comes from the tooltip's atlas cell, counted row-major from the **top lef
 | 7 | right thigh | `_CalloutOnB.w` | row 1, col 3 | `thigh_fix.R` |
 | 8 | pouches | `_CalloutOnC.x` | row 2, col 0 | `Hips_fix` |
 | 9–15 | spare | `_CalloutOnC.yzw`, `_CalloutOnD` | — | — |
+
+### Content: what a slot shows
+
+`_CalloutShow<A..P>.<xyzw>`: one float per slot, laid out like `_CalloutOn`:
+
+| Value | Shows |
+|---|---|
+| `0` (default) | the atlas cell with the slot's own number (`_AtlasGrid`, row-major from the top left) |
+| `1..999` | atlas cell `n − 1` |
+| `1000+` | text blob `n − 1000` of the material's `.tiny5` text (`_TextPixels`, `_TextOrder`, `_TextTable`; docs/tiny5-text.md) |
+
+- **A text slot's card is the blob's window** (`WIDTH × HEIGHT` from its CONFIG), one HUD texel
+  per pixel, centred on the anchor like any other card.
+- **Its on value is the typewriter reveal** instead of the left-to-right wipe: 0..1 through the
+  blob's timeline.
+- **Show values are selectors.** Animate them with constant keys and instant transitions only:
+  blending 2 → 6 passes through 3, 4 and 5. `TextShapes.CalloutText` / `CalloutSprite` build
+  correct clips, and the FX build refuses a blended transition into them.
+- **Sprites:** every atlas cell has the same size, so swapping a sprite never resizes the card.
 
 The anchor bones were picked by taking each panel's UV tile on `Body` (the `discard` UV map;
 the tile is the one each panel's off clip dissolves), weighting its vertices, and keeping the
@@ -143,8 +167,9 @@ tiles' posed centroids, in Blender units:
 
 ## Animation contract (DO NOT rename)
 
-`_CalloutOnA`, `_CalloutOnB`, `_CalloutOnC`, `_CalloutOnD` are driven by name, on path
-`ncho_callouts` (SkinnedMeshRenderer, classID 137), from:
+`_CalloutOnA` … `_CalloutOnP` (on / reveal, 64 slots) and `_CalloutShowA` … `_CalloutShowP`
+(content) are driven by name, on path `ncho_callouts` (SkinnedMeshRenderer, classID 137).
+`CalloutTests.Material_HasAnimatedProperties` pins all 32. Today A–D are driven by:
 
 - each `[panels]_<panel>_off.anim`, which sets that panel's component to **1**;
 - `[panels]_neutral.anim`, which sets all nine used components to **0**. That's the baseline:
@@ -152,8 +177,9 @@ tiles' posed centroids, in Blender units:
   for the existing `_UVTileDissolveAlpha_*` curves.
 
 The on value is also the **reveal**: values between 0 and 1 wipe the art in from the left (and
-grow the leader line, in Callout layout). Panel transitions are instant today. Give a
-transition a duration and the wipe animates for free.
+grow the leader line, in Callout layout). The panel toggles (`CommonLayers.PanelOff`) fade
+over 0.25 s, so the wipe already plays over that quarter second; a longer fade gives a slower
+wipe for free.
 
 ## Mesh
 

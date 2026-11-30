@@ -149,6 +149,22 @@ float _PD_HeadDamage, _PD_ChestDamage, _PD_AbdomenDamage, _PD_HipsDamage;
 float _PD_LArmDamage, _PD_RArmDamage,  _PD_LLegDamage,    _PD_RLegDamage;
 
 // -----------------------------------------------------------------------------
+// HUD Text Log uniforms (baked tiny5 text; docs/tiny5-text.md)
+// -----------------------------------------------------------------------------
+#include "../text/tiny5_text.cginc"
+float              _TextEnabled;
+Texture2D<float4>  _TextPixels;
+Texture2D<float4>  _TextOrder;
+Texture2D<float4>  _TextTable;
+float4             _TextOrigin;      // xy: window top-left, in HUD texels from the HUD's top-left
+float              _TextHUDTexels;
+float4             _TextTint;
+float4             _TextBackground;
+float              _TextBlink;
+float              _TextBlob;        // animated: which blob
+float              _TextReveal;      // animated: 0..1 through the blob's timeline
+
+// -----------------------------------------------------------------------------
 // Camera helpers for HUD
 // -----------------------------------------------------------------------------
 // forward in world space (from view matrix)
@@ -824,6 +840,26 @@ v2f vert (appdata v) {
 
 // Composite one HUD layer over the accumulated color: lerp RGB by the layer's
 // alpha, accumulate (saturated) alpha. Matches the original per-layer blend.
+// -----------------------------------------------------------------------------
+// Text Log: one window of a .tiny5 blob, one glyph pixel per HUD texel.
+// -----------------------------------------------------------------------------
+float4 sampleTextLog(float2 screenUV)
+{
+    if (_TextEnabled == 0) return 0;
+    float texels = max(_TextHUDTexels, 1.0);
+    float2 hudPx = floor(screenUV * texels);              // snapped to HUD texels, like the status bars
+    float2 win = float2(hudPx.x, texels - 1 - hudPx.y) - floor(_TextOrigin.xy);
+    if (win.x < 0 || win.y < 0) return 0;
+    Tiny5Blob b = tiny5GetBlob(_TextTable, _TextBlob);
+    if (win.x >= b.w || win.y >= b.h) return 0;
+    float4 t = tiny5Window(_TextPixels, _TextOrder, _TextTable, _TextBlob, _TextReveal, win,
+                           _Time.y, _TextBlink != 0);
+    float4 c = _TextBackground;
+    c.rgb = lerp(c.rgb, t.rgb * _TextTint.rgb, t.a);
+    c.a = lerp(c.a, _TextTint.a, t.a);
+    return c;
+}
+
 float4 compositeHudLayer(float4 base, float4 layer) {
     base.rgb = lerp(base.rgb, layer.rgb, layer.a);
     base.a   = saturate(base.a + layer.a);
@@ -879,7 +915,7 @@ fixed4 frag (v2f i) : SV_Target {
 
     // Build the HUD overlay exactly as before (transparent-black base, composited
     // back-to-front): secondary overlay -> main overlay -> compass -> horizon ->
-    // status bars -> paper doll.
+    // status bars -> paper doll -> text log.
     float4 hud = 0;
     hud = compositeHudLayer(hud, sampleSecondaryOverlay(screenSpaceOverlayUV, distortion));
     hud = compositeHudLayer(hud, calculateOverlayColor(screenSpaceOverlayUV, distortion, i.cubemapSampler));
@@ -887,6 +923,7 @@ fixed4 frag (v2f i) : SV_Target {
     hud = compositeHudLayer(hud, sampleHorizon(screenSpaceOverlayUV));
     hud = compositeHudLayer(hud, sampleStatusBars(screenSpaceOverlayUV));
     hud = compositeHudLayer(hud, samplePaperDoll(screenSpaceOverlayUV));
+    hud = compositeHudLayer(hud, sampleTextLog(screenSpaceOverlayUV));
 
     float overlayMask = _OverlayMaskOpacity * tex2Dlod(_OverlayMask, float4(.5+TRANSFORM_TEX((screenSpaceOverlayUV-.5), _OverlayMask), 0, 0)).r;
     float overallMask = _OverallEffectMaskOpacity * tex2Dlod(_OverallEffectMask, float4(.5+TRANSFORM_TEX((screenSpaceOverlayUV-.5), _OverallEffectMask), 0, 0)).r;

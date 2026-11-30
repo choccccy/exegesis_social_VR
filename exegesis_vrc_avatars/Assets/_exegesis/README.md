@@ -32,7 +32,7 @@ Get these through [ALCOM](https://vrc-get.anatawa12.com/alcom/) or the [VRChat C
 ## Installation
 1. Install the requirements
 2. Download the package and drag it into your Unity *Project* tab
-3. Enable the PS1 module (`Assets/Editor/Poi_PS1/`): in Unity, open *Poi > Installed Modules*, tick **PS1**, and click **Apply & Rebuild Shaders**
+3. Enable the Poiyomi modules: in Unity, open *Poi > Installed Modules*, tick **PS1** (`Assets/Editor/Poi_PS1/`), **PS1 Color Depth** (`Assets/_exegesis/ps1_color/`) and **Nchọ LED Eyes** (`Assets/_exegesis/ncho_eyes/`; without it ncho's eyes don't light up), and click **Apply & Rebuild Shaders**
 4. Open `Assets/_exegesis/exegesis.unity`; the avatars are set up in that scene
 
 ## License

@@ -222,6 +222,23 @@
         [Toggle(_)] _PD_RLegDamage    ("Right Leg Damage", Int) = 0
 
         // ------------------------------------------------------------------
+        // HUD Text Log: baked tiny5 text (docs/tiny5-text.md). Assign a .tiny5
+        // asset: its main texture to Pixels, its 'order' and 'table' sub-assets.
+        // _TextBlob / _TextReveal are the animation contract (DO NOT RENAME).
+        // ------------------------------------------------------------------
+        [Toggle(_)] _TextEnabled ("Enable Text Log", Int) = 0
+        [NoScaleOffset] _TextPixels ("Text Pixels (.tiny5 main texture)", 2D) = "black" {}
+        [NoScaleOffset] _TextOrder  ("Text Order (.tiny5 'order')", 2D) = "black" {}
+        [NoScaleOffset] _TextTable  ("Text Table (.tiny5 'table')", 2D) = "black" {}
+        _TextOrigin ("Window Top-Left (HUD texels from the HUD's top-left)", Vector) = (128, 400, 0, 0)
+        _TextHUDTexels ("HUD Texels Across (= HUD.png width)", Float) = 512
+        [HDR]_TextTint ("Text Tint", Color) = (1,1,1,1)
+        _TextBackground ("Window Background", Color) = (0,0,0,0)
+        [Toggle(_)] _TextBlink ("Blink Cursor", Int) = 1
+        _TextBlob ("Blob (animated)", Float) = 0
+        _TextReveal ("Reveal (animated)", Range(0, 1)) = 1
+
+        // ------------------------------------------------------------------
         // Sensor Scanner - PC-only, first-person. Driven by scene DEPTH +
         // reconstructed normals (real geometry), not the color image. Depth is
         // world-provided (a world's realtime shadow light generates it for free,

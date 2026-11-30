@@ -1,5 +1,5 @@
 controller
-  parameters (88)
+  parameters (90)
     [0] "IsLocal" type=Bool default=False
     [1] "Voice" type=Float default=0.000000
     [2] "GestureLeft" type=Int default=0
@@ -58,37 +58,39 @@ controller
     [55] "tail_wagging" type=Bool default=True
     [56] "screwdriver_holster" type=Bool default=False
     [57] "tail_state" type=Int default=0
-    [58] "eyeshadow" type=Bool default=False
+    [58] "eyeshadow" type=Bool default=True
     [59] "ab_wire_Stretch" type=Float default=0.000000
     [60] "hard-case_mounts" type=Bool default=True
     [61] "arm_hard-cases" type=Bool default=False
     [62] "wings_deployed" type=Bool default=False
     [63] "wing_sensor_lower" type=Bool default=False
     [64] "wing_sensor_upper" type=Bool default=False
-    [65] "FT/v2/EyeLidLeft" type=Float default=1.000000
-    [66] "FT/v2/EyeLidRight" type=Float default=1.000000
+    [65] "FT/v2/EyeLidLeft" type=Float default=0.750000
+    [66] "FT/v2/EyeLidRight" type=Float default=0.750000
     [67] "FT/v2/EyeSquintLeft" type=Float default=0.000000
     [68] "FT/v2/EyeSquintRight" type=Float default=0.000000
     [69] "FT/v2/EyeX" type=Float default=0.000000
     [70] "FT/v2/EyeY" type=Float default=0.000000
     [71] "EyeTrackingActive" type=Bool default=True
     [72] "eyes_gaze_x" type=Bool default=True
-    [73] "back_slot" type=Int default=1
-    [74] "thigh_slot" type=Int default=1
-    [75] "loadout" type=Int default=0
-    [76] "RCS_One" type=Float default=1.000000
-    [77] "RCS_Lag" type=Float default=0.850000
-    [78] "RCS_LagInv" type=Float default=0.150000
-    [79] "VelocityX_smoothed" type=Float default=0.000000
-    [80] "VelocityY_smoothed" type=Float default=0.000000
-    [81] "VelocityZ_smoothed" type=Float default=0.000000
-    [82] "AngularY_smoothed" type=Float default=0.000000
-    [83] "rcs_imu_xp" type=Float default=0.000000
-    [84] "rcs_imu_xn" type=Float default=0.000000
-    [85] "rcs_imu_zp" type=Float default=0.000000
-    [86] "rcs_imu_zn" type=Float default=0.000000
-    [87] "rcs" type=Bool default=True
-  layers (73)
+    [73] "leg_reset_digi" type=Bool default=False
+    [74] "leg_reset_ik" type=Bool default=False
+    [75] "back_slot" type=Int default=0
+    [76] "thigh_slot" type=Int default=1
+    [77] "loadout" type=Int default=0
+    [78] "RCS_One" type=Float default=1.000000
+    [79] "RCS_Lag" type=Float default=0.850000
+    [80] "RCS_LagInv" type=Float default=0.150000
+    [81] "VelocityX_smoothed" type=Float default=0.000000
+    [82] "VelocityY_smoothed" type=Float default=0.000000
+    [83] "VelocityZ_smoothed" type=Float default=0.000000
+    [84] "AngularY_smoothed" type=Float default=0.000000
+    [85] "rcs_imu_xp" type=Float default=0.000000
+    [86] "rcs_imu_xn" type=Float default=0.000000
+    [87] "rcs_imu_zp" type=Float default=0.000000
+    [88] "rcs_imu_zn" type=Float default=0.000000
+    [89] "rcs" type=Bool default=True
+  layers (75)
     [0] "base"
       defaultWeight=0.000000 blendingMode=Override ikPass=False syncedLayerIndex=-1 syncedLayerAffectsTiming=False mask=none
       stateMachine "base"
@@ -3804,7 +3806,137 @@ controller
                 conditions (1)
                   [0] "eyeshadow" IfNot 0.000000
         subStateMachines (0)
-    [56] "slot_back"
+    [56] "leg_reset_digi"
+      defaultWeight=1.000000 blendingMode=Override ikPass=False syncedLayerIndex=-1 syncedLayerAffectsTiming=False mask=none
+      stateMachine "leg_reset_digi"
+        defaultState="idle"
+        behaviours (0)
+        entryTransitions (0)
+        anyStateTransitions (0)
+        states (3)
+          state "idle"
+            writeDefaultValues=False
+            speed=1.000000 speedParameter="" speedParameterActive=False
+            cycleOffset=0.000000 cycleOffsetParameter="" cycleOffsetParameterActive=False
+            timeParameter="" timeParameterActive=False
+            mirror=False mirrorParameter="" mirrorParameterActive=False
+            iKOnFeet=False tag=""
+            motion clip "_Empty"
+              frameRate=60.000000 wrapMode=Default legacy=False
+              floatCurves (1) objectCurves (0)
+              contentHash=f46b8671f54d768b1430f8942938a1a3
+            behaviours (0)
+            transitions (1)
+              [0] -> state "off"
+                duration=0.000000 offset=0.000000 exitTime=0.000000 hasExitTime=False hasFixedDuration=True
+                interruptionSource=None orderedInterruption=True canTransitionToSelf=True
+                mute=False solo=False isExit=False
+                conditions (1)
+                  [0] "leg_reset_digi" If 0.000000
+          state "off"
+            writeDefaultValues=False
+            speed=1.000000 speedParameter="" speedParameterActive=False
+            cycleOffset=0.000000 cycleOffsetParameter="" cycleOffsetParameterActive=False
+            timeParameter="" timeParameterActive=False
+            mirror=False mirrorParameter="" mirrorParameterActive=False
+            iKOnFeet=False tag=""
+            motion clip "leg_reset_digi_off"
+              frameRate=60.000000 wrapMode=Default legacy=False
+              floatCurves (1) objectCurves (0)
+              contentHash=f356ac24161745590401dbf3ef4e39fb
+            behaviours (0)
+            transitions (1)
+              [0] -> state "on"
+                duration=0.000000 offset=0.000000 exitTime=1.000000 hasExitTime=True hasFixedDuration=True
+                interruptionSource=None orderedInterruption=True canTransitionToSelf=True
+                mute=False solo=False isExit=False
+                conditions (0)
+          state "on"
+            writeDefaultValues=False
+            speed=1.000000 speedParameter="" speedParameterActive=False
+            cycleOffset=0.000000 cycleOffsetParameter="" cycleOffsetParameterActive=False
+            timeParameter="" timeParameterActive=False
+            mirror=False mirrorParameter="" mirrorParameterActive=False
+            iKOnFeet=False tag=""
+            motion clip "leg_reset_digi_on"
+              frameRate=60.000000 wrapMode=Default legacy=False
+              floatCurves (1) objectCurves (0)
+              contentHash=d37b516833455a69471088cea50147a2
+            behaviours (0)
+            transitions (1)
+              [0] -> state "idle"
+                duration=0.000000 offset=0.000000 exitTime=0.000000 hasExitTime=False hasFixedDuration=True
+                interruptionSource=None orderedInterruption=True canTransitionToSelf=True
+                mute=False solo=False isExit=False
+                conditions (1)
+                  [0] "leg_reset_digi" IfNot 0.000000
+        subStateMachines (0)
+    [57] "leg_reset_ik"
+      defaultWeight=1.000000 blendingMode=Override ikPass=False syncedLayerIndex=-1 syncedLayerAffectsTiming=False mask=none
+      stateMachine "leg_reset_ik"
+        defaultState="idle"
+        behaviours (0)
+        entryTransitions (0)
+        anyStateTransitions (0)
+        states (3)
+          state "idle"
+            writeDefaultValues=False
+            speed=1.000000 speedParameter="" speedParameterActive=False
+            cycleOffset=0.000000 cycleOffsetParameter="" cycleOffsetParameterActive=False
+            timeParameter="" timeParameterActive=False
+            mirror=False mirrorParameter="" mirrorParameterActive=False
+            iKOnFeet=False tag=""
+            motion clip "_Empty"
+              frameRate=60.000000 wrapMode=Default legacy=False
+              floatCurves (1) objectCurves (0)
+              contentHash=f46b8671f54d768b1430f8942938a1a3
+            behaviours (0)
+            transitions (1)
+              [0] -> state "off"
+                duration=0.000000 offset=0.000000 exitTime=0.000000 hasExitTime=False hasFixedDuration=True
+                interruptionSource=None orderedInterruption=True canTransitionToSelf=True
+                mute=False solo=False isExit=False
+                conditions (1)
+                  [0] "leg_reset_ik" If 0.000000
+          state "off"
+            writeDefaultValues=False
+            speed=1.000000 speedParameter="" speedParameterActive=False
+            cycleOffset=0.000000 cycleOffsetParameter="" cycleOffsetParameterActive=False
+            timeParameter="" timeParameterActive=False
+            mirror=False mirrorParameter="" mirrorParameterActive=False
+            iKOnFeet=False tag=""
+            motion clip "leg_reset_ik_off"
+              frameRate=60.000000 wrapMode=Default legacy=False
+              floatCurves (4) objectCurves (0)
+              contentHash=2998aa76bbfca545f15ec68d6994655b
+            behaviours (0)
+            transitions (1)
+              [0] -> state "on"
+                duration=0.000000 offset=0.000000 exitTime=1.000000 hasExitTime=True hasFixedDuration=True
+                interruptionSource=None orderedInterruption=True canTransitionToSelf=True
+                mute=False solo=False isExit=False
+                conditions (0)
+          state "on"
+            writeDefaultValues=False
+            speed=1.000000 speedParameter="" speedParameterActive=False
+            cycleOffset=0.000000 cycleOffsetParameter="" cycleOffsetParameterActive=False
+            timeParameter="" timeParameterActive=False
+            mirror=False mirrorParameter="" mirrorParameterActive=False
+            iKOnFeet=False tag=""
+            motion clip "leg_reset_ik_on"
+              frameRate=60.000000 wrapMode=Default legacy=False
+              floatCurves (4) objectCurves (0)
+              contentHash=961b711fdabb70992bef4364b3ed81c4
+            behaviours (0)
+            transitions (1)
+              [0] -> state "idle"
+                duration=0.000000 offset=0.000000 exitTime=0.000000 hasExitTime=False hasFixedDuration=True
+                interruptionSource=None orderedInterruption=True canTransitionToSelf=True
+                mute=False solo=False isExit=False
+                conditions (1)
+                  [0] "leg_reset_ik" IfNot 0.000000
+        subStateMachines (0)
+    [58] "slot_back"
       defaultWeight=1.000000 blendingMode=Override ikPass=False syncedLayerIndex=-1 syncedLayerAffectsTiming=False mask=none
       stateMachine "slot_back"
         defaultState="idle"
@@ -3876,7 +4008,7 @@ controller
                 conditions (1)
                   [0] "back_slot" NotEqual 2.000000
         subStateMachines (0)
-    [57] "slot_thigh"
+    [59] "slot_thigh"
       defaultWeight=1.000000 blendingMode=Override ikPass=False syncedLayerIndex=-1 syncedLayerAffectsTiming=False mask=none
       stateMachine "slot_thigh"
         defaultState="idle"
@@ -3948,7 +4080,7 @@ controller
                 conditions (1)
                   [0] "thigh_slot" NotEqual 2.000000
         subStateMachines (0)
-    [58] "slot_loadout"
+    [60] "slot_loadout"
       defaultWeight=1.000000 blendingMode=Override ikPass=False syncedLayerIndex=-1 syncedLayerAffectsTiming=False mask=none
       stateMachine "slot_loadout"
         defaultState="idle"
@@ -4271,7 +4403,7 @@ controller
                 conditions (1)
                   [0] "loadout" NotEqual 3.000000
         subStateMachines (0)
-    [59] "rcs_smooth"
+    [61] "rcs_smooth"
       defaultWeight=1.000000 blendingMode=Override ikPass=False syncedLayerIndex=-1 syncedLayerAffectsTiming=False mask=none
       stateMachine "rcs_smooth"
         defaultState="smooth"
@@ -4422,7 +4554,7 @@ controller
             behaviours (0)
             transitions (0)
         subStateMachines (0)
-    [60] "rcs_pub_Velx"
+    [62] "rcs_pub_Velx"
       defaultWeight=1.000000 blendingMode=Override ikPass=False syncedLayerIndex=-1 syncedLayerAffectsTiming=False mask=none
       stateMachine "rcs_pub_Velx"
         defaultState="publish"
@@ -4455,7 +4587,7 @@ controller
             behaviours (0)
             transitions (0)
         subStateMachines (0)
-    [61] "rcs_pub_VelSmoothedx"
+    [63] "rcs_pub_VelSmoothedx"
       defaultWeight=1.000000 blendingMode=Override ikPass=False syncedLayerIndex=-1 syncedLayerAffectsTiming=False mask=none
       stateMachine "rcs_pub_VelSmoothedx"
         defaultState="publish"
@@ -4488,7 +4620,7 @@ controller
             behaviours (0)
             transitions (0)
         subStateMachines (0)
-    [62] "rcs_pub_Vely"
+    [64] "rcs_pub_Vely"
       defaultWeight=1.000000 blendingMode=Override ikPass=False syncedLayerIndex=-1 syncedLayerAffectsTiming=False mask=none
       stateMachine "rcs_pub_Vely"
         defaultState="publish"
@@ -4521,7 +4653,7 @@ controller
             behaviours (0)
             transitions (0)
         subStateMachines (0)
-    [63] "rcs_pub_VelSmoothedy"
+    [65] "rcs_pub_VelSmoothedy"
       defaultWeight=1.000000 blendingMode=Override ikPass=False syncedLayerIndex=-1 syncedLayerAffectsTiming=False mask=none
       stateMachine "rcs_pub_VelSmoothedy"
         defaultState="publish"
@@ -4554,7 +4686,7 @@ controller
             behaviours (0)
             transitions (0)
         subStateMachines (0)
-    [64] "rcs_pub_Velz"
+    [66] "rcs_pub_Velz"
       defaultWeight=1.000000 blendingMode=Override ikPass=False syncedLayerIndex=-1 syncedLayerAffectsTiming=False mask=none
       stateMachine "rcs_pub_Velz"
         defaultState="publish"
@@ -4587,7 +4719,7 @@ controller
             behaviours (0)
             transitions (0)
         subStateMachines (0)
-    [65] "rcs_pub_VelSmoothedz"
+    [67] "rcs_pub_VelSmoothedz"
       defaultWeight=1.000000 blendingMode=Override ikPass=False syncedLayerIndex=-1 syncedLayerAffectsTiming=False mask=none
       stateMachine "rcs_pub_VelSmoothedz"
         defaultState="publish"
@@ -4620,7 +4752,7 @@ controller
             behaviours (0)
             transitions (0)
         subStateMachines (0)
-    [66] "rcs_pub_AngVely"
+    [68] "rcs_pub_AngVely"
       defaultWeight=1.000000 blendingMode=Override ikPass=False syncedLayerIndex=-1 syncedLayerAffectsTiming=False mask=none
       stateMachine "rcs_pub_AngVely"
         defaultState="publish"
@@ -4653,7 +4785,7 @@ controller
             behaviours (0)
             transitions (0)
         subStateMachines (0)
-    [67] "rcs_pub_AngVelSmoothedy"
+    [69] "rcs_pub_AngVelSmoothedy"
       defaultWeight=1.000000 blendingMode=Override ikPass=False syncedLayerIndex=-1 syncedLayerAffectsTiming=False mask=none
       stateMachine "rcs_pub_AngVelSmoothedy"
         defaultState="publish"
@@ -4686,7 +4818,7 @@ controller
             behaviours (0)
             transitions (0)
         subStateMachines (0)
-    [68] "rcs_imu"
+    [70] "rcs_imu"
       defaultWeight=1.000000 blendingMode=Override ikPass=False syncedLayerIndex=-1 syncedLayerAffectsTiming=False mask=none
       stateMachine "rcs_imu"
         defaultState="imu"
@@ -4734,7 +4866,7 @@ controller
             behaviours (0)
             transitions (0)
         subStateMachines (0)
-    [69] "rcs_master"
+    [71] "rcs_master"
       defaultWeight=1.000000 blendingMode=Override ikPass=False syncedLayerIndex=-1 syncedLayerAffectsTiming=False mask=none
       stateMachine "rcs_master"
         defaultState="rcs_on"
@@ -4781,7 +4913,7 @@ controller
                 conditions (1)
                   [0] "rcs" IfNot 0.000000
         subStateMachines (0)
-    [70] "rcs_group_packs"
+    [72] "rcs_group_packs"
       defaultWeight=1.000000 blendingMode=Override ikPass=False syncedLayerIndex=-1 syncedLayerAffectsTiming=False mask=none
       stateMachine "rcs_group_packs"
         defaultState="packs_stowed"
@@ -4828,7 +4960,7 @@ controller
                 conditions (1)
                   [0] "back_slot" Equals 0.000000
         subStateMachines (0)
-    [71] "rcs_group_wings"
+    [73] "rcs_group_wings"
       defaultWeight=1.000000 blendingMode=Override ikPass=False syncedLayerIndex=-1 syncedLayerAffectsTiming=False mask=none
       stateMachine "rcs_group_wings"
         defaultState="wings_stowed"
@@ -4875,7 +5007,7 @@ controller
                 conditions (1)
                   [0] "wings_deployed" IfNot 0.000000
         subStateMachines (0)
-    [72] "rcs_group_thighs"
+    [74] "rcs_group_thighs"
       defaultWeight=1.000000 blendingMode=Override ikPass=False syncedLayerIndex=-1 syncedLayerAffectsTiming=False mask=none
       stateMachine "rcs_group_thighs"
         defaultState="thighs_stowed"

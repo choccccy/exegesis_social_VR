@@ -7,7 +7,8 @@
         "Exegesis.Shared.Editor",
         "Exegesis.RcsThruster.Editor",
         "Exegesis.Ncho.Editor",
-        "Exegesis.Fx.Editor"
+        "Exegesis.Fx.Editor",
+        "Exegesis.Text.Editor"
     ],
     "includePlatforms": [
         "Editor"

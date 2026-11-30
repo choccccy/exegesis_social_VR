@@ -85,13 +85,13 @@ MonoBehaviour:
     subMenu: {fileID: 0}
     subParameters: []
     labels: []
-  - name: Page 2 (snub)
+  - name: Leg Reset
     icon: {fileID: 2800000, guid: e487ab81ffc70ae4b9c97bb81d3668f9, type: 3}
     type: 103
     parameter:
       name: 
-    value: 0
+    value: 1
     style: 0
-    subMenu: {fileID: 0}
+    subMenu: {fileID: 11400000, guid: a6206589d36f8d84498bfecd95c98d99, type: 2}
     subParameters: []
     labels: []

@@ -21,7 +21,10 @@ namespace Exegesis.NchoEyes
     /// Encoding: each channel stores a small integer n as the byte n * 8 (decode with
     /// round(v * 255 / 8)). Non-LED texels are all zero; every LED texel is non-zero in all
     /// four channels, so no channel is ever a "transparent" zero that a paint tool might eat.
-    ///   R = chevron id + 1: 1 tex-left rear, 2 tex-left front, 3 tex-right rear, 4 tex-right front
+    ///   R = chevron id * 2 + half + 1 (1..8). Chevron id: 0 tex-left rear, 1 tex-left front,
+    ///       2 tex-right rear, 3 tex-right front. Half: every chevron is 2 texels thick (each
+    ///       texel column holds 2 vertically adjacent texels); half 1 is the lower one in the
+    ///       texture, i.e. the more face-forward one. Gaze X peels these rows one at a time.
     ///   G = off frame: first blink frame (1..N-1) where the LED is dark; N = never dark
     ///   B = texel-column index from the chevron's texture-left end + 1
     ///   A = texel-column index from the chevron's texture-right end + 1
@@ -53,6 +56,7 @@ namespace Exegesis.NchoEyes
             public int X, Row; // Row is top-down, as in an image editor
             public Chevron Chevron;
             public int OffFrame;
+            public int Half; // 1 = the more face-forward (lower in the texture) texel of its column
             public int IndexFromLeft, IndexFromRight;
         }
 
@@ -177,6 +181,23 @@ namespace Exegesis.NchoEyes
             {
                 int minCol = int.MaxValue, maxCol = int.MinValue;
                 foreach (var p in comps[i]) { minCol = Mathf.Min(minCol, p.x); maxCol = Mathf.Max(maxCol, p.x); }
+
+                // Each texel column of a chevron is exactly 2 vertically adjacent texels; the lower
+                // (larger row) one is the face-forward half.
+                var rowsByCol = new Dictionary<int, List<int>>();
+                foreach (var p in comps[i])
+                {
+                    if (!rowsByCol.TryGetValue(p.x, out var rows)) rowsByCol[p.x] = rows = new List<int>();
+                    rows.Add(p.y);
+                }
+                foreach (var kv in rowsByCol)
+                {
+                    var r = kv.Value;
+                    if (r.Count != 2 || Mathf.Abs(r[0] - r[1]) != 1)
+                        throw new System.InvalidOperationException(
+                            $"{GlowMaskPath}: chevron {chevronOf[i]} column x={kv.Key} must be exactly 2 vertically adjacent texels (gaze X peels the halves), found rows [{string.Join(",", r)}].");
+                }
+
                 foreach (var p in comps[i])
                 {
                     int off = frames;
@@ -193,6 +214,7 @@ namespace Exegesis.NchoEyes
                     result.Add(new LedTexel
                     {
                         X = p.x, Row = p.y, Chevron = chevronOf[i], OffFrame = off,
+                        Half = p.y == Mathf.Max(rowsByCol[p.x][0], rowsByCol[p.x][1]) ? 1 : 0,
                         IndexFromLeft = col - minCol, IndexFromRight = maxCol - col,
                     });
                 }
@@ -260,7 +282,7 @@ namespace Exegesis.NchoEyes
             foreach (var l in leds)
             {
                 px[(height - 1 - l.Row) * width + l.X] = new Color32(
-                    Enc((int)l.Chevron + 1), Enc(l.OffFrame), Enc(l.IndexFromLeft + 1), Enc(l.IndexFromRight + 1));
+                    Enc((int)l.Chevron * 2 + l.Half + 1), Enc(l.OffFrame), Enc(l.IndexFromLeft + 1), Enc(l.IndexFromRight + 1));
             }
             var prof = BlinkProfiles(leds);
             for (int c = 0; c < 4; c++)

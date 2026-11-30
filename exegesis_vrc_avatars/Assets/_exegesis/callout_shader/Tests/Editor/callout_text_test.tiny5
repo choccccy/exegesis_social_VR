@@ -1,0 +1,22 @@
+{
+  "CONFIG": {
+    "WIDTH": 16,
+    "HEIGHT": 19,
+    "PADDING_X": 0,
+    "PADDING_Y": 0,
+    "CURSOR_CHAR": " ",
+    "CURSOR_BLINK_DELAY_MS": 360,
+    "START_FRAME_DELAY_MS": 100,
+    "DELAY_PROMPT_MS": 100,
+    "SEGMENT_DELAY_MS": 100,
+    "DELAY_NEWLINE_MS": 100,
+    "DELAY_FINAL_MS": 100,
+    "PROMPT_FG": [255, 255, 255],
+    "TEXT_FG": [255, 255, 255],
+    "CHAR_SPACING": 1,
+    "LINE_SPACING": 1
+  },
+  "events": [
+    {"id": "blocks", "prompt": "", "text": "███", "char_delay": 10}
+  ]
+}

@@ -35,6 +35,9 @@ namespace Exegesis.HudShader.Tests
             "_StatusBar1Fill",
             "_StatusBar2Fill",
             "_Overlay2Enabled",
+            "_TextEnabled",
+            "_TextBlob",
+            "_TextReveal",
         };
 
         public static Shader LoadShader()

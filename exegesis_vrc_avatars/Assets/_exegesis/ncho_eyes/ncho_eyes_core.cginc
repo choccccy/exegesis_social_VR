@@ -22,7 +22,9 @@ struct NchoEyeSettings
     // Per TEXTURE half (a UV-layout fact, so Swap Sides never affects it).
     // 0: face-up is toward the chevron's texture-right end. 1: toward texture-left.
     float upFlipTexL, upFlipTexR;
-    float gazeXDeadzone;
+    float gazeXDeadzone;      // |gaze X| at or below this: all 4 rows of each side lit
+    float gazeXRange;         // |gaze X| at which the last peel step is reached
+    float gazeXMaxPeel;       // rows peeled at the extreme (1-3): 2 = one whole chevron
     float gazeYMaxShift;      // texel columns the blink window moves at full gaze Y
     float gazeYFullAtUp;      // gaze Y (looking up) at which the shift reaches gazeYMaxShift
     float gazeYFullAtDown;    // |gaze Y| (looking down) at which it does
@@ -33,8 +35,10 @@ struct NchoEyeSettings
     float lidClosedAt;        // lid below this: fully closed (last frame)
     float squintOn, squintFull;
     float squintMax;          // how closed full squint gets, 0..1 of the way to fully closed
+    float lidWidenStart, lidWidenFull; // lid range of VRCFT's widen (0.75 -> 1)
     float shadowUpperTexels, shadowLowerTexels; // eyeshadow: texels dimmed at the top and bottom...
     float shadowLevel;                          // ...to this brightness
+    float shadowUpperWiden, shadowLowerWiden;   // texels each band retracts by at full widen
 };
 
 struct NchoEyeLed
@@ -43,6 +47,7 @@ struct NchoEyeLed
     bool  isNchoLeft;
     bool  isFront;
     int   chevronId;          // 0 texL rear, 1 texL front, 2 texR rear, 3 texR front
+    int   depth;              // 0..3 across the side, rear to front: rear back/front half, front back/front half
     int   offFrame;           // first blink frame at which this LED is dark; N = never
     int   fromTexLeft;        // column index from the chevron's texture-left end
     int   fromTexRight;
@@ -56,10 +61,11 @@ NchoEyeLed NchoEyeDecodeTexel(float4 t, NchoEyeSettings s)
     NchoEyeLed led;
     int r = NchoEyeDecode(t.r);
     led.isLed = r > 0;
-    led.chevronId = max(r - 1, 0);
+    led.chevronId = max(r - 1, 0) >> 1;     // R = chevron * 2 + half + 1
     bool texLeft = led.chevronId < 2;
     led.isNchoLeft = (s.swapSides > 0.5) ? texLeft : !texLeft;
     led.isFront = (led.chevronId & 1) == 1;
+    led.depth = (led.isFront ? 2 : 0) + (max(r - 1, 0) & 1);
     led.offFrame = NchoEyeDecode(t.g);
     led.fromTexLeft = NchoEyeDecode(t.b) - 1;
     led.fromTexRight = NchoEyeDecode(t.a) - 1;
@@ -136,6 +142,27 @@ int NchoEyeKeepVisible(int t, Texture2D<float4> map, int chevronId, int frame, i
     return clamp(t, k - 1 - hi, len - k - lo);
 }
 
+// Gaze X: how many depth rows of a side to peel, + = from the front (looking toward this side),
+// - = from the rear (looking away). Nothing within the deadzone; the first row goes just past it
+// and the last (gazeXMaxPeel) at gazeXRange, the steps between spread evenly.
+int NchoEyeGazePeel(float toward, NchoEyeSettings s)
+{
+    float a = abs(toward);
+    if (a <= s.gazeXDeadzone) return 0;
+    int n = clamp((int)round(s.gazeXMaxPeel), 1, 3);
+    float t = saturate((a - s.gazeXDeadzone) / max(s.gazeXRange - s.gazeXDeadzone, 1e-4));
+    int p = 1 + (int)floor(t * (n - 1) + 1e-4);
+    return toward > 0 ? p : -p;
+}
+
+// Widen (lid above lidWidenStart): how many texels a band of `texels` retracts by at this lid,
+// stepping one texel at a time up to `widenTexels` at lidWidenFull.
+float NchoEyeWidenedBand(float texels, float widenTexels, float lid, NchoEyeSettings s)
+{
+    float w = saturate((lid - s.lidWidenStart) / max(s.lidWidenFull - s.lidWidenStart, 1e-4));
+    return max(round(texels) - round(w * widenTexels), 0);
+}
+
 // Is this column within `texels` of a chevron end (one eyeshadow band)?
 bool NchoEyeShadowBand(int fromEnd, float texels)
 {
@@ -148,20 +175,21 @@ float NchoEyeLevel(NchoEyeLed led, NchoEyeInputs i, NchoEyeSettings s, Texture2D
 {
     if (!led.isLed) return 0;
 
-    // Not tracking: neutral static - fully open, no shift, gaze centred.
+    // Not tracking: neutral static - relaxed open (0.75, not widened), no shift, gaze centred.
     if (i.trackingActive < 0.5)
     {
-        i.lidL = 1; i.lidR = 1; i.squintL = 0; i.squintR = 0; i.gazeX = 0; i.gazeY = 0;
+        i.lidL = 0.75; i.lidR = 0.75; i.squintL = 0; i.squintR = 0; i.gazeX = 0; i.gazeY = 0;
     }
 
-    // Gaze X (VRCFT: -X = looking left). Within +-deadzone both chevrons are lit. Past it, the
-    // side being looked toward shows only its rear chevron and the other side only its front.
-    // With gaze X disabled both chevrons are always lit.
+    // Gaze X (VRCFT: -X = looking left). Within +-deadzone all 4 depth rows of each side are lit.
+    // Past it the side looked toward peels rows from the front, and the other side from the rear,
+    // one row per step (Max Peel 2 = down to one chevron). Gaze X disabled: nothing peels.
     if (i.gazeXEnable > 0.5)
     {
         float toward = led.isNchoLeft ? -i.gazeX : i.gazeX; // + = looking toward this side
-        if (toward >  s.gazeXDeadzone &&  led.isFront) return 0;
-        if (toward < -s.gazeXDeadzone && !led.isFront) return 0;
+        int peel = NchoEyeGazePeel(toward, s);
+        if (peel > 0 && led.depth >= 4 - peel) return 0;
+        if (peel < 0 && led.depth < -peel) return 0;
     }
 
     float lid    = led.isNchoLeft ? i.lidL : i.lidR;
@@ -188,8 +216,9 @@ float NchoEyeLevel(NchoEyeLed led, NchoEyeInputs i, NchoEyeSettings s, Texture2D
     // Past either end it counts as inside that end's band.
     int gazeSrc = led.fromTexLeft - tGaze;
     int srcFromBottom = led.bottomIsTexLeft ? gazeSrc : len - 1 - gazeSrc;
-    bool shaded = NchoEyeShadowBand(len - 1 - srcFromBottom, s.shadowUpperTexels)
-               || NchoEyeShadowBand(srcFromBottom, s.shadowLowerTexels);
+    // Widen winds both bands back toward their ends, a texel at a time.
+    bool shaded = NchoEyeShadowBand(len - 1 - srcFromBottom, NchoEyeWidenedBand(s.shadowUpperTexels, s.shadowUpperWiden, lid, s))
+               || NchoEyeShadowBand(srcFromBottom, NchoEyeWidenedBand(s.shadowLowerTexels, s.shadowLowerWiden, lid, s));
     return shaded ? s.shadowLevel : 1.0;
 }
 
@@ -197,9 +226,9 @@ float NchoEyeLevel(NchoEyeLed led, NchoEyeInputs i, NchoEyeSettings s, Texture2D
 float4 NchoEyeDebug(int view, NchoEyeLed led, NchoEyeInputs i, NchoEyeSettings s, Texture2D<float4> map)
 {
     if (view == 0 || !led.isLed) return 0;
-    if (view == 1) // chevron: red = ncho-left, blue = ncho-right; bright = front, dim = rear
+    if (view == 1) // chevron: red = ncho-left, blue = ncho-right; brighter toward the front, per half
     {
-        float b = led.isFront ? 1.0 : 0.3;
+        float b = 0.25 + 0.25 * led.depth;
         return float4(led.isNchoLeft ? float3(b, 0, 0) : float3(0, 0, b), 1);
     }
     if (view == 2) // blink off-frame: dark = goes out first, white = stays lit longest

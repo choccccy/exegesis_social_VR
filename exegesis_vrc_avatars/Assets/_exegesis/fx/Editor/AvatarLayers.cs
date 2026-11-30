@@ -107,6 +107,12 @@ namespace Exegesis.Fx
                     result = BuildClip(aac, c);
                     break;
 
+                case SelectorClip sc:
+                    var selector = ExegesisAac.Clip(aac, sc.Name);
+                    sc.WriteTo(selector.Clip);
+                    result = selector.Clip;
+                    break;
+
                 case Blend1D b:
                     var tree = ExegesisAac.Tree1D(aac, b.Name, layer.FloatParameter(b.Param));
                     foreach (var (threshold, clip) in b.Children)
@@ -132,7 +138,7 @@ namespace Exegesis.Fx
             clip.Animating(edit =>
             {
                 foreach (var v in spec.Values)
-                    edit.Animates(v.RendererPath, typeof(SkinnedMeshRenderer), "material." + v.Property)
+                    edit.Animates(v.RendererPath, v.RendererType, "material." + v.Property)
                         .WithOneFrame(v.Value);
             });
             return clip.Clip;

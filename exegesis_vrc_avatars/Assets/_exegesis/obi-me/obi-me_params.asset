@@ -278,7 +278,7 @@ MonoBehaviour:
   - name: right_thigh_panels
     valueType: 2
     saved: 1
-    defaultValue: 1
+    defaultValue: 0
     networkSynced: 1
     bitWidth: 8
     useCustomLerpDuration: 0
@@ -341,7 +341,7 @@ MonoBehaviour:
   - name: eyeshadow
     valueType: 2
     saved: 1
-    defaultValue: 0
+    defaultValue: 1
     networkSynced: 1
     bitWidth: 8
     useCustomLerpDuration: 0
@@ -386,7 +386,7 @@ MonoBehaviour:
   - name: back_slot
     valueType: 0
     saved: 1
-    defaultValue: 1
+    defaultValue: 0
     networkSynced: 1
     bitWidth: 8
     useCustomLerpDuration: 0

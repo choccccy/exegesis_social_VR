@@ -138,7 +138,7 @@ namespace Exegesis.Ncho
         {
             new Slot
             {
-                Param = "back_slot", Default = 1, Suffix = "back",
+                Param = "back_slot", Default = 0, Suffix = "back",
                 Members = new[]
                 {
                     Props(1, "thruster_backpack"),

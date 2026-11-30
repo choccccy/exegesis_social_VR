@@ -39,7 +39,37 @@ namespace Exegesis.Fx
                     ParamSpec.Bool("wing_sensor_lower"),
                     ParamSpec.Bool("wing_sensor_upper"),
                 })
-                .Concat(LedEyeParameters());
+                .Concat(LedEyeParameters())
+                .Concat(new[] { ParamSpec.Bool(LegResetDigi), ParamSpec.Bool(LegResetIk) });
+
+        // ------------------------------------------------------------------ leg IK reset
+
+        /// <summary>
+        /// Config ▸ Leg Reset. The digitigrade legs' FinalIK rig (DigiLegStuff, a child of the
+        /// avatar root: VirtualThigh.L/R ▸ VirtualShin.L/R, each shin carrying FABRIK, AimIK and
+        /// a RotationLimitHinge) drifts out of shape after long sitting. Each button switches part
+        /// of it off for a second and back on, to make FinalIK start fresh:
+        ///   leg_reset_digi: the whole DigiLegStuff GameObject.
+        ///   leg_reset_ik:   only FABRIK and AimIK on both shins.
+        /// Synced (FinalIK runs on every viewer's client, so their copies drift too), not saved.
+        /// </summary>
+        private const string LegResetDigi = "leg_reset_digi";
+        private const string LegResetIk = "leg_reset_ik";
+
+        /// <summary>
+        /// idle → off (a 1 s clip) → on → back to idle once the button is released. A tap runs
+        /// the whole cycle even if released early. With Write Defaults off, idle's empty clip
+        /// leaves the rig as `on` set it.
+        /// </summary>
+        private static LayerSpec LegReset(string layer, string param, string offClip, string onClip) =>
+            new LayerSpec(layer)
+                .State("idle", Clips.Empty)
+                .State("off", offClip)
+                .State("on", onClip)
+                .Go("idle", "off", 0f, Cond.If(param))
+                .Go("off", "on", 0f).AfterExitTime(1f)
+                .Go("on", "idle", 0f, Cond.IfNot(param))
+                .Default("idle");
 
         // ------------------------------------------------------------------ LED eyes
 
@@ -50,14 +80,18 @@ namespace Exegesis.Fx
         /// EyeTrackingActive defaults TRUE. VRCFT only sends it on load or when a module's
         /// status changes, and in testing it never reached the avatar, so with a default of
         /// false the eyes sat in neutral forever while the gaze/lid values arrived. Defaulting
-        /// true costs nothing: at the other inputs' defaults (lids 1, squint 0, gaze 0) the
-        /// shader draws exactly the neutral eyes anyway. An explicit false from VRCFT still
+        /// true costs nothing: at the other inputs' defaults (lids 0.75, squint 0, gaze 0) the
+        /// shader draws exactly the neutral eyes anyway.
+        ///
+        /// The lids default to 0.75, VRCFT's relaxed open, not 1: above 0.75 is "widen", which
+        /// winds the eyeshadow back, so a default of 1 would show widened eyes to anyone who
+        /// hasn't received the wearer's values yet. An explicit false from VRCFT still
         /// switches to neutral, which is what stops stale values when tracking drops.
         /// </summary>
         private static readonly (string Param, string Property, float Min, float Max, float Default)[] LedEyeFloats =
         {
-            ("FT/v2/EyeLidLeft", "_NchoEyeLidL", 0f, 1f, 1f),
-            ("FT/v2/EyeLidRight", "_NchoEyeLidR", 0f, 1f, 1f),
+            ("FT/v2/EyeLidLeft", "_NchoEyeLidL", 0f, 1f, 0.75f),
+            ("FT/v2/EyeLidRight", "_NchoEyeLidR", 0f, 1f, 0.75f),
             ("FT/v2/EyeSquintLeft", "_NchoEyeSquintL", 0f, 1f, 0f),
             ("FT/v2/EyeSquintRight", "_NchoEyeSquintR", 0f, 1f, 0f),
             ("FT/v2/EyeX", "_NchoEyeX", -1f, 1f, 0f),
@@ -89,7 +123,9 @@ namespace Exegesis.Fx
         private static IEnumerable<ExpressionParam> LedEyeExpressions() =>
             LedEyeFloats.Select(e => ExpressionParam.Float(e.Param, e.Default, saved: false, synced: true))
                 .Append(ExpressionParam.Bool(EyeTrackingActive, true, saved: false, synced: true))
-                .Append(ExpressionParam.Bool(GazeXEnabled, true, saved: true, synced: true));
+                .Append(ExpressionParam.Bool(GazeXEnabled, true, saved: true, synced: true))
+                .Append(ExpressionParam.Bool(LegResetDigi, saved: false, synced: true))
+                .Append(ExpressionParam.Bool(LegResetIk, saved: false, synced: true));
 
         /// <summary>
         /// Gaze is held (not updated) while either lid is below this. The Beyond 2e + Baballonia
@@ -186,11 +222,15 @@ namespace Exegesis.Fx
                 .SubMenu("Thighs", thighs)
                 .Toggle("Wings", "wings_deployed");
 
+            var legReset = new MenuSpec($"{Anim}/LEG RESET MENU.asset", CommonExpressions.NchoParams)
+                .Button("Reset Digi Legs", LegResetDigi)
+                .Button("Reset Shin IK", LegResetIk);
+
             var main = new MenuSpec($"{Anim}/ncho_main_menu.asset", CommonExpressions.NchoParams)
                 .SubMenu("Equipment", equipment, Icons.Equipment)
                 .Toggle("RCS", "rcs")
                 .SubMenu("Panels", CommonExpressions.NchoPanels(), Icons.Panels)
-                .SubMenu("Config", CommonExpressions.NchoConfig(), Icons.Config)
+                .SubMenu("Config", CommonExpressions.NchoConfig(legReset), Icons.Config)
                 .SubMenu("Expression", CommonExpressions.Expression(), Icons.Expression);
 
             // Not on the main menu: ncho_verypoor_features.prefab installs it through VRCFury.
@@ -248,6 +288,10 @@ namespace Exegesis.Fx
             yield return TouchNeutral();
             foreach (var t in Touches()) yield return t;
             yield return Eyeshadow(off: LedEyeshadowOff, on: LedEyeshadowOn);
+            yield return LegReset("leg_reset_digi", LegResetDigi,
+                                  Clips.Ncho("leg_reset_digi_off"), Clips.Ncho("leg_reset_digi_on"));
+            yield return LegReset("leg_reset_ik", LegResetIk,
+                                  Clips.Ncho("leg_reset_ik_off"), Clips.Ncho("leg_reset_ik_on"));
         }
     }
 }

@@ -1,6 +1,6 @@
 #T#NchoEyesProperties
 //ifex _NchoEyesEnable==0
-[HideInInspector] m_start_nchoEyes (" Nchọ LED Eyes v0.11.0--{reference_property:_NchoEyesEnable}", Float) = 0
+[HideInInspector] m_start_nchoEyes (" Nchọ LED Eyes v0.12.0--{reference_property:_NchoEyesEnable}", Float) = 0
 [HideInInspector][ThryToggle(POI_NCHO_EYES)] _NchoEyesEnable ("Enable", Float) = 0
 [Helpbox(1)] _NchoEyeHelpIntro ("Drives ncho's LED-chevron eyes from VRCFT face tracking. Writes a per-pixel emission mask into a global mask; set Emission 0's Global Mask to the same channel with Replace blending. Full write-up: docs/ncho-eyes.md.", Int) = 0
 [NoScaleOffset] _NchoEyeLedMap ("LED Map--{tooltip:''ncho_eye_led_map.png, baked by Tools > Exegesis > ncho Eyes > Bake LED Map. Point filtered, uncompressed, linear. Read on UV0.''}", 2D) = "black" { }
@@ -9,8 +9,8 @@
 
 [HideInInspector] s_start_nchoEyesInputs ("Inputs (driven by FX)--{persistent_expand:true,default_expand:false}", Float) = 0
 [Helpbox(1)] _NchoEyeHelpInputs ("These are set by ncho's FX layers (eyes_led_*) from the VRCFT parameters, and must be marked Animated (when locked). Values typed here are overwritten in game; use Debug Inputs to test instead.", Int) = 0
-_NchoEyeLidL ("Eye Lid Left--{tooltip:''FT/v2/EyeLidLeft. 0 closed, 0.75 relaxed, 1 wide.''}", Range(0, 1)) = 1
-_NchoEyeLidR ("Eye Lid Right--{tooltip:''FT/v2/EyeLidRight.''}", Range(0, 1)) = 1
+_NchoEyeLidL ("Eye Lid Left--{tooltip:''FT/v2/EyeLidLeft. 0 closed, 0.75 relaxed, 1 wide.''}", Range(0, 1)) = 0.75
+_NchoEyeLidR ("Eye Lid Right--{tooltip:''FT/v2/EyeLidRight.''}", Range(0, 1)) = 0.75
 _NchoEyeSquintL ("Eye Squint Left--{tooltip:''FT/v2/EyeSquintLeft.''}", Range(0, 1)) = 0
 _NchoEyeSquintR ("Eye Squint Right--{tooltip:''FT/v2/EyeSquintRight.''}", Range(0, 1)) = 0
 _NchoEyeX ("Gaze X--{tooltip:''FT/v2/EyeX. Negative = looking toward the left of ncho.''}", Range(-1, 1)) = 0
@@ -45,8 +45,12 @@ _NchoEyeDbgY ("Gaze Y", Range(-1, 1)) = 0
 [HideInInspector] s_end_nchoEyesLayout ("", Float) = 0
 
 [HideInInspector] s_start_nchoEyesGaze ("Calibration: Gaze--{persistent_expand:true,default_expand:false}", Float) = 0
-[Helpbox(1)] _NchoEyeHelpGazeX ("Gaze X Deadzone: within this much of centre both chevrons on each side are lit. Past it, the side you look toward shows only its rear chevron and the other side only its front. Higher = wider neutral (more looking needed). Range 0 to 1 of VRCFT's full look.", Int) = 0
+[Helpbox(1)] _NchoEyeHelpGazeX ("Gaze X Deadzone: within this much of centre all 4 rows of each side (both halves of both chevrons) are lit. Just past it, the side you look toward loses its front-most row and the other side its rear-most row. Higher = wider neutral (more looking needed). Range 0 to 1 of VRCFT's full look.", Int) = 0
 _NchoEyeGazeXDeadzone ("Gaze X Deadzone", Range(0, 1)) = 0.55
+[Helpbox(1)] _NchoEyeHelpGazeXRange ("Gaze X Range: the gaze X at which the last row is peeled. The steps between the deadzone and here are spread evenly. Lower = more sensitive.", Int) = 0
+_NchoEyeGazeXRange ("Gaze X Range", Range(0, 1)) = 0.8
+[Helpbox(1)] _NchoEyeHelpGazeXPeel ("Gaze X Max Peel: how many rows a side loses at the extreme. 2 = one whole chevron (the side looked toward keeps its rear chevron and the other side its front). 3 = down to a single row. 1 = only the outermost row.", Int) = 0
+[IntRange] _NchoEyeGazeXMaxPeel ("Gaze X Max Peel (rows)", Range(1, 3)) = 2
 [Helpbox(1)] _NchoEyeHelpGazeYShift ("Gaze Y Max Shift: how many texel columns the lit window (and eyeshadow) slides up or down at a full look up or down. 0 disables gaze Y.", Int) = 0
 _NchoEyeGazeYMaxShift ("Gaze Y Max Shift (texels)", Range(0, 16)) = 8
 [Helpbox(1)] _NchoEyeHelpGazeYFull ("Gaze Y Range (Up / Down): how far you have to look up, or down, to reach the Max Shift. Set separately because trackers rarely report the two directions the same. Lower = more sensitive. If looking down moves the eyes too much, raise Down.", Int) = 0
@@ -65,6 +69,9 @@ _NchoEyeGazeYKeepVisible ("Gaze Y Keep Visible (texels)", Range(1, 16)) = 4
 _NchoEyeLidOpenAt ("Lid Open At", Range(0, 1)) = 0.5
 [Helpbox(1)] _NchoEyeHelpLidClosed ("Lid Closed At: below this lid value the eye is fully shut. The frames in between are spread evenly from Open At down to here.", Int) = 0
 _NchoEyeLidClosedAt ("Lid Closed At", Range(0, 1)) = 0.1
+[Helpbox(1)] _NchoEyeHelpLidWiden ("Lid Widen Start / Full: VRCFT reports eyes opened wide as lid values above 0.75. Over this range the eyeshadow winds back (see Calibration: Eyeshadow). Lower Full if your tracker never reaches 1.", Int) = 0
+_NchoEyeLidWidenStart ("Lid Widen Start", Range(0, 1)) = 0.75
+_NchoEyeLidWidenFull ("Lid Widen Full", Range(0, 1)) = 1
 [Helpbox(1)] _NchoEyeHelpSquintOn ("Squint On: squint below this does nothing. Just above it the eye closes by one frame.", Int) = 0
 _NchoEyeSquintOn ("Squint On", Range(0, 1)) = 0.35
 [Helpbox(1)] _NchoEyeHelpSquintFull ("Squint Full: the squint value that reaches Squint Max. Lower it if your tracker's squint never gets this high.", Int) = 0
@@ -78,6 +85,9 @@ _NchoEyeSquintMax ("Squint Max", Range(0, 1)) = 0.867
 _NchoEyeShadowLevel ("Eyeshadow Level", Range(0, 1)) = 0.094
 _NchoEyeShadowUpperTexels ("Eyeshadow Upper Height (texels)", Range(0, 16)) = 8
 _NchoEyeShadowLowerTexels ("Eyeshadow Lower Height (texels)", Range(0, 8)) = 2
+[Helpbox(1)] _NchoEyeHelpShadowWiden ("Eyeshadow Widen Retract: how many texels each band winds back by at full widen (Lid Widen Full), one texel at a time. Each band shrinks toward its own end of the chevron. Lower 2 = the bottom band vanishes fully.", Int) = 0
+_NchoEyeShadowUpperWiden ("Eyeshadow Upper Widen Retract (texels)", Range(0, 16)) = 4
+_NchoEyeShadowLowerWiden ("Eyeshadow Lower Widen Retract (texels)", Range(0, 8)) = 2
 [HideInInspector] s_end_nchoEyesShadow ("", Float) = 0
 
 [HideInInspector] m_end_nchoEyes ("", Float) = 0
@@ -119,6 +129,8 @@ _NchoEyeShadowLowerTexels ("Eyeshadow Lower Height (texels)", Range(0, 8)) = 2
 	float _NchoEyeUpFlipTexL;
 	float _NchoEyeUpFlipTexR;
 	float _NchoEyeGazeXDeadzone;
+	float _NchoEyeGazeXRange;
+	float _NchoEyeGazeXMaxPeel;
 	float _NchoEyeGazeYMaxShift;
 	float _NchoEyeGazeYFullAtUp;
 	float _NchoEyeGazeYFullAtDown;
@@ -126,12 +138,16 @@ _NchoEyeShadowLowerTexels ("Eyeshadow Lower Height (texels)", Range(0, 8)) = 2
 	float _NchoEyeGazeYDeadzoneDown;
 	float _NchoEyeGazeYKeepVisible;
 	float _NchoEyeLidOpenAt;
+	float _NchoEyeLidWidenStart;
+	float _NchoEyeLidWidenFull;
 	float _NchoEyeLidClosedAt;
 	float _NchoEyeSquintOn;
 	float _NchoEyeSquintFull;
 	float _NchoEyeSquintMax;
 	float _NchoEyeShadowUpperTexels;
 	float _NchoEyeShadowLowerTexels;
+	float _NchoEyeShadowUpperWiden;
+	float _NchoEyeShadowLowerWiden;
 	float _NchoEyeShadowLevel;
 #endif
 //endex
@@ -165,6 +181,8 @@ void ApplyNchoEyes(in PoiMesh poiMesh, inout PoiMods poiMods)
 	s.upFlipTexL = _NchoEyeUpFlipTexL;
 	s.upFlipTexR = _NchoEyeUpFlipTexR;
 	s.gazeXDeadzone = _NchoEyeGazeXDeadzone;
+	s.gazeXRange = _NchoEyeGazeXRange;
+	s.gazeXMaxPeel = _NchoEyeGazeXMaxPeel;
 	s.gazeYMaxShift = _NchoEyeGazeYMaxShift;
 	s.gazeYFullAtUp = _NchoEyeGazeYFullAtUp;
 	s.gazeYFullAtDown = _NchoEyeGazeYFullAtDown;
@@ -172,12 +190,16 @@ void ApplyNchoEyes(in PoiMesh poiMesh, inout PoiMods poiMods)
 	s.gazeYDeadzoneDown = _NchoEyeGazeYDeadzoneDown;
 	s.gazeYKeepVisible = _NchoEyeGazeYKeepVisible;
 	s.lidOpenAt = _NchoEyeLidOpenAt;
+	s.lidWidenStart = _NchoEyeLidWidenStart;
+	s.lidWidenFull = _NchoEyeLidWidenFull;
 	s.lidClosedAt = _NchoEyeLidClosedAt;
 	s.squintOn = _NchoEyeSquintOn;
 	s.squintFull = _NchoEyeSquintFull;
 	s.squintMax = _NchoEyeSquintMax;
 	s.shadowUpperTexels = _NchoEyeShadowUpperTexels;
 	s.shadowLowerTexels = _NchoEyeShadowLowerTexels;
+	s.shadowUpperWiden = _NchoEyeShadowUpperWiden;
+	s.shadowLowerWiden = _NchoEyeShadowLowerWiden;
 	s.shadowLevel = _NchoEyeShadowLevel;
 
 	NchoEyeInputs i;

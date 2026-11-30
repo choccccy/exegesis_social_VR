@@ -48,8 +48,8 @@ Material:
     - _NchoEyeDbgY: 1
     - _DebugView: 0
     - _EmissionStrength: 1
-    - _NchoEyeLidL: 1
-    - _NchoEyeLidR: 1
+    - _NchoEyeLidL: 0.75
+    - _NchoEyeLidR: 0.75
     - _NchoEyeSquintL: 0
     - _NchoEyeSquintR: 0
     - _NchoEyeTrackingActive: 1

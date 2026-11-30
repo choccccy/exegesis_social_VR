@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Id: Exegesis_NchoEyes
   Name: "Nch\u1ECD LED Eyes"
-  Version: 0.11.0
+  Version: 0.12.0
   Author: Exegesis
   Description: 'ncho''s LED-chevron eyes: writes the lit-LED mask into a global mask
     for Emission 0. See docs/ncho-eyes.md.'

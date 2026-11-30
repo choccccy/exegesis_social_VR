@@ -39,6 +39,29 @@ namespace Exegesis.NchoEyes.Tests
             Assert.That(byChevron[Baker.Chevron.TexRightFront].Concat(byChevron[Baker.Chevron.TexRightRear]).All(l => l.X >= mid));
         }
 
+        /// <summary>
+        /// Gaze X peels each chevron half by half, so every texel column holds exactly one texel
+        /// of each half, the face-forward (half 1) one lower in the texture, and R encodes both.
+        /// </summary>
+        [Test]
+        public void EveryColumn_HasOneTexelOfEachHalf_ForwardIsLower()
+        {
+            var leds = Baker.Analyze(_glow, _sheet);
+            foreach (var col in leds.GroupBy(l => (l.Chevron, l.X)))
+            {
+                var c = col.OrderBy(l => l.Row).ToList();
+                Assert.AreEqual(2, c.Count, $"{col.Key} texel count");
+                Assert.AreEqual(1, c[1].Row - c[0].Row, $"{col.Key} rows must be adjacent");
+                Assert.AreEqual(0, c[0].Half, $"{col.Key} upper texel is the back half");
+                Assert.AreEqual(1, c[1].Half, $"{col.Key} lower texel is the front half");
+            }
+
+            var img = new Baker.Image(_glow.Width, _glow.Height,
+                Baker.Encode(leds, Baker.CountFrames(_glow, _sheet), _glow.Width, _glow.Height));
+            foreach (var l in leds)
+                Assert.AreEqual((int)l.Chevron * 2 + l.Half + 1, Baker.Dec(img.Get(l.X, l.Row).r), $"R at ({l.X},{l.Row})");
+        }
+
         [Test]
         public void LedCount_EqualsGlowMaskLitTexels()
         {

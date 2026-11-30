@@ -70,7 +70,7 @@ namespace Exegesis.Fx
             yield return Bool("left_arm_panels", saved: true);
             yield return Bool("right_arm_panels", true, saved: true);
             yield return Bool("left_thigh_panels", true, saved: true);
-            yield return Bool("right_thigh_panels", true, saved: true);
+            yield return Bool("right_thigh_panels", saved: true);
             yield return Bool("pouches", true, saved: true);
 
             yield return Bool("blushie");
@@ -78,14 +78,14 @@ namespace Exegesis.Fx
             yield return Bool("hud", true, saved: true);
             yield return Bool("transponder");
             yield return Int("tail_state");
-            yield return Bool("eyeshadow", saved: true);
+            yield return Bool("eyeshadow", true, saved: true);
             yield return Float("ab_wire_Stretch");
             yield return Bool("hard-case_mounts", true, saved: true);
             yield return Bool("arm_hard-cases", saved: true);
             yield return Bool("wings_deployed", saved: true);
 
             // The accessory slots. loadout is a one-shot preset trigger: local, never saved.
-            yield return Int("back_slot", 1, saved: true);
+            yield return Int("back_slot", 0, saved: true);
             yield return Int("thigh_slot", 2, saved: true);
             yield return Int("loadout", synced: false);
 
@@ -99,28 +99,31 @@ namespace Exegesis.Fx
         public static MenuSpec Config() =>
             ConfigMenu($"{NchoAnim}/shared_config_menu.asset",
                        // A parameterless toggle: placeholder.
-                       m => m.Toggle("snub", ""));
+                       m => m.Toggle("snub", ""),
+                       // A submenu with nothing behind it: placeholder.
+                       m => m.SubMenu("Page 2 (snub)", null, icon: Icons.Get("icons8-circled-2-96"), value: 0f));
 
         /// <summary>
         /// ncho's Config: the same menu, built by the same method, with the LED eyes' Gaze X
-        /// toggle in the slot the others leave as a placeholder. A separate asset, because a
-        /// shared menu asset must be identical for every avatar that uses it.
+        /// toggle and the Leg Reset submenu in the two slots the others leave as placeholders. A
+        /// separate asset, because a shared menu asset must be identical for every avatar that
+        /// uses it.
         /// </summary>
-        public static MenuSpec NchoConfig() =>
+        public static MenuSpec NchoConfig(MenuSpec legReset) =>
             ConfigMenu($"{NchoAnim}/ncho_config_menu.asset",
-                       m => m.Toggle("Gaze X", "eyes_gaze_x", icon: Icons.Get("icons8-eye-96")));
+                       m => m.Toggle("Gaze X", "eyes_gaze_x", icon: Icons.Get("icons8-eye-96")),
+                       m => m.SubMenu("Leg Reset", legReset, icon: Icons.Get("icons8-circled-2-96")));
 
-        private static MenuSpec ConfigMenu(string path, System.Func<MenuSpec, MenuSpec> slot7) =>
-            slot7(new MenuSpec(path, NchoParams)
+        private static MenuSpec ConfigMenu(string path, System.Func<MenuSpec, MenuSpec> slot7,
+                                           System.Func<MenuSpec, MenuSpec> slot8) =>
+            slot8(slot7(new MenuSpec(path, NchoParams)
                 .Toggle("AudioLink", "audiolink", icon: Icons.Get("icons8-musical-note-96"))
                 .Toggle("Vertex Rounding", "vertex_rounding", icon: Icons.Get("Playstation_logo"),
                         subParameters: "vertex_rounding")
                 .Toggle("Floor", "floor", icon: Icons.Get("icons8-floor-96"))
                 .Toggle("Prox Wagging", "tail_wagging", icon: Icons.Get("noun-fox-tail-wag"))
                 .Toggle("Transponder", "transponder", icon: Icons.Get("icons8-walkie-talkie-64"))
-                .Toggle("HUD", "hud", icon: Icons.Get("icons8-google-glass-64")))
-                // A submenu with nothing behind it: placeholder.
-                .SubMenu("Page 2 (snub)", null, icon: Icons.Get("icons8-circled-2-96"), value: 0f);
+                .Toggle("HUD", "hud", icon: Icons.Get("icons8-google-glass-64"))));
 
         /// <summary>Expression: face and cuddle controls. Shared by all three avatars.</summary>
         public static MenuSpec Expression() =>

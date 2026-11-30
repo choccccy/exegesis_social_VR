@@ -16,8 +16,8 @@ Shader "Exegesis/ncho LED Eyes (proto)"
         _EmissionStrength ("Emission Strength", Float) = 1
 
         [Header(Inputs  driven by FX from VRCFT)]
-        _NchoEyeLidL ("Eye Lid Left (v2/EyeLidLeft)", Range(0, 1)) = 1
-        _NchoEyeLidR ("Eye Lid Right (v2/EyeLidRight)", Range(0, 1)) = 1
+        _NchoEyeLidL ("Eye Lid Left (v2/EyeLidLeft)", Range(0, 1)) = 0.75
+        _NchoEyeLidR ("Eye Lid Right (v2/EyeLidRight)", Range(0, 1)) = 0.75
         _NchoEyeSquintL ("Eye Squint Left (v2/EyeSquintLeft)", Range(0, 1)) = 0
         _NchoEyeSquintR ("Eye Squint Right (v2/EyeSquintRight)", Range(0, 1)) = 0
         _NchoEyeX ("Gaze X (v2/EyeX)", Range(-1, 1)) = 0
@@ -49,6 +49,8 @@ Shader "Exegesis/ncho LED Eyes (proto)"
         [ToggleUI] _NchoEyeUpFlipTexR ("Flip Up Direction  texture-right half (ncho left)", Float) = 1
         [Header(Calibration  gaze)]
         _NchoEyeGazeXDeadzone ("Gaze X Deadzone", Range(0, 1)) = 0.55
+        _NchoEyeGazeXRange ("Gaze X Range", Range(0, 1)) = 0.8
+        [IntRange] _NchoEyeGazeXMaxPeel ("Gaze X Max Peel (rows)", Range(1, 3)) = 2
         _NchoEyeGazeYMaxShift ("Gaze Y Max Shift (texels)", Range(0, 16)) = 8
         _NchoEyeGazeYFullAtUp ("Gaze Y Range  Up", Range(0.05, 1)) = 0.375
         _NchoEyeGazeYFullAtDown ("Gaze Y Range  Down", Range(0.05, 1)) = 0.75
@@ -58,12 +60,16 @@ Shader "Exegesis/ncho LED Eyes (proto)"
         [Header(Calibration  blink and squint)]
         _NchoEyeLidOpenAt ("Lid Open At", Range(0, 1)) = 0.5
         _NchoEyeLidClosedAt ("Lid Closed At", Range(0, 1)) = 0.1
+        _NchoEyeLidWidenStart ("Lid Widen Start", Range(0, 1)) = 0.75
+        _NchoEyeLidWidenFull ("Lid Widen Full", Range(0, 1)) = 1
         _NchoEyeSquintOn ("Squint On", Range(0, 1)) = 0.35
         _NchoEyeSquintFull ("Squint Full", Range(0, 1)) = 0.6
         _NchoEyeSquintMax ("Squint Max (fraction of closed)", Range(0, 1)) = 0.867
         _NchoEyeShadowLevel ("Eyeshadow Level", Range(0, 1)) = 0.094
         _NchoEyeShadowUpperTexels ("Eyeshadow Upper Height (texels)", Range(0, 16)) = 8
         _NchoEyeShadowLowerTexels ("Eyeshadow Lower Height (texels)", Range(0, 8)) = 2
+        _NchoEyeShadowUpperWiden ("Eyeshadow Upper Widen Retract (texels)", Range(0, 16)) = 4
+        _NchoEyeShadowLowerWiden ("Eyeshadow Lower Widen Retract (texels)", Range(0, 8)) = 2
     }
 
     SubShader
@@ -91,6 +97,7 @@ Shader "Exegesis/ncho LED Eyes (proto)"
 
             float _NchoEyeLidL, _NchoEyeLidR, _NchoEyeSquintL, _NchoEyeSquintR, _NchoEyeX, _NchoEyeY, _NchoEyeTrackingActive, _NchoEyeGazeXEnable, _NchoEyeShadow;
             float _NchoEyeDbgOverride, _NchoEyeDbgLinkEyes, _NchoEyeDbgLidL, _NchoEyeDbgSquintL, _NchoEyeDbgLidR, _NchoEyeDbgSquintR, _NchoEyeDbgX, _NchoEyeDbgY, _NchoEyeDbgTrackingActive, _NchoEyeDbgGazeXEnable, _NchoEyeDbgShadow, _DebugView;
+            float _NchoEyeGazeXRange, _NchoEyeGazeXMaxPeel, _NchoEyeLidWidenStart, _NchoEyeLidWidenFull, _NchoEyeShadowUpperWiden, _NchoEyeShadowLowerWiden;
             float _NchoEyeSwapSides, _NchoEyeUpFlipTexL, _NchoEyeUpFlipTexR, _NchoEyeGazeXDeadzone, _NchoEyeGazeYMaxShift, _NchoEyeGazeYFullAtUp, _NchoEyeGazeYFullAtDown, _NchoEyeGazeYDeadzoneUp, _NchoEyeGazeYDeadzoneDown, _NchoEyeGazeYKeepVisible;
             float _NchoEyeLidOpenAt, _NchoEyeLidClosedAt, _NchoEyeSquintOn, _NchoEyeSquintFull, _NchoEyeSquintMax, _NchoEyeShadowUpperTexels, _NchoEyeShadowLowerTexels, _NchoEyeShadowLevel;
 
@@ -138,6 +145,9 @@ Shader "Exegesis/ncho LED Eyes (proto)"
                 s.swapSides = _NchoEyeSwapSides; s.upFlipTexL = _NchoEyeUpFlipTexL; s.upFlipTexR = _NchoEyeUpFlipTexR;
                 s.gazeXDeadzone = _NchoEyeGazeXDeadzone; s.gazeYMaxShift = _NchoEyeGazeYMaxShift; s.gazeYFullAtUp = _NchoEyeGazeYFullAtUp; s.gazeYFullAtDown = _NchoEyeGazeYFullAtDown; s.gazeYDeadzoneUp = _NchoEyeGazeYDeadzoneUp; s.gazeYDeadzoneDown = _NchoEyeGazeYDeadzoneDown; s.gazeYKeepVisible = _NchoEyeGazeYKeepVisible;
                 s.lidOpenAt = _NchoEyeLidOpenAt; s.lidClosedAt = _NchoEyeLidClosedAt;
+                s.gazeXRange = _NchoEyeGazeXRange; s.gazeXMaxPeel = _NchoEyeGazeXMaxPeel;
+                s.lidWidenStart = _NchoEyeLidWidenStart; s.lidWidenFull = _NchoEyeLidWidenFull;
+                s.shadowUpperWiden = _NchoEyeShadowUpperWiden; s.shadowLowerWiden = _NchoEyeShadowLowerWiden;
                 s.squintOn = _NchoEyeSquintOn; s.squintFull = _NchoEyeSquintFull; s.squintMax = _NchoEyeSquintMax; s.shadowUpperTexels = _NchoEyeShadowUpperTexels; s.shadowLowerTexels = _NchoEyeShadowLowerTexels; s.shadowLevel = _NchoEyeShadowLevel;
                 return s;
             }

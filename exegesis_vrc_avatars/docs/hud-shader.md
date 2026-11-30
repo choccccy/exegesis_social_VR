@@ -8,7 +8,8 @@ Source: `Assets/_exegesis/HUD_shader/`. Material: `Assets/_exegesis/HUD/ncho_HUD
 A screen-space HUD composited from several sub-effects: an **image overlay**, a
 **secondary overlay**, a **compass** strip (heading), an **artificial horizon**
 (pitch/roll), three **status bars** (labeled gauges like "core temp" / "H2O"), and a
-**paper doll** (humanoid body-region touch/damage indicators). Corner brackets frame it.
+**paper doll** (humanoid body-region touch/damage indicators), and a **text log** (baked
+tiny5 text typed out like the GIF generator; docs/tiny5-text.md). Corner brackets frame it.
 
 ## Provenance & license
 
@@ -61,6 +62,7 @@ breaks the avatar; `MaterialStateTests` pins their existence.
 _PD_HeadTouch _PD_ChestTouch _PD_AbdomenTouch _PD_HipsTouch
 _PD_LArmTouch _PD_RArmTouch _PD_LLegTouch _PD_RLegTouch
 _StatusBar0Fill _StatusBar1Fill _StatusBar2Fill _Overlay2Enabled
+_TextEnabled _TextBlob _TextReveal
 ```
 
 The other ~140 properties are free to reorganize/rename. Related VRC params:
